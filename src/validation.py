@@ -183,10 +183,9 @@ def validate_reviews_file(
 def sanitize_prediction(raw: Dict[str, Any], instance_id: str, valid_bids: set) -> Tuple[Dict[str, Any], List[str]]:
     """Ensure a model output conforms strictly to prediction.schema.json and valid paper bids."""
     notes: List[str] = []
-    verdict = str(raw.get("verdict", "insufficient")).strip().lower()
+    verdict = str(raw.get("verdict", "")).strip().lower()
     if verdict not in VALID_VERDICTS:
-        notes.append(f"invalid verdict '{verdict}' -> 'insufficient'")
-        verdict = "insufficient"
+        raise ValueError(f"Technical failure: invalid or missing verdict {verdict!r}")
 
     try:
         conf = float(raw.get("confidence", 0.5))
@@ -204,6 +203,9 @@ def sanitize_prediction(raw: Dict[str, Any], instance_id: str, valid_bids: set) 
             cleaned_eids.append(s)
         elif s not in valid_bids:
             notes.append(f"dropped nonexistent bid '{s}'")
+
+    if verdict != "insufficient" and not cleaned_eids:
+        raise ValueError("Technical failure: no valid evidence for non-insufficient verdict")
 
     raw_tags = raw.get("issue_tags", [])
     if not isinstance(raw_tags, list):

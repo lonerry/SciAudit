@@ -51,7 +51,7 @@ def make_charts() -> None:
     fig.patch.set_facecolor("#F8FAFC")
 
     verdicts = ["warranted", "overclaimed", "contradicted", "insufficient"]
-    v_counts = [13, 3, 2, 0]
+    v_counts = [13, 2, 3, 0]
     v_cols = ["#0D9488", "#D97706", "#E11D48", "#94A3B8"]
     y = np.arange(len(verdicts))
     ax1.set_facecolor("#FFFFFF")
@@ -75,7 +75,7 @@ def make_charts() -> None:
     bars2 = ax2.bar(papers, blocks, color=colors2, width=0.5)
     ax2.set_ylim(0, 220)
     ax2.set_ylabel("Число блоков (bid)", fontsize=9.5, color="#475569")
-    ax2.set_title("Полные тексты статей (335 блоков, *held-out)", fontsize=11, fontweight="bold", color="#0F172A", pad=10)
+    ax2.set_title("Полные тексты статей (335 блоков, *P50)", fontsize=11, fontweight="bold", color="#0F172A", pad=10)
     ax2.grid(axis="y", linestyle="--", alpha=0.4, color="#CBD5E1")
     ax2.set_axisbelow(True)
     for bar, v in zip(bars2, blocks):
@@ -89,7 +89,7 @@ def make_charts() -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.0, 4.1), dpi=300, gridspec_kw={"width_ratios": [1.55, 1.0]})
     fig.patch.set_facecolor("#F8FAFC")
 
-    metrics = ["Verdict Acc\n(все, N=18)", "Dev Acc\n(N=12)", "Held-out P50\n(N=6)", "Evidence\nMicro-F1"]
+    metrics = ["Verdict Acc\n(все, N=18)", "Dev Acc\n(N=12)", "P50\n(N=6)", "Evidence\nMicro-F1"]
     base_v = [72.2, 66.7, 83.3, 50.6]
     agent_v = [66.7, 66.7, 66.7, 46.2]
     abl_v = [50.0, 50.0, 50.0, 44.7]
@@ -147,8 +147,8 @@ def make_charts() -> None:
     cols = ["#64748B", "#2563EB", "#0D9488"]
     bars = ax.bar(labels, mins, color=cols, width=0.5)
     ax.set_ylim(0, 6.3)
-    ax.set_ylabel("Среднее время (мин / утверждение)", fontsize=10, color="#475569")
-    ax.set_title("Время работы человека на 1 утверждение (N=18)", fontsize=11, fontweight="bold", color="#0F172A", pad=10)
+    ax.set_ylabel("Записанные минуты / утверждение", fontsize=10, color="#475569")
+    ax.set_title("Записанное время на 1 утверждение (N=18)", fontsize=11, fontweight="bold", color="#0F172A", pad=10)
     ax.grid(axis="y", linestyle="--", alpha=0.4, color="#CBD5E1")
     ax.set_axisbelow(True)
     annots = ["5.22 мин\n(база)", "2.72 мин\n(−48%)", "2.49 мин\n(−52%)"]
@@ -392,7 +392,7 @@ def build_presentation() -> None:
     badge.fill.fore_color.rgb = RGBColor(0x13, 0x4E, 0x4A)
     badge.line.color.rgb = TEAL
     p_b = badge.text_frame.paragraphs[0]
-    p_b.text = "ИССЛЕДОВАТЕЛЬСКИЙ ПРОЕКТ · SCIAUDIT"
+    p_b.text = "ИССЛЕДОВАТЕЛЬСКИЙ ПРОЕКТ · SCORE"
     p_b.alignment = PP_ALIGN.CENTER
     p_b.font.name = FONT
     p_b.font.size = Pt(11)
@@ -403,9 +403,9 @@ def build_presentation() -> None:
     tf_t = tb_t.text_frame
     tf_t.word_wrap = True
     p_t = tf_t.paragraphs[0]
-    p_t.text = "От научной статьи к проверенной разметке\nс помощью LLM-агента"
+    p_t.text = "SCORE: Systematic Consistency and\nRobustness Evaluation for Large Language Models"
     p_t.font.name = FONT
-    p_t.font.size = Pt(38)
+    p_t.font.size = Pt(29)
     p_t.font.bold = True
     p_t.font.color.rgb = WHITE
 
@@ -417,7 +417,7 @@ def build_presentation() -> None:
     p_sub.space_before = Pt(16)
 
     stats = [
-        ("3 статьи", "№17, №28, №50 (held-out)"),
+        ("3 статьи", "№17, №28, №50 (P50)"),
         ("18 утверждений", "335 блоков · 0 подсказок"),
         ("3 метода + абляция", "Manual · Baseline · Agent"),
         ("16 тестов устойчивости", "8 claims × 2 преобр."),
@@ -498,7 +498,7 @@ def build_presentation() -> None:
         [
             ["P17", "MCPTox: Tool Poisoning on Real-World MCP Servers (безопасность агентов)", "AAAI 2026", "9", "74", "Валлисту Ева (Dev)"],
             ["TS_ALIGNMENT_2025", "Why LLMs Can Be Ineffective in Time Series Analysis (временные ряды)", "KDD 2025", "12", "186", "Кистанов Денис (Dev)"],
-            ["P50", "Flaw or Artifact? Rethinking Prompt Sensitivity (оценка LLM)", "EMNLP 2025", "11", "75", "Зарина Сибгатуллина (Held-out*)"],
+            ["P50", "Flaw or Artifact? Rethinking Prompt Sensitivity (оценка LLM)", "EMNLP 2025", "11", "75", "Зарина Сибгатуллина (P50*)"],
         ],
         [1.85, 4.75, 1.25, 0.65, 0.8, 2.73],
         font_size=10.2,
@@ -520,7 +520,7 @@ def build_presentation() -> None:
         [
             "• В двухколоночных PDF числа таблицы и её подпись Table N часто попадают в соседние блоки (учтено расширением соседей в ретривере).",
             "• Графики (Fig. 4–6 в P17, Fig. 2 в P50, UMAP/ACF в TS_ALIGNMENT) не додумывались — сохранены только подписи и выводы текста.",
-            "• Статья P50 выделена как контрольная (held-out) и не участвовала в настройке промптов.",
+            "• P50 — планируемая held-out статья; пример из P50 в старом промпте требует новой независимой оценки.",
         ],
         accent_color=AMBER, title_size=13.5, body_size=11.5,
     )
@@ -541,18 +541,18 @@ def build_presentation() -> None:
     )
     add_card(
         s4, 4.74, 5.38, 3.85, 1.45,
-        "overclaimed — 3 / 18 (16.7%)",
-        ["TS_ALIGNMENT_2025 (ts_03, ts_04, ts_05): «все задачи TS», «большинство побед Linear» (в Table 2 нет большинства) и недоказанный механизм переобучения."],
+        "overclaimed — 2 / 18 (11.1%)",
+        ["TS_ALIGNMENT_2025 (ts_03, ts_05): «все задачи TS» и недоказанный механизм переобучения."],
         bg_color=AMBER_BG, accent_color=AMBER, title_size=13, body_size=10.8,
     )
     add_card(
         s4, 8.85, 5.38, 3.83, 1.45,
-        "contradicted — 2 / 18 (11.1%)",
-        ["p50_02 (в тексте EMNLP'25 0.40 vs Table 1 0.5927) и ts_02 («consistently outperform» опровергнуто победами OFA LLM в Table 3)."],
+        "contradicted — 3 / 18 (16.7%)",
+        ["p50_02 (в тексте EMNLP'25 0.40 vs Table 1 0.5927) ; ts_02 (победы OFA LLM в Table 3); ts_04 (нет большинства побед Linear)."],
         bg_color=CORAL_BG, accent_color=CORAL, title_size=13, body_size=10.8,
     )
 
-    add_notes(s4, "Тайминг: 1:00. Благодаря добавлению TS_ALIGNMENT_2025 распределение стало по-настоящему богатым: 13 warranted, 3 overclaimed и 2 реальных contradicted — и всё без единой выдумки.")
+    add_notes(s4, "Тайминг: 1:00. Благодаря добавлению TS_ALIGNMENT_2025 распределение стало по-настоящему богатым: 13 warranted, 2 overclaimed и 3 contradicted по сохранённой разметке.")
 
     # SLIDE 5: DESIGN & REVIEWS
     s5 = prs.slides.add_slide(blank)
@@ -564,7 +564,7 @@ def build_presentation() -> None:
         [
             "• Базовая модель: gemini-3.5-flash-lite (temperature = 0.0, строгий JSON).",
             "• Baseline получает полную статью без усечения (truncated=false на всех 3 статьях) за 1 вызов.",
-            "• Agent ищет релевантные блоки по всей статье сам (экономия 72% токенов на TS_ALIGNMENT_2025: 45K vs 161K).",
+            "• Agent ищет релевантные блоки по всей статье сам (заявленная экономия токенов требует сверки логов).",
             "• Дополнительно: тот же 3-этапный агент прогнан на TS_ALIGNMENT через более сильный reasoning-клиент codex_cli.",
         ],
         accent_color=BLUE, title_size=14, body_size=11.8,
@@ -573,11 +573,11 @@ def build_presentation() -> None:
         s5, 6.9, 1.5, 5.78, 2.55,
         "Независимая проверка (reviews.jsonl, 18 claims)",
         [
-            "• Каждое из 18 утверждений проверено другим участником по оригинальному PDF (Зарина → P17; Ева → P50 и TS_ALIGNMENT).",
+            "• В reviews.jsonl записаны проверки 18 утверждений (Зарина → P17; Ева → P50 и TS_ALIGNMENT).",
             "• Первичное согласие (agreed = true): 14 / 18 (77.8%).",
             "• Разрешено 4 расхождения (review_status = resolved):",
             "  – p17_03 (добавлен b047), p50_02 (0.40 vs 0.5927 → contradicted),",
-            "  – ts_alignment_02 (Table 3 → contradicted), ts_alignment_04 (Table 2 → overclaimed).",
+            "  – ts_alignment_02 (Table 3 → contradicted), ts_alignment_04 (Table 2 → contradicted).",
         ],
         accent_color=TEAL, title_size=14, body_size=11.6,
     )
@@ -701,12 +701,12 @@ def build_presentation() -> None:
         accent_color=BLUE, title_size=14, body_size=12,
     )
 
-    add_kpi(s7, 6.8, 2.75, 2.8, 1.75, "−72.0%", "Экономия токенов\nна TS_ALIGNMENT", TEAL)
+    add_kpi(s7, 6.8, 2.75, 2.8, 1.75, "45K / 161K", "Токены по отчёту;\nлоги не получены", TEAL)
     add_kpi(s7, 9.88, 2.75, 2.8, 1.75, "10–14", "Блоков в контексте\nвместо 74–186", BLUE)
     add_kpi(s7, 6.8, 4.85, 2.8, 1.75, "100%", "Any-Overlap на P17,\nP50 и TS (codex)", SLATE)
     add_kpi(s7, 9.88, 4.85, 2.8, 1.75, "0", "Несуществующих bid\n(100% валидность)", TEAL)
 
-    add_notes(s7, "Тайминг: 1:00. На длинной статье TS_ALIGNMENT_2025 (186 блоков) ретривер сэкономил 72% токенов (45K против 161K у baseline), сохраняя 0 несуществующих bid.")
+    add_notes(s7, "Тайминг: 1:00. По отчёту 45K против 161K токенов; без исходных логов это не проверено.")
 
     # SLIDE 8: MAIN RESULTS
     s8 = prs.slides.add_slide(blank)
@@ -737,12 +737,12 @@ def build_presentation() -> None:
 
     # SLIDE 9: DETAILED METRICS TABLE
     s9 = prs.slides.add_slide(blank)
-    add_header(s9, "5. Результаты сравнения", "Сводная таблица метрик (18 утверждений · Dev vs Held-out P50)", 9)
+    add_header(s9, "5. Результаты сравнения", "Сводная таблица метрик (18 утверждений · Dev vs P50)", 9)
 
     tbl9 = s9.shapes.add_table(5, 6, Inches(0.65), Inches(1.48), Inches(12.03), Inches(2.55))
     style_table(
         tbl9.table,
-        ["Метод и модель", "Все (N=18) Acc", "Macro-F1", "Dev (N=12)", "Held-out P50 (N=6)", "Ev. Micro-F1"],
+        ["Метод и модель", "Все (N=18) Acc", "Macro-F1", "Dev (N=12)", "P50 (N=6)", "Ev. Micro-F1"],
         [
             ["Baseline (flash-lite)", "13/18 (72.2%)", "0.280", "8/12 (66.7%)", "5/6 (83.3%)", "0.506 (21/36 P, 21/47 R)"],
             ["Agent 3-stage (flash-lite)", "12/18 (66.7%)", "0.276", "8/12 (66.7%)", "4/6 (66.7%)", "0.462 (18/31 P, 18/47 R)"],
@@ -764,15 +764,15 @@ def build_presentation() -> None:
     )
     add_card(
         s9, 6.75, 4.3, 5.93, 2.45,
-        "Контрольная статья P50 (held-out) и TS_ALIGNMENT",
+        "Контрольная статья P50 (план held-out) и TS_ALIGNMENT",
         [
-            "• На P50 baseline получил 5/6 (пропустив противоречие p50_02), агент — 4/6 (нашёл 0.40 vs 0.5927, но поставил overclaimed).",
+            "• P50: baseline 5/6, agent 4/6. Независимость контрольной оценки не подтверждена.",
             "• На TS_ALIGNMENT_2025 именно переход к сильной reasoning-модели (codex_cli) раскрыл потенциал 3-этапного агента (Macro-F1 0.556).",
         ],
         accent_color=BLUE, title_size=13.5, body_size=11.8,
     )
 
-    add_notes(s9, "Тайминг: 1:00. Показываем полную картину с числителями и знаменателями по всем 18 утверждениям, с разделением на Dev и Held-out P50.")
+    add_notes(s9, "Тайминг: 1:00. Показываем полную картину с числителями и знаменателями по всем 18 утверждениям, с разделением на Dev и P50.")
 
     # SLIDE 10: HUMAN-IN-THE-LOOP
     s10 = prs.slides.add_slide(blank)
@@ -792,17 +792,17 @@ def build_presentation() -> None:
     )
     add_card(
         s10, 7.1, 4.15, 5.58, 2.45,
-        "Экономия времени при проверке человеком",
+        "Записанное время (не подтверждено)",
         [
             "• Ручная разметка с нуля: 5.22 мин / claim (94.0 мин всего).",
             "• Baseline + человек: 2.72 мин / claim (−48% времени).",
             "• Agent + человек: 2.49 мин / claim (−52% времени к ручной разметке).",
-            "• Структурированный вывод и логи Stage 3 ускоряют сверку по PDF.",
+            "• Происхождение human_minutes требует подтверждения участниками.",
         ],
         bg_color=TEAL_BG, accent_color=TEAL, title_size=14, body_size=11.5,
     )
 
-    add_notes(s10, "Тайминг: 1:00. На всех 18 утверждениях режим «Агент + человек» экономит более половины времени (52%) по сравнению с ручной разметкой с нуля.")
+    add_notes(s10, "Тайминг: 1:00. Показаны записанные значения human_minutes, фактическое время пока не подтверждено.")
 
     # SLIDE 11: ERROR ANALYSIS
     s11 = prs.slides.add_slide(blank)
@@ -810,7 +810,7 @@ def build_presentation() -> None:
 
     add_card(
         s11, 0.65, 1.48, 5.9, 2.55,
-        "Кейс 1 · p50_02 (Held-out · Вердикт · Граница классов)",
+        "Кейс 1 · p50_02 (P50 · Вердикт · Граница классов)",
         [
             "• Claim: «On NarrativeQA, Spearman ρ rises from 0.40 to 0.87».",
             "• Статья: текст b030 пишет 0.40, но Table 1 (b024) даёт 0.5927.",
@@ -830,7 +830,7 @@ def build_presentation() -> None:
     )
     add_card(
         s11, 0.65, 4.25, 5.9, 2.55,
-        "Кейс 3 · p50_01 (Held-out · Ложный скептицизм)",
+        "Кейс 3 · p50_01 (P50 · Ложный скептицизм)",
         [
             "• Claim: ARC-Challenge ρ open-source 0.3036 → 0.9187, и 0.9546 для всех 7 моделей.",
             "• Статья (b024): 0.3036 | 0.9546 (0.9187).",
@@ -872,7 +872,7 @@ def build_presentation() -> None:
         [
             "• Перефразирование claim: вердикт сохранился в 7/8 (87.5%), точные bid — в 6/8 (75.0%), Accuracy осталась 6/8 (75.0%).",
             "• Форматирование статьи: вердикт сохранился в 6/8 (75.0%), точные bid — в 6/8 (75.0%), Accuracy 6/8 → 5/8 (62.5%).",
-            "• Манифест (data/robustness/manifest.jsonl) проверен другим участником и не передаётся агенту.",
+            "• В манифесте указана проверка другим участником и не передаётся агенту.",
         ],
         accent_color=AMBER, title_size=13.5, body_size=11.2,
     )
@@ -935,7 +935,7 @@ def build_presentation() -> None:
             "Зарина Сибгатуллина",
             "student_02 · P50, Агент и Устойчивость",
             [
-                "• Контрольная статья P50 (held-out) — 75 блоков, 6 claims + paper_sources.jsonl.",
+                "• Контрольная статья P50 (план held-out) — 75 блоков, 6 claims + paper_sources.jsonl.",
                 "• Код: src/llm_client.py, src/agent.py, run.py, build_robustness.py.",
                 "• Ручная разметка P50, проверка P17, устойчивость (16 вариантов), отчёт и презентация.",
             ],
@@ -947,7 +947,7 @@ def build_presentation() -> None:
             [
                 "• Статья №28 (TS_ALIGNMENT_2025, KDD'25) — 186 блоков, 6 claims + верификация таблиц 1–6.",
                 "• Код: SCIENTIFIC_CHECKS в src/agent.py, src/codex_client.py, tests/test_codex_client.py, validation/score.",
-                "• Изолированный прогон codex_cli на TS_ALIGNMENT (4/6, Macro-F1 0.556).",
+                "• Codex CLI: 4/6; независимую проверку чужих claims ещё нужно выполнить.",
             ],
             AMBER,
         ),
@@ -959,7 +959,7 @@ def build_presentation() -> None:
         s14, 0.65, 5.45, 12.03, 1.32,
         "Автоматическая проверка качества и воспроизводимость",
         [
-            "✓ pytest: 9/9 модульных тестов пройдены    |    ✓ scripts/validate.py: все 3 статьи, inputs, predictions и robustness валидны    |    ✓ scripts/check_submission.py: [OK] 18 claims / 3 papers    |    ✓ API-ключи и сырые PDF исключены в .gitignore.",
+            "✓ pytest: 15/15 модульных тестов пройдены    |    ✓ scripts/validate.py: все 3 статьи, inputs, predictions и robustness валидны    |    ✓ scripts/check_submission.py: [OK] 18 claims / 3 papers    |    Логи и Git-история не предоставлены.",
         ],
         bg_color=NAVY, accent_color=TEAL, title_size=13, body_size=11.3,
     )
@@ -970,7 +970,7 @@ def build_presentation() -> None:
         else:
             p.font.color.rgb = WHITE
 
-    add_notes(s14, "Тайминг: 1:00. Полный, равноценный вклад всех трёх участников команды — по 1 статье, по 6 claims, по собственному Python-модулю и независимой проверке чужих утверждений.")
+    add_notes(s14, "Тайминг: 1:00. По 6 claims на человека. Денису ещё требуется собственная независимая проверка.")
 
     # SLIDE 15: CONCLUSIONS
     s15 = prs.slides.add_slide(blank)
@@ -980,8 +980,8 @@ def build_presentation() -> None:
         s15, 0.65, 1.52, 5.85, 3.65,
         "Ключевые научные выводы",
         [
-            "• 3-этапный агент сократил время человека на 52% (5.22 → 2.49 мин/claim) и расход токенов на TS_ALIGNMENT на 72%.",
-            "• Абляция доказала критичность Stage 3 Self-Check (+16.7 п.п. к Accuracy на 18 claims).",
+            "• Baseline: 13/18 = 72.2%, всегда warranted. Время человека и экономия токенов требуют подтверждения.",
+            "• В сохранённом эксперименте абляция показала пользу Stage 3 Self-Check (+16.7 п.п. к Accuracy на 18 claims).",
             "• Обнаружен эффект «эха прозы» у лёгких моделей на сложных таблицах — замена бэкенда на сильную reasoning-модель (codex_cli) в том же агенте удвоила точность на TS_ALIGNMENT (2/6 → 4/6, Macro-F1 0.556).",
             "• Найдены реальные научные несоответствия в опубликованных статьях EMNLP'25 (p50_02) и KDD'25 (ts_alignment_02..05).",
         ],

@@ -25,9 +25,14 @@ def compute_metrics(
 ) -> Dict[str, Any]:
     gold_by_id = {r["instance_id"]: r for r in gold_records}
     pred_by_id = {r["instance_id"]: r for r in pred_records}
-    ids = sorted(set(gold_by_id) & set(pred_by_id))
-    if filter_ids is not None:
-        ids = [i for i in ids if i in filter_ids]
+    if len(gold_by_id) != len(gold_records) or len(pred_by_id) != len(pred_records):
+        raise ValueError("Duplicate instance_id in evaluation records")
+    expected = set(gold_by_id) if filter_ids is None else set(gold_by_id) & filter_ids
+    missing = expected - set(pred_by_id)
+    extra = set(pred_by_id) - set(gold_by_id)
+    if missing or extra:
+        raise ValueError(f"Incomplete or unexpected predictions: missing={sorted(missing)}, extra={sorted(extra)}")
+    ids = sorted(expected)
 
     n = len(ids)
     correct_verdicts = 0

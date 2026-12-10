@@ -3,7 +3,7 @@
 Реализация исследовательского проекта по поиску доказательств (`evidence retrieval`) и проверке научных утверждений (`scientific claim verification`) по полным текстам **3 научных статей (18 утверждений)**:
 - **`P17`** (№17) — *MCPTox: A Benchmark for Tool Poisoning Attack on Real-World MCP Servers* (AAAI 2026, 74 блока)
 - **`TS_ALIGNMENT_2025`** (№28) — *Understanding Why Large Language Models Can Be Ineffective in Time Series Analysis: The Impact of Modality Alignment* (KDD 2025, 186 блоков)
-- **`P50`** (№50, **контрольная held-out**) — *Flaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs* (EMNLP 2025, 75 блоков)
+- **`P50`** (№50, **планируемая контрольная статья; независимость не подтверждена**) — *Flaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs* (EMNLP 2025, 75 блоков)
 
 **Команда:** Валлисту Ева (`student_01`), Зарина Сибгатуллина (`student_02`), Кистанов Денис (`student_03`).
 
@@ -55,7 +55,7 @@ python scripts/score.py \
   --robustness-manifest data/robustness/manifest.jsonl \
   --robustness-pred data/robustness/predictions.jsonl
 
-# 7. Модульные тесты (9/9)
+# 7. Модульные тесты (15/15)
 pytest -v
 ```
 
@@ -64,3 +64,6 @@ pytest -v
 - **Вклад участников:** [reports/contributions.md](reports/contributions.md)
 - **Презентация (15 слайдов):** [reports/SciAudit_Presentation.pptx](reports/SciAudit_Presentation.pptx)
 - **Логи промежуточных шагов агента:** `logs/`
+
+## Исправления и статус
+Код исправлен после исходных экспериментов. Сохранённые результаты относятся к прежней версии; повторных API-вызовов не было. P50 требует новой независимой контрольной оценки. Записи human_minutes и независимых проверок сохранены без изменений; фактическое происхождение необходимо подтвердить. Денису нужно выполнить независимую проверку чужих claims.

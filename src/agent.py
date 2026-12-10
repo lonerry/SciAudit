@@ -47,7 +47,7 @@ STAGE3_SELFCHECK_SYSTEM = """You are Stage 3 (Independent Self-Check Auditor) of
 You audit the preliminary verdict and selected evidence blocks produced by Stage 2.
 Carefully verify:
 1. Citation validity: Does every cited block ID actually contain evidence relevant to the claim? Remove irrelevant/redundant block IDs and add any crucial retrieved block ID that was missed.
-2. Numerical & Table fidelity: Do ALL numbers in the claim match the exact numbers in the tables/results blocks? If a table reports a different number than a prose claim (e.g., 0.5927 vs 0.40), the verdict MUST be "contradicted" with issue_tag "numerical_inconsistency".
+2. Numerical & Table fidelity: Do ALL numbers in the claim match the exact numbers in the tables/results blocks? If a table reports a different number than a prose claim, the verdict MUST be "contradicted" with issue_tag "numerical_inconsistency".
 3. Scope & Overclaiming check: Does the claim overstate a preliminary/mixed result (e.g., claiming "notably significant improvement" when the table shows mixed/worse entries on some settings and the authors admit it is a preliminary demo)? If so, verdict MUST be "overclaimed" with "unsupported_generalization".
 4. Completeness: If crucial evidence (e.g., a referenced Table or Limitation) is missing from the retrieved candidates, set "needs_more_evidence": true and provide 1-2 targeted "followup_queries".
 Return JSON ONLY with keys:
@@ -131,7 +131,8 @@ def run_agent_instance(
         "Verify the claim and return JSON."
     )
     stage2_raw = client.generate_json(STAGE2_VERIFY_SYSTEM, stage2_prompt)
-    prelim_pred, prelim_notes = sanitize_prediction(stage2_raw, iid, paper.valid_bids)
+    allowed_bids = {b.bid for b in candidate_blocks}
+    prelim_pred, prelim_notes = sanitize_prediction(stage2_raw, iid, allowed_bids)
 
     log_entry: Dict[str, Any] = {
         "instance_id": iid,
@@ -179,6 +180,7 @@ def run_agent_instance(
         if new_blocks:
             re_retrieved_log = [h.to_log_dict() for h in extra_hits if h.block.bid not in existing_bids]
             combined_blocks = candidate_blocks + new_blocks
+            allowed_bids.update(b.bid for b in new_blocks)
             revision_prompt = (
                 f"CLAIM:\n{claim_text}\n\n"
                 f"PREVIOUS DECISION:\n{stage3_raw}\n\n"
@@ -188,7 +190,7 @@ def run_agent_instance(
             )
             final_raw = client.generate_json(STAGE3_SELFCHECK_SYSTEM, revision_prompt)
 
-    final_pred, final_notes = sanitize_prediction(final_raw, iid, paper.valid_bids)
+    final_pred, final_notes = sanitize_prediction(final_raw, iid, allowed_bids)
 
     log_entry["stage3_deterministic_check"] = det_check
     log_entry["stage3_selfcheck_raw"] = stage3_raw
