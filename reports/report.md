@@ -7,8 +7,8 @@
 
 | ID | № в пуле | Название | Площадка / год | Страниц | Блоков (`blocks`) | Владелец / рецензент | Роль в оценке |
 | :--- | :---: | :--- | :--- | :---: | :---: | :--- | :--- |
-| `P17` | 17 | *MCPTox: A Benchmark for Tool Poisoning Attack on Real-World MCP Servers* | AAAI 2026 (arXiv:2508.14925) | 9 | 74 (42 text, 21 heading, 7 caption, 4 table) | Валлисту Ева (`student_01`) / Кистанов Денис (`student_02`) | Основной набор (Dev) |
-| `P50` | 50 | *Flaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs* | EMNLP 2025 (aclanthology.org/2025.emnlp-main.1006) | 11 | 75 (46 text, 20 heading, 5 table, 4 caption) | Кистанов Денис (`student_02`) / Валлисту Ева (`student_01`) | **Контрольная (Held-out)** |
+| `P17` | 17 | *MCPTox: A Benchmark for Tool Poisoning Attack on Real-World MCP Servers* | AAAI 2026 (arXiv:2508.14925) | 9 | 74 (42 text, 21 heading, 7 caption, 4 table) | Валлисту Ева (`student_01`) / Зарина Сибгатуллина (`student_02`) | Основной набор (Dev) |
+| `P50` | 50 | *Flaw or Artifact? Rethinking Prompt Sensitivity in Evaluating LLMs* | EMNLP 2025 (aclanthology.org/2025.emnlp-main.1006) | 11 | 75 (46 text, 20 heading, 5 table, 4 caption) | Зарина Сибгатуллина (`student_02`) / Валлисту Ева (`student_01`) | **Контрольная (Held-out)** |
 
 Полные библиографические сведения сохранены в `data/submission/paper_sources.jsonl`, а структурированные тексты статей — в `data/papers/P17.json` и `data/papers/P50.json`.
 
