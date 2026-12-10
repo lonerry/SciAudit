@@ -7,12 +7,13 @@
   "top_k": 10,
   "input_path": "data/submission/inputs.jsonl",
   "output_path": "data/submission/llm_raw.jsonl",
-  "num_instances": 24,
+  "num_instances": 12,
   "llm_stats": {
-    "total_calls": 24,
+    "total_calls": 12,
     "prompt_tokens": 561849,
     "candidate_tokens": 3229,
     "total_tokens": 565078,
     "avg_latency_sec": 6.236
-  }
+  },
+  "note": "Current submission scope: P17 and P50 (12 claims); P28 to be merged separately."
 }
