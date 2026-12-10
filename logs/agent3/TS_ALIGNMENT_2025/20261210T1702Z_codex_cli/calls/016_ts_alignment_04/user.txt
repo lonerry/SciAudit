@@ -1,0 +1,4 @@
+CLAIM:
+Among all models and variants, the single-layer linear variant consistently achieves the best results across the majority of forecasting tasks.
+
+Extract facets and search queries as JSON.

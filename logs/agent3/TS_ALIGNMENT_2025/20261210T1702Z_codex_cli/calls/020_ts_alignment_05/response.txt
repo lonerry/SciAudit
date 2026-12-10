@@ -1,0 +1,13 @@
+{
+  "methods": ["large models (unspecified)"],
+  "datasets": [],
+  "metrics": [],
+  "numbers": [35, 38],
+  "scope_or_caveats": "The claim attributes frequent overfitting in large models to sparsity and low information density in time series data. 'Often' is qualitative. No comparator, model size threshold, or specific finding is identified in the excerpt. 35 and 38 are citation identifiers.",
+  "search_queries": [
+    "\"low information density\" \"time series\" overfitting",
+    "\"time series\" sparsity \"large models\" overfitting",
+    "\"model size\" ablation \"training loss\" \"validation loss\" time series",
+    "\"overfitting\" \"35\" \"38\" time series limitations"
+  ]
+}

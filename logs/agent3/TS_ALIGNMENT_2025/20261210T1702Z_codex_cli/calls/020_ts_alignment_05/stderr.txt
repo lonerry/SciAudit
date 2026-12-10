@@ -1,0 +1,37 @@
+2026-12-10T17:11:54.753970Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+2026-12-10T17:11:56.727841Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-10T17:11:56.728518Z  WARN codex_core::session::startup_prewarm: startup websocket prewarm setup failed: unexpected status 403 Forbidden: <html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style global>body{font-family:Arial,Helvetica,sans-ser, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a67ddf211a635584-HEL
+2026-12-10T17:11:58.829846Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-10T17:11:58.830165Z  WARN codex_core::responses_retry: stream disconnected - retrying sampling request (1/5 in 185ms)... turn_id=01a260f0-b184-7101-9a41-7602eaadc6a2 retries=1 max_retries=5 sampling_error=unexpected status 403 Forbidden: <html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style global>body{font-family:Arial,Helvetic, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a67ddf2e3f09f78c-HEL
+2026-12-10T17:11:59.165898Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-10T17:11:59.166077Z  WARN codex_core::responses_retry: stream disconnected - retrying sampling request (2/5 in 389ms)... turn_id=01a260f0-b184-7101-9a41-7602eaadc6a2 retries=2 max_retries=5 sampling_error=unexpected status 403 Forbidden: <html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style global>body{font-family:Arial,Helvetica,sans-serif}.container{align-items:center;display:flex;flex-direction:column;height:100%;justify-content:center;width:100%}@keyframes enlarge-appear{0%{opacity:0;transform:scale(75%) rotate(-90deg)}to{opacity:1;transform:scale(100%) rotate(0deg)}}.logo{color:#8e8ea0;padding-bottom:1.5rem}.scale-appear{animation:enlarge-appear .4s ease-out}@m, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a67ddf304fc470dd-HEL
+2026-12-10T17:11:59.708236Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-10T17:11:59.708415Z  WARN codex_core::responses_retry: stream disconnected - retrying sampling request (3/5 in 731ms)... turn_id=01a260f0-b184-7101-9a41-7602eaadc6a2 retries=3 max_retries=5 sampling_error=unexpected status 403 Forbidden: <html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style global>body{font-family:Arial,Helvetica,sans-serif}.container{align-items:center;display:flex;flex-direction:column;height:100%;justify-content:center;width:100%}@keyframes enlarge-appear{0%{opacity:0;transform:scale(75%) rotate(-90deg)}to{opacity:1;transform:scale(100%) rotate(0deg)}}.logo{color:#8e8ea0;padding-bottom:1.5rem}.scale-appear{animation:enlarge-appear .4s ease-out}@m, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a67ddf33bc7aa57a-HEL
+2026-12-10T17:12:00.592208Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-10T17:12:00.592405Z  WARN codex_core::responses_retry: stream disconnected - retrying sampling request (4/5 in 1.698s)... turn_id=01a260f0-b184-7101-9a41-7602eaadc6a2 retries=4 max_retries=5 sampling_error=unexpected status 403 Forbidden: <html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style global>body{font-family:Arial,Helvetica,sans-serif}.container{align-items:center;display:flex;flex-direction:column;height:100%;justify-content:center;width:100%}@keyframes enlarge-appear{0%{opacity:0;transform:scale(75%) rotate(-90deg)}to{opacity:1;transform:scale(100%) rotate(0deg)}}.logo{color:#8e8ea0;padding-bottom:1.5rem}.scale-appear{animation:enlarge-appear .4s e, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a67ddf393a6aa287-HEL
+2026-12-10T17:12:02.446029Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-10T17:12:02.446207Z  WARN codex_core::responses_retry: stream disconnected - retrying sampling request (5/5 in 2.908s)... turn_id=01a260f0-b184-7101-9a41-7602eaadc6a2 retries=5 max_retries=5 sampling_error=unexpected status 403 Forbidden: <html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style global>body{font-family:Arial,Helvetica,sans-serif}.container{align-items:center;display:flex;flex-direction:column;height:100%;justify-content:center;width:100%}@keyframes enlarge-appear{0%{opacity:0;transform:scale(75%) rotate(-90deg)}to{opacity:1;transform:scale(100%) rotate(0deg)}}.logo{color:#8e8ea0;padding-bottom:1.5rem}.scale-appear{animation:enlarge-appear .4s e, url: wss://chatgpt.com/backend-api/codex/responses, cf-ray: a67ddf44caee723d-HEL
+2026-12-10T17:12:05.513615Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-10T17:12:05.513794Z  WARN codex_core::client: falling back to HTTP reason="unexpected_status" http_status_code=403

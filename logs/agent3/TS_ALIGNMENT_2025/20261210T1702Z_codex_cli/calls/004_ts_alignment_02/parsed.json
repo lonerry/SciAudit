@@ -1,0 +1,17 @@
+{
+  "methods": [
+    "simpler models",
+    "LLMs"
+  ],
+  "datasets": [],
+  "metrics": [
+    "parameter count"
+  ],
+  "numbers": [],
+  "scope_or_caveats": "Simpler models are claimed to outperform LLMs consistently while using substantially fewer parameters. The claim names no specific models, benchmarks, performance metrics, or threshold for 'far fewer'.",
+  "search_queries": [
+    "simpler models LLM baselines benchmark results table",
+    "model size parameter count simpler models LLM comparison",
+    "LLM baseline performance across tasks exceptions limitations"
+  ]
+}

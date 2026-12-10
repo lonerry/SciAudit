@@ -1,0 +1,7 @@
+{
+  "verdict": "overclaimed",
+  "confidence": 0.99,
+  "predicted_eids": ["t01", "t03"],
+  "issue_tags": ["unsupported_generalization"],
+  "rationale_short": "In t01, the NoLLM variants use about 1.9 to 73 times fewer parameters than their LLM counterparts, while Random variants have identical parameter counts. In t03, Time-LLM’s NoLLM variant improves ETTh2 imputation MSE from 0.032 to 0.003, but OFA’s NoLLM variant loses to its LLM on all six datasets on both MSE and MAE, including ETTm1 (0.083/0.182 versus 0.027/0.108)."
+}

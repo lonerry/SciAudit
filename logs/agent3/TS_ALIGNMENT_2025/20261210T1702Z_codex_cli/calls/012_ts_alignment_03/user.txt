@@ -1,0 +1,4 @@
+CLAIM:
+To the best of our knowledge, we are the first to comprehensively validate the feasibility of LLMs across all time series tasks from the perspective of modality alignment.
+
+Extract facets and search queries as JSON.

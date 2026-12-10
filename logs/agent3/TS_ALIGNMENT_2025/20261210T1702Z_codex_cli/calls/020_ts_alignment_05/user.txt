@@ -1,0 +1,4 @@
+CLAIM:
+This finding aligns with the nature of time series data, where it’s sparsity and low information density often lead to overfitting by employing large models [35, 38].
+
+Extract facets and search queries as JSON.

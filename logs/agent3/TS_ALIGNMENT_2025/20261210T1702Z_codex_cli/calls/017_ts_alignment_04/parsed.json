@@ -1,0 +1,12 @@
+{
+  "verdict": "insufficient",
+  "confidence": 0.99,
+  "predicted_eids": [
+    "p04-forecasting",
+    "p03-datasets"
+  ],
+  "issue_tags": [
+    "evidence_missing_or_incomplete"
+  ],
+  "rationale_short": "p04-forecasting repeats the claim and cites Table 2, which is absent from the retrieved blocks. p03-datasets lists 8 forecasting datasets. Retrieve Table 2 to check whether Linear ranks first on at least 5 of 8 datasets if datasets are the counting unit, and verify how the metrics, horizons, and ties affect the count."
+}

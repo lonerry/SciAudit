@@ -1,0 +1,14 @@
+{
+  "verdict": "overclaimed",
+  "confidence": 0.98,
+  "predicted_eids": [
+    "p02-left-002",
+    "p07-right-006",
+    "p02-left-001"
+  ],
+  "issue_tags": [
+    "unsupported_generalization",
+    "evidence_missing_or_incomplete"
+  ],
+  "rationale_short": "p02-left-002 reports experiments on four tasks: long-term forecasting, classification, anomaly detection, and imputation. p07-right-006 reports centroid alignment with persistent variance differences, which supports a narrower finding about the tested methods. p02-left-001 identifies a narrower prior study [28], leaving the qualified priority claim unverified."
+}

@@ -1,0 +1,13 @@
+{
+  "methods": ["LLMs", "single-layer linear models", "randomly initialized LLMs"],
+  "datasets": [],
+  "metrics": [],
+  "numbers": [1],
+  "scope_or_caveats": "The experiments include forecasting, classification, imputation, and anomaly detection. The two baselines are examples. No winner, effect size, significance, or comparison across every task is asserted. The value 1 refers to the linear baseline's layer count.",
+  "search_queries": [
+    "time series forecasting classification imputation anomaly detection LLM results tables",
+    "single-layer linear baseline LLM performance comparison",
+    "randomly initialized LLM pretrained LLM ablation results",
+    "experimental setup datasets evaluation metrics task-specific baselines limitations"
+  ]
+}

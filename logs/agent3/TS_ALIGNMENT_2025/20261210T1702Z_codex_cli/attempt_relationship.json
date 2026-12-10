@@ -1,0 +1,7 @@
+{
+  "previous_attempt": "20261210T1700Z_codex_cli",
+  "previous_status": "failed",
+  "reason": "Adapter rejected a successful HTTPS fallback warning as a tool item; corrected whitelist and started fresh",
+  "previous_manifest_sha256": "13c0478aa6de55edce0a573d4ea2e4d3ff479f620f66e959f1f26e76478d65af",
+  "selection_basis": "technical failure only; no human labels consulted"
+}

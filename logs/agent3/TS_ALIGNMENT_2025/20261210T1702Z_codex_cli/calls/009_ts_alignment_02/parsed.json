@@ -1,0 +1,13 @@
+{
+  "verdict": "overclaimed",
+  "confidence": 0.99,
+  "predicted_eids": [
+    "t01",
+    "t03"
+  ],
+  "issue_tags": [
+    "unsupported_generalization",
+    "comparison_not_supported"
+  ],
+  "rationale_short": "In t03, Time-LLM’s NoLLM variant improves ETTh2 imputation MSE from 0.032 to 0.003, but OFA’s LLM has the lowest ECL MSE in its family (0.085 versus 0.098 for NoLLM). In t01, NoLLM uses 92.04M versus 6657.86M parameters for Time-LLM, while each Random variant has the same parameter count as its LLM counterpart."
+}

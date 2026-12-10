@@ -1,0 +1,13 @@
+{
+  "methods": ["large language models (LLMs)", "modality alignment"],
+  "datasets": [],
+  "metrics": [],
+  "numbers": [],
+  "scope_or_caveats": "Claims first comprehensive validation relative to prior work, qualified by 'to the best of our knowledge'. 'All time series tasks' is universal and must be checked against the paper's task taxonomy and experimental coverage. Feasibility is assessed from the perspective of modality alignment. No performance comparison is stated.",
+  "search_queries": [
+    "LLMs modality alignment time series experimental results task benchmarks tables",
+    "all time series tasks task taxonomy comprehensive evaluation coverage",
+    "first comprehensive validation modality alignment related work prior LLM studies",
+    "modality alignment feasibility limitations excluded tasks evaluation scope"
+  ]
+}

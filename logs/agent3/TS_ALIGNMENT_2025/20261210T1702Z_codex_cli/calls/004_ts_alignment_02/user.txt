@@ -1,0 +1,4 @@
+CLAIM:
+simpler models consistently outperform LLMs while requiring far fewer parameters.
+
+Extract facets and search queries as JSON.

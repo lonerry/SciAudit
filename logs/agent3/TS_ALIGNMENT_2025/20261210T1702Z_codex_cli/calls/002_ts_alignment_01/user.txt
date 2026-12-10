@@ -1,0 +1,131 @@
+CLAIM:
+In this study, we perform extensive experiments to assess the effectiveness of applying LLMs to key time series tasks, including forecasting, classification, imputation, and anomaly detection. We compare the performance of LLMs against simpler baseline models, such as single-layer linear models and randomly initialized LLMs.
+
+CLAIM ANALYSIS:
+{'methods': ['LLMs', 'single-layer linear models', 'randomly initialized LLMs'], 'datasets': [], 'metrics': [], 'numbers': [1], 'scope_or_caveats': "The experiments include forecasting, classification, imputation, and anomaly detection. The two baselines are examples. No winner, effect size, significance, or comparison across every task is asserted. The value 1 refers to the linear baseline's layer count.", 'search_queries': ['time series forecasting classification imputation anomaly detection LLM results tables', 'single-layer linear baseline LLM performance comparison', 'randomly initialized LLM pretrained LLM ablation results', 'experimental setup datasets evaluation metrics task-specific baselines limitations']}
+
+RETRIEVED PAPER BLOCKS (26 of 186 total blocks):
+[p01-abstract | text | sec=Abstract | p.1]
+Large Language Models (LLMs) have demonstrated impressive performance in time series analysis and seems to understand the time temporal relationship well than traditional transformer-based approaches. However, since LLMs are not designed for time series tasks, simpler models—like linear regressions can often achieve comparable performance with far less complexity. In this study, we perform extensive experiments to assess the effectiveness of applying LLMs to key time series tasks, including forecasting, classification, imputation, and anomaly detection. We compare the performance of LLMs against simpler baseline models, such as single-layer linear models and randomly initialized LLMs. Our results reveal that LLMs offer minimal advantages for these core time series tasks and may even distort the temporal structure of the data. In contrast, simpler models consistently outperform LLMs while requiring far fewer parameters. Furthermore, we analyze existing reprogramming techniques and show, through data manifold analysis, that these methods fail to effectively align time series data with language and display "pseudo-alignment" behavior in embedding space. Our findings suggest that the performance of LLM-based methods in time series tasks arises from the intrinsic characteristics and structure of time series data, rather than any meaningful alignment with the language model architecture. We release the code for experiments here: https://github.com/IcurasLW/Official-Repository_Understanding_LLM_for_Time_Series_Analysis.git
+
+[p02-left-002 | text | sec=1 Introduction / 2 Related Works | p.2]
+To validate the necessity of LLMs for foundational time series tasks, we conduct extensive experiments with four state-of-the-art LLM4TS methods focused on long-term forecasting, classification, anomaly detection, and imputation. Surprisingly, our empirical results reveal that LLMs underperform compared to simpler ablation models, such as single-layer linear backbones and randomly initialized models. In addition, we systematically deconstruct existing reprogramming techniques: LayerNorm fine-tuning, text-time alignment and LoRA fine-tuning[14] to further understand the impacts of existing reprogramming LLMs approach for time series through the modality alignment perspective. Our analysis reveals: (1) LLMs are less effective for foundational time series tasks and not computationally worthwhile compared to simpler methods. (2) Reprogramming LLM4TS methods display "pseudo-alignment" behavior, where is a condition in which the statistical means (e.g., centroids) of different modality distributions appear aligned in a shared latent space, while the full distributions themselves, particularly their variances and higher-order structures, remain misaligned. This statistical fact hinders the reasoning capabilities of LLMs. (3) Existing reprogramming techniques are generally less efficient in capturing temporal dependencies compared to straightforward architectures, such as single-layer linear models. (4) The performance of LLMs for TS came from the internal structure of time series data instead of language knowledge. This paper aims to investigate the effectiveness of LLMs on general time series tasks and the mechanisms behind reprogramming LLMs, providing insights for successful LLM reprogramming strategies. To sum up, the contributions of this paper can be summarized:
+
+[p04-forecasting | text | sec=5.1 Forecasting | p.4]
+Forecasting: Table. 2 shows the average forecasting results. Impressively, the Random variant achieves similar performance to, and even outperforms, the original LLM on Time-LLM and S2IP across different scales of forecasting datasets. Among all models and variants, the single-layer linear variant consistently achieves the best results across the majority of forecasting tasks. This finding aligns with the nature of time series data, where it’s sparsity and low information density often lead to overfitting by employing large models [35, 38]. Notably, the reproduced results of Time-LLM are significantly lower than the original reported performance, showing no wins when compared to simpler baselines. Although Time-LLM utilizes cross-attention and in-context learning to align time series data with the language tokens, the Random variant outperforms LLMs across all datasets. This suggests that the language knowledge embedded in the 32-layer LLaMa model used by Time-LLM may not be fully activated. Interestingly, we observed that the use of LLMs does not consistently outperform performance and even degrade it for datasets such as ETTh1, ETTh2, ETTm1, ETTm2, and Illness compared to the original LLM implementation. This also implies that LLMs may be prone to overfitting in time series forecasting tasks. For larger datasets, such as Weather, Traffic, and ECL, LLM models still fail to perform well. Although LLM models like OFA, CALF, and S2IP achieve some victories across various datasets, the improvements are not substantial when compared to other baseline models. In short, the employment of LLMs does not show a strong performance discrepancy, and even degrade the performance over simple baseline in time series forecasting task.
+
+[p09-right-002 | text | sec=6 Preliminary Solution / 7 Conclusion / 8 Acknowledge | p.9]
+7 Conclusion This work questions the effectiveness of applying Large Language Models to general time series modeling tasks such as forecasting, imputation, anomaly detection, and classification. Our findings demonstrate that language knowledge is not essential for time series analysis, but depress the performance in many time series dataset and significantly increase the computational resource. Furthermore, reprogramming approaches, which aim to adapt LLMs to time series tasks, fail to capture temporal features as effective as a simple models. One of the primary reasons for this shortfall is the "pseudo-alignment" between the inherent structure of time series and the language, which limits the ability of language knowledge to contribute meaningfully to time series tasks.
+
+[p02-right-002 | text | sec=1 Introduction / 2 Related Works | p.2]
+time series tasks, including forecasting, imputation, classification, and anomaly detection. Our analysis reveals that
+
+[p05-right-002 | text | sec=5.1 Results | p.5]
+Classification: In Table. 5, we follow the same experimental setup as in OFA, selecting 10 multivariate datasets from the UEA time series archive. The average results from these datasets are presented in Table 19. Notably, although the LLM model does not outperform all of the simple baseline models, it shows significant
+
+[p04-anomaly-start | text | sec=5.1 Anomaly Detection | p.4]
+Anomaly Detection: In Table. 4, we observe the same conclusion as forecasting, that LLM is not the key component for anomaly detection. Anomaly Detection task has imbalanced distribution label, we reported the F1 score in Table 4 and compare four LLM4TS methods with their simple variants. We also include the additional
+
+[p03-datasets | text | sec=4.2 Dataset and Reproduction | p.3]
+For a fair comparison, we evaluate the above LLM4TS models on multiple benchmark datasets, which are used in the experiments of One-Fits-All[44] and Time Series Library Benchmark[32]. (1) Long-term forecasting: ETT (m1, m2, h1, h2), ECL, Weather, Illness, Traffic. (2) Imputation: ETT (m1, m2, h1, h2), ECL and Weather. (3) Anomaly Detection: SMD, SWaT, PSM, SMAP and MSL. (4) Classification: 10 UEA datasets used in One-Fits-All experiments.
+
+[p01-right-004 | text | sec=Front matter / Abstract / 1 Introduction | p.1]
+Recent studies[11, 15, 18, 19, 24, 44] explore a potential utilization of the Large Language Model for Time Series (LLM4TS) by reprogramming the LLM to adapt the underlying data manifold of time series. These LLM4TS methods demonstrate that LLMs can achieve and even outperform the time series expert network in general time series tasks such as forecasting, classification, anomaly detection and imputation. Some researchers [19, 24, 44] believe that time series data and language share a similar training scheme behind the scenes: predict the tokens for the next sequence length based on historical measurements. Previous studies [20, 39] claim
+
+[p06-left-002 | text | sec=5.1 Results / 5.2 Temporal Dependency | p.6]
+Overall, our extensive experiments show the existing reprogramming approach usually fails on time series modelling while the employment of LLM significantly increase the computational efforts. The performance of reprogramming LLM is less effective than simple linear and the impressive results from Random ablation further demonstrated the performance of LLM4TS does not rely on the language knowledge but time series data itself.
+
+[p04-imputation | text | sec=5.1 Imputation | p.4]
+Imputation: Table 3 presents the imputation performance across various models. Notably, OFA outperforms others, winning in 6 out of 12 cases across all datasets, though its improvement over the Random variant is not substantial. Interestingly, the LLM variants of TimeLLM, CALF, and S2IP did not achieve any wins in terms of MSE or MAE metrics. However, the Random variant of TimeLLM and the LayerNorm variant of CALF show significant improvements of 58% and 24%, respectively, over their LLM counterparts. Among the LLM-based models, CALF demonstrates the poorest performance in computational tasks, falling well behind other reprogramming methods. This suggests challenges in aligning time series predictions with language-based learning. In contrast, TimeLLM performs impressively within the LLM4TS approaches, showing substantial improvements, particularly on smaller datasets such as ETTh1 and ETTh2. OFA, despite being the simplest reprogramming approach, fine-tuning only the LayerNorm layer, achieves the highest number of wins compared to other LLM4TS methods. Overall, this analysis indicates that LLM backbones may not be well-suited for imputation tasks, as several simpler baseline methods outperform them in many cases.
+
+[p07-right-001 | text | sec=5.2 Temporal Dependency / 5.3 Modality Alignment | p.7]
+Figure 1 and Figure 2 display the ACF and forecasting plots for the OFA model. Notably, the GPT-2 performs statistically worse than both the Linear and NoLLM models, demonstrating a reduced ability to capture temporal features, as reflected by diverged Durbin- Watson statistics away from 2. Moreover, the residual ACF plots for the LLM across both datasets exhibit clear sinusoidal patterns, typically indicative of strong seasonality and correlation patterns in the residuals, which violates the assumption of residual independence in time series modelling. In the ETTh1 dataset, this sinusoidal trend is particularly significant than Linear and NoLLM, extending beyond the confidence intervals. Conversely, for both the Linear and NoLLM models, most of the correlation scores fall within the confidence interval, suggesting no significant autocorrelation at different lags underneath the confidence region. This indicates that these models have effectively captured temporal feature of the time series in the Illness dataset, leaving little insignificant variance. Although the LLM’s results for the Illness dataset appear to meet the residual independence assumption, the autocorrelation still displays a more pronounced sinusoidal pattern compared to the Linear and NoLLM models. LLMs even sometimes displays better MSE performance, but the Durbin-Watson statistic is lower than the simple baseline. For example, CALF shows lower MSE and MAE in ETTh1 than Linear and NoLLM variants, but their corresponding Durbin-Statistics are 0.3450, 0.3588, 0.3641 for LLMs, Linear and NoLLM respectively. The additional results, presented in the Appendix E, further support these findings.
+
+[p02-left-001 | text | sec=1 Introduction / 2 Related Works | p.2]
+that the reprogramming techniques, such as fine-tuning LayerNorm and multihead attention alignment to text prototypes, can capture the underlying data manifold of time series from a language perspective. However, we argue that the impressive results come from the sparsity and internal structure of time series instead of language knowledge. In addition, many linear-based evidence such as (DLinear[38], FITS[35] and OLS[30]) can achieve SOTA performance without the complexity of LLMs on time series forecasting task. Moreover, time series data often exhibit sparse, stronger temporal correlation than language. For instance, a word at the end of the sentence may be strongly correlated with the word at the beginning of the sentence while a time reading often correlates to its adjacent readings given the fact of decaying autocorrelation [27]. Furthermore, time series data naturally exhibit stronger temporal relationships, such as seasonal and trend patterns over certain time lags, whereas language data rarely displays such clear patterns in real-world contexts. The temporal dependencies in language are more contextual and less deterministic. Words influence each other based on meaning, syntax, and grammar, rather than strictly on past values, making the attention mechanism fit more on text data than time series [38]. Although an existing work [28] has discussed the impacts of LLM for time series data, the paper is limited to forecasting tasks with incomplete studies for other important tasks and lacks of in-depth understanding of the reprogramming mechanism of LLMs. It still remains unclear if LLMs capture the time dependency effectively as a simple model and why LLMs can perform time series tasks with reprogramming techniques.
+
+[p04-left-008 | text | sec=4.3 Model Variants / 5.1 Results | p.4]
+Series Modeling? To validate the effectiveness of Language knowledge, we implement intensive ablation study in four significant tasks. As Time-LLM, CALF, S2IP are specific forecasting models without implementation for other tasks. We use the benchmark implementation from Time Series Library [32] to preprocess data and change only the projection head for the downstream task. To be a fair comparison, we keep the original implementation and parameters given by the authors and we search for the best learning rate for model convergence for other tasks.
+
+[p09-right-001 | text | sec=6 Preliminary Solution / 7 Conclusion / 8 Acknowledge | p.9]
+alignment loss function involved. We can see the UMAP plot shown in Figure 4. The time series data token is mapping on the general outline of Language tokens instead of moving the centroid over language distribution. In Table 6, we compare the performance of baseline models with Mixer module inserted before LLMs without changing any parameter indicated in the original implementation. It is clear that the performance improvement is notably significant. The mixer we employed in this paper is a preliminary solution to address "Pseudo-Alignment" problem and we consider a comprehensive solution as a future work.
+
+[p01-right-003 | text | sec=Front matter / Abstract / 1 Introduction | p.1]
+1 Introduction The capability of Large Language Models (LLMs) spans the application to content recommendations of e-commerce, online finance analysis, and multivariate sensory data analysis[17, 33, 40]. In particular, machine learning for multivariate time series data contains many tasks such as ECG data classification[5, 26], ICU monitoring[41, 42] and online traffic flow forecasting [4, 17]. Time series analysis method spans from statistical methods (e.g. ARIMA) to deep learning-based frameworks (e.g. Informer[43]). Due to the great success of LLMs for natural language processing. LLMs is known to have large knowledge of the understanding of multimodal data and strong reasoning capacity [1, 37]. Language is one of the common sequential data structures similar to time series, where the implication of each token temporally depends on the neighbour tokens. This intriguing intuition raises surge explorations on reprogram LLM to time series data.
+
+[p08-right-001 | text | sec=5.3 Modality Alignment | p.8]
+transform each feature to 𝑁 (0, 1), maintaining the internal structure of the original data rather than aligning time series directly to language. In contrast, random variants—where the multi-head attention and feed-forward layers are randomly initialized and only train the LayerNorm layer—show a more varied feature distribution than LLM due to randomly initialized attention layer. It is also easy to understand that the UMAP plot of Random initialization shows distinct discrepancy with language tokens since the language knowledge is removed. Considering the performance of Random and LLM are similar across 4 time series task, we observe that the internal structure of time series exhibit similar in LLM and Random (See Figure 18 in Appendix E), which further prove our stands that multihead attention trained on language knowledge can potentially raise those irrelevant feature in time series.
+
+[p11-right-026 | text | sec=Appendices A–E | p.11]
+• Imputation and Anomaly Detection: We keep the OFA
+
+[p02-right-010 | text | sec=1 Introduction / 2 Related Works | p.2]
+2 Related Works Reprogramming LLM for Time Series Task. Recently, LLMs have shown their strong cross-modalities learning capacity across domains and modalities [1, 16, 22, 44]. One-Fits-All believes LLM perform similar mechanism between language and time series data and fine-tune the positional encoding and layernorm layer to perform general time series tasks. Similarly, S2IP[24] decomposes time series before LLM with layernorm fine-tune to reveal clear trend and seasonality features. On the other hand, LLM4TS [3] fine-tuning the whole GPT2 model with LoRa to perform time series task. CALF[19] attempt to align the time series prediction from text prototype and raw time series by consistency loss. In addition, LLMTime [12] and Time-LLM[16] transfer LLM in zero-shot setting for forecasting task. Specifically, LLMTime converts each numerical reading to a series string of numbers. Time-LLM incorporates in-context learning and aligns the time series token with text prototypes by one layer cross-attention. The optimized object of reprogramming LLM for time series is to align time series data with language distribution so as that activate the powerful reasoning ability of LLM for time series tasks.
+
+[p05-left-001 | text | sec=5.1 Results | p.5]
+results in Appendix D for details comparison. OFA with LLM wins only MSL dataset and the performance does not significantly outperform other simple variants. Time-LLM and S2IP perform much worse than OFA and has zero wins compared to other ablation model. CALF wins two dataset and the performance is similar to NoLLM, making LLM is not computational worthy for this minor improvement. In short, the best backbone across all dataset and
+
+[p02-right-011 | text | sec=1 Introduction / 2 Related Works | p.2]
+Light-weight Model for Time Series Data. Apart from the heavy architecture of LLM, there are light-weight methods modelling the time series data from the perspective of linearity. DLinear[3 challenges Transformer-based methods with attention is difficult to capture the strictly temporal relationship between time steps and defeats many Transformer-based architectures by one layer simple linear MLP. TSMixer[8], follows this idea to further improve performance by mixing inter and intra time series relationship with multiple MLPs. Similarly, FITS[35] models time series with selected frequency components by MLP, achieving SOTA performance with the least parameters. OSL[30] even abandons the deep learning framework, but statically fits an explicit solution of the linear regression function, proving that a simple Linear function can achieve SOTA performance as a complex deep learning framework. These are solid evidence that inspires us to further investigate whether an LLM is computational-worthy for time series tasks due to the high cost of resources.
+
+[p02-right-008 | text | sec=1 Introduction, contribution list | p.2]
+• To the best of our knowledge, we are the first to comprehensively validate the feasibility of LLMs across all time series tasks from the perspective of modality alignment.
+
+[p02-right-007 | text | sec=1 Introduction / 2 Related Works | p.2]
+significantly more variability than language, which hinders the ability of LLMs to effectively leverage the knowledge of LLM in time series analysis.
+
+[p06-left-001 | text | sec=5.1 Results / 5.2 Temporal Dependency | p.6]
+improvement despite being among the lower-performing models overall. Moreover, we observed that Time-LLM is not well-suited for multivariate classification tasks without substantial modifications to the original implementation, as it is primarily designed to generate prefix prompts for univariate time series. As a result, Time-LLM often fails to capture interactions between different time series variables, while also incurring extremely high computational costs per sample. We give full experiments results in Appendix.D.
+
+[p05-right-001 | text | sec=5.1 Results | p.5]
+method is Linear and Random with 5/20 wins and the LLM wins only 3/20.
+
+[t03 | table | sec=5.1 Results / 5.2 Temporal Dependency | p.6 | Table 3]
+One-Fits-ALL
+LLM Random LN Att Trans NoLLM Original
+Dataset
+MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE
+ECL 0.085 0.204 0.087 0.204 0.091 0.213 0.088 0.209 0.086 0.206 0.098 0.222 0.090 0.207
+ETTh1 0.068 0.174 0.067 0.172 0.132 0.236 0.091 0.200 0.115 0.221 0.134 0.237 0.069 0.173
+ETTh2 0.051 0.144 0.050 0.143 0.065 0.169 0.056 0.160 0.059 0.161 0.064 0.168 0.048 0.141
+ETTm1 0.027 0.108 0.042 0.130 0.082 0.181 0.064 0.164 0.069 0.168 0.083 0.182 0.028 0.105
+ETTm2 0.022 0.086 0.026 0.098 0.035 0.118 0.031 0.113 0.031 0.113 0.034 0.116 0.021 0.084
+Weather 0.032 0.058 0.031 0.057 0.035 0.067 0.034 0.066 0.033 0.064 0.036 0.069 0.031 0.056
+Wins 3 3 3 3 0 0 0 0 0 0 0 0 - -
+Time-LLM
+LLM Random LN Att Trans NoLLM Original
+Dataset
+MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE
+ECL 0.009 0.082 0.008 0.080 0.022 0.123 0.020 0.116 0.032 0.133 0.021 0.119 - -
+ETTh1 0.019 0.093 0.010 0.067 0.063 0.168 0.054 0.151 0.011 0.070 0.010 0.067 - -
+ETTh2 0.032 0.141 0.006 0.051 0.036 0.127 0.077 0.182 0.058 0.160 0.003 0.038 - -
+ETTm1 0.011 0.067 0.006 0.053 0.023 0.097 0.109 0.212 0.056 0.155 0.011 0.069 - -
+ETTm2 0.012 0.071 0.001 0.027 0.015 0.078 0.018 0.081 0.006 0.049 0.002 0.029 - -
+Weather 0.056 0.129 0.014 0.034 0.013 0.037 0.020 0.051 0.013 0.036 0.008 0.030 - -
+Wins 0 0 4 4 0 0 0 0 0 0 3 3 - -
+CALF
+LLM Random LN Att Trans NoLLM Original
+Dataset
+MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE
+ECL 0.138 0.255 0.199 0.309 0.104 0.225 0.155 0.271 0.121 0.242 0.161 0.271 - -
+ETTh1 0.299 0.306 0.363 0.363 0.267 0.304 0.373 0.389 0.288 0.320 0.421 0.388 - -
+ETTh2 0.288 0.389 0.234 0.344 0.202 0.318 0.205 0.320 0.388 0.402 0.231 0.342 - -
+ETTm1 0.233 0.305 0.246 0.314 0.160 0.235 0.261 0.306 0.167 0.239 0.186 0.215 - -
+ETTm2 0.171 0.291 0.169 0.308 0.105 0.225 0.133 0.257 0.102 0.223 0.132 0.256 - -
+Weather 0.094 0.137 0.091 0.135 0.085 0.134 0.087 0.137 0.087 0.152 0.086 0.149 - -
+Wins 0 0 0 0 5 4 0 0 1 1 0 1 - -
+S2IP
+LLM Random LN Att Trans NoLLM Original
+Dataset
+MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE MSE MAE
+ECL 0.083 0.204 0.081 0.202 0.078 0.205 0.071 0.191 0.071 0.193 0.067 0.182 - -
+ETTh1 0.049 0.143 0.045 0.138 0.050 0.144 0.269 0.306 0.019 0.088 0.125 0.233 - -
+ETTh2 0.028 0.110 0.126 0.233 0.015 0.083 0.890 0.554 0.085 0.194 0.066 0.168 - -
+ETTm1 0.025 0.104 0.012 0.073 0.022 0.099 0.071 0.163 0.072 0.172 0.147 0.260 - -
+ETTm2 0.005 0.048 0.004 0.042 0.008 0.058 0.047 0.141 0.044 0.136 0.049 0.157 - -
+Weather 0.012 0.051 0.018 0.080 0.010 0.058 0.052 0.105 0.040 0.080 0.111 0.169 - -
+Wins 0 0 2 2 2 2 0 0 1 1 1 1 - -
+Table 3: Imputation Task: All results are averaged from experiments with missing data proportion { 12.5%, 25%, 37.5%, 50% }. We
+highlight the best performer in MSE index by Red and MAE by Blue. Appendix D shows full experiments results
+
+Verify the claim and return JSON.

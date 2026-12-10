@@ -1,0 +1,139 @@
+CLAIM:
+Among all models and variants, the single-layer linear variant consistently achieves the best results across the majority of forecasting tasks.
+
+CLAIM ANALYSIS:
+{'methods': ['single-layer linear variant'], 'datasets': [], 'metrics': [], 'numbers': [], 'scope_or_caveats': "The variant must rank best among all evaluated models and variants on more than half of the forecasting tasks. Check what 'consistently' means across metrics, horizons, or runs, and look for ties and exceptions. No specific metrics, datasets, or task counts are named.", 'search_queries': ['single-layer linear variant forecasting main results table', 'forecasting benchmark all models variants best performance by task', 'single-layer linear ablation forecasting metrics horizons', 'linear forecasting variant exceptions ties outperformed limitations']}
+
+RETRIEVED PAPER BLOCKS (24 of 186 total blocks):
+[p04-forecasting | text | sec=5.1 Forecasting | p.4]
+Forecasting: Table. 2 shows the average forecasting results. Impressively, the Random variant achieves similar performance to, and even outperforms, the original LLM on Time-LLM and S2IP across different scales of forecasting datasets. Among all models and variants, the single-layer linear variant consistently achieves the best results across the majority of forecasting tasks. This finding aligns with the nature of time series data, where it’s sparsity and low information density often lead to overfitting by employing large models [35, 38]. Notably, the reproduced results of Time-LLM are significantly lower than the original reported performance, showing no wins when compared to simpler baselines. Although Time-LLM utilizes cross-attention and in-context learning to align time series data with the language tokens, the Random variant outperforms LLMs across all datasets. This suggests that the language knowledge embedded in the 32-layer LLaMa model used by Time-LLM may not be fully activated. Interestingly, we observed that the use of LLMs does not consistently outperform performance and even degrade it for datasets such as ETTh1, ETTh2, ETTm1, ETTm2, and Illness compared to the original LLM implementation. This also implies that LLMs may be prone to overfitting in time series forecasting tasks. For larger datasets, such as Weather, Traffic, and ECL, LLM models still fail to perform well. Although LLM models like OFA, CALF, and S2IP achieve some victories across various datasets, the improvements are not substantial when compared to other baseline models. In short, the employment of LLMs does not show a strong performance discrepancy, and even degrade the performance over simple baseline in time series forecasting task.
+
+[p04-left-003 | text | sec=4.3 Model Variants / 5.1 Results | p.4]
+Linear is a model variant where the LLM backbone is replaced by a simple linear and LayerNorm layer. This is motivated by previous lightweight works such as DLinear[38] and FITS[35]. We hypothesize that the inherent sparsity of time series data makes it more conducive to learning through linear functions, offering a more efficient approach compared to complex LLM architectures.
+
+[p04-left-008 | text | sec=4.3 Model Variants / 5.1 Results | p.4]
+Series Modeling? To validate the effectiveness of Language knowledge, we implement intensive ablation study in four significant tasks. As Time-LLM, CALF, S2IP are specific forecasting models without implementation for other tasks. We use the benchmark implementation from Time Series Library [32] to preprocess data and change only the projection head for the downstream task. To be a fair comparison, we keep the original implementation and parameters given by the authors and we search for the best learning rate for model convergence for other tasks.
+
+[p01-abstract | text | sec=Abstract | p.1]
+Large Language Models (LLMs) have demonstrated impressive performance in time series analysis and seems to understand the time temporal relationship well than traditional transformer-based approaches. However, since LLMs are not designed for time series tasks, simpler models—like linear regressions can often achieve comparable performance with far less complexity. In this study, we perform extensive experiments to assess the effectiveness of applying LLMs to key time series tasks, including forecasting, classification, imputation, and anomaly detection. We compare the performance of LLMs against simpler baseline models, such as single-layer linear models and randomly initialized LLMs. Our results reveal that LLMs offer minimal advantages for these core time series tasks and may even distort the temporal structure of the data. In contrast, simpler models consistently outperform LLMs while requiring far fewer parameters. Furthermore, we analyze existing reprogramming techniques and show, through data manifold analysis, that these methods fail to effectively align time series data with language and display "pseudo-alignment" behavior in embedding space. Our findings suggest that the performance of LLM-based methods in time series tasks arises from the intrinsic characteristics and structure of time series data, rather than any meaningful alignment with the language model architecture. We release the code for experiments here: https://github.com/IcurasLW/Official-Repository_Understanding_LLM_for_Time_Series_Analysis.git
+
+[p04-imputation | text | sec=5.1 Imputation | p.4]
+Imputation: Table 3 presents the imputation performance across various models. Notably, OFA outperforms others, winning in 6 out of 12 cases across all datasets, though its improvement over the Random variant is not substantial. Interestingly, the LLM variants of TimeLLM, CALF, and S2IP did not achieve any wins in terms of MSE or MAE metrics. However, the Random variant of TimeLLM and the LayerNorm variant of CALF show significant improvements of 58% and 24%, respectively, over their LLM counterparts. Among the LLM-based models, CALF demonstrates the poorest performance in computational tasks, falling well behind other reprogramming methods. This suggests challenges in aligning time series predictions with language-based learning. In contrast, TimeLLM performs impressively within the LLM4TS approaches, showing substantial improvements, particularly on smaller datasets such as ETTh1 and ETTh2. OFA, despite being the simplest reprogramming approach, fine-tuning only the LayerNorm layer, achieves the highest number of wins compared to other LLM4TS methods. Overall, this analysis indicates that LLM backbones may not be well-suited for imputation tasks, as several simpler baseline methods outperform them in many cases.
+
+[p02-left-002 | text | sec=1 Introduction / 2 Related Works | p.2]
+To validate the necessity of LLMs for foundational time series tasks, we conduct extensive experiments with four state-of-the-art LLM4TS methods focused on long-term forecasting, classification, anomaly detection, and imputation. Surprisingly, our empirical results reveal that LLMs underperform compared to simpler ablation models, such as single-layer linear backbones and randomly initialized models. In addition, we systematically deconstruct existing reprogramming techniques: LayerNorm fine-tuning, text-time alignment and LoRA fine-tuning[14] to further understand the impacts of existing reprogramming LLMs approach for time series through the modality alignment perspective. Our analysis reveals: (1) LLMs are less effective for foundational time series tasks and not computationally worthwhile compared to simpler methods. (2) Reprogramming LLM4TS methods display "pseudo-alignment" behavior, where is a condition in which the statistical means (e.g., centroids) of different modality distributions appear aligned in a shared latent space, while the full distributions themselves, particularly their variances and higher-order structures, remain misaligned. This statistical fact hinders the reasoning capabilities of LLMs. (3) Existing reprogramming techniques are generally less efficient in capturing temporal dependencies compared to straightforward architectures, such as single-layer linear models. (4) The performance of LLMs for TS came from the internal structure of time series data instead of language knowledge. This paper aims to investigate the effectiveness of LLMs on general time series tasks and the mechanisms behind reprogramming LLMs, providing insights for successful LLM reprogramming strategies. To sum up, the contributions of this paper can be summarized:
+
+[p04-left-002 | text | sec=4.3 Model Variants / 5.1 Results | p.4]
+4.3 Model Variants Random is a model variant where the LLM parameters are reinitialized, and only the LayerNorm layer is fine-tuned. In this setup, the attention and feedforward layers encapsulate the LLM’s language knowledge. This approach allows for an investigation into whether the pre-existing language knowledge is truly beneficial for time series tasks.
+
+[p04-left-005 | text | sec=4.3 Model Variants / 5.1 Results | p.4]
+NoLLM is the variant that removes LLM backbone and passes the input embedding directly to output projection, which examines LLM architecture contributes to time series modeling. This variant aims to investigate if LLM structure is necessary for time series modelling.
+
+[p07-right-001 | text | sec=5.2 Temporal Dependency / 5.3 Modality Alignment | p.7]
+Figure 1 and Figure 2 display the ACF and forecasting plots for the OFA model. Notably, the GPT-2 performs statistically worse than both the Linear and NoLLM models, demonstrating a reduced ability to capture temporal features, as reflected by diverged Durbin- Watson statistics away from 2. Moreover, the residual ACF plots for the LLM across both datasets exhibit clear sinusoidal patterns, typically indicative of strong seasonality and correlation patterns in the residuals, which violates the assumption of residual independence in time series modelling. In the ETTh1 dataset, this sinusoidal trend is particularly significant than Linear and NoLLM, extending beyond the confidence intervals. Conversely, for both the Linear and NoLLM models, most of the correlation scores fall within the confidence interval, suggesting no significant autocorrelation at different lags underneath the confidence region. This indicates that these models have effectively captured temporal feature of the time series in the Illness dataset, leaving little insignificant variance. Although the LLM’s results for the Illness dataset appear to meet the residual independence assumption, the autocorrelation still displays a more pronounced sinusoidal pattern compared to the Linear and NoLLM models. LLMs even sometimes displays better MSE performance, but the Durbin-Watson statistic is lower than the simple baseline. For example, CALF shows lower MSE and MAE in ETTh1 than Linear and NoLLM variants, but their corresponding Durbin-Statistics are 0.3450, 0.3588, 0.3641 for LLMs, Linear and NoLLM respectively. The additional results, presented in the Appendix E, further support these findings.
+
+[p05-left-001 | text | sec=5.1 Results | p.5]
+results in Appendix D for details comparison. OFA with LLM wins only MSL dataset and the performance does not significantly outperform other simple variants. Time-LLM and S2IP perform much worse than OFA and has zero wins compared to other ablation model. CALF wins two dataset and the performance is similar to NoLLM, making LLM is not computational worthy for this minor improvement. In short, the best backbone across all dataset and
+
+[p11-right-023 | text | sec=Appendices A–E | p.11]
+C.1 Model and Parameter We reproduce the results of OFA, TimeLLM, CALF and S2IP using a public time series benchmark adopt by the authors: Time Series Library[32]. We keep the same data preprocessing methods as the original papers. Since OFA implement four time series task, we do not change any model and dataset parameter of OFA. All LLM4TS methods have implement the time series forecasting task, we keep the original parameters as it is except for batch size in Time-LLM to fit our device. Specifically, we list all the changes we made for all models and tasks:
+
+[p04-anomaly-start | text | sec=5.1 Anomaly Detection | p.4]
+Anomaly Detection: In Table. 4, we observe the same conclusion as forecasting, that LLM is not the key component for anomaly detection. Anomaly Detection task has imbalanced distribution label, we reported the F1 score in Table 4 and compare four LLM4TS methods with their simple variants. We also include the additional
+
+[p06-left-002 | text | sec=5.1 Results / 5.2 Temporal Dependency | p.6]
+Overall, our extensive experiments show the existing reprogramming approach usually fails on time series modelling while the employment of LLM significantly increase the computational efforts. The performance of reprogramming LLM is less effective than simple linear and the impressive results from Random ablation further demonstrated the performance of LLM4TS does not rely on the language knowledge but time series data itself.
+
+[p05-right-001 | text | sec=5.1 Results | p.5]
+method is Linear and Random with 5/20 wins and the LLM wins only 3/20.
+
+[t04 | table | sec=5.2 Temporal Dependency / 5.3 Modality Alignment | p.7 | Table 4]
+Dataset
+Method Variants
+SMD MSL SMAP SWaT PSM Win
+AFO
+LLM 84.23 82.43 68.88 92.58 97.08 1
+Random 84.34 81.17 69.22 92.51 97.08 1
+Linear 86.78 77.50 66.06 92.45 97.20 2
+Att 86.32 77.52 68.91 92.84 94.97 1
+Trans 85.93 77.90 67.08 88.75 96.80 0
+NoLLM 83.89 82.00 66.12 91.63 94.72 0
+Original 86.89 82.45 68.88 94.23 97.13 -
+MLL-emiT
+LLM 82.13 66.74 66.55 86.26 88.01 0
+Random 82.22 66.29 66.88 87.11 85.68 2
+Linear 82.65 66.40 65.62 84.54 88.28 1
+Att 80.50 56.70 65.62 82.57 84.96 0
+Trans 81.18 65.40 65.60 84.56 88.56 2
+NoLLM 82.05 63.33 65.92 82.82 86.03 0
+Original - - - - - -
+FLAC
+LLM 83.14 83.04 67.44 94.13 94.75 2
+Random 83.50 83.02 67.40 94.13 96.63 1
+Linear 84.31 74.56 66.19 91.02 94.58 0
+Att 83.68 83.04 68.87 87.02 96.76 2
+Trans 84.41 72.64 66.27 87.24 95.07 1
+NoLLM 82.82 83.04 67.32 94.13 96.70 2
+Original - - - - - -
+PI2S
+LLM 81.17 77.93 68.94 81.45 95.17 0
+Random 81.44 77.98 68.10 81.46 95.44 1
+Linear 82.99 78.11 70.78 79.23 96.45 2
+Att 80.35 68.52 67.80 80.08 96.85 1
+Trans 80.66 69.04 66.31 80.94 96.29 0
+NoLLM 81.28 79.45 68.83 79.24 96.14 1
+Original - - - - - -
+Table 4: Anomaly Detection Task: We calculate the F1 score
+(%) for each experiment and highlight the best performance
+compared in 6 different models by Red. Appendix D shows
+full experiment results for Precision and Recall
+
+[t01 | table | sec=4.3 Model Variants / 5.1 Results | p.4 | Table 1]
+#Params of Variants
+Method M. Align Finetune Backbone
+LLM Random Linear Att Trans NoLLM
+OFA ✗ ✓ 6-layers GPT2 82.33 M 82.33 M 1.71 M 4.75 M 7.22 M 1.12 M
+Time-LLM ✓ ✗ 32-layers LLama 6657.86 M 6657.86 M 92.63 M 94.99 M 98.14 M 92.04 M
+CALF ✓ ✓ 6-layers GPT2 180.10 M 180.10 M 17.46 M 22.18 M 28.49 M 16.28 M
+S2IP ✓ ✓ 6-layers GPT2 172.47 M 172.47 M 91.15M 93.52 M 96.66 M 90.56 M
+Table 1: Model Statistics
+
+[p03-reproduction | text | sec=4.2 Dataset and Reproduction | p.3–4 (printed 4028–4029)]
+As Time-LLM, CALF, and S2IP only implement time series forecasting task in the original implementation. We adopt the dataset setting from OFA and the best parameter they used in forecasting task to finetune the best learning rate for convergence. All experiments are reproduced on 4 × RTX4090 24GB, 1 × A6000 48GB, and 4 × A100-SXM4-40GB. For S2IP and TimeLLM, we accelerate their data processing procedure by data parallel processing. In the original implementation, S2IP and Time-LLM generate data in the model forward function, which uses only one CPU processor to process the batch data and significantly slow down the training speed without fully utilising GPU capacity. We implement the data processing procedure of S2IP and Time-LLM in the Torch DataLoader class for parallel data processing. We give detailed reproduction notes in Appendix C.
+
+[p06-left-001 | text | sec=5.1 Results / 5.2 Temporal Dependency | p.6]
+improvement despite being among the lower-performing models overall. Moreover, we observed that Time-LLM is not well-suited for multivariate classification tasks without substantial modifications to the original implementation, as it is primarily designed to generate prefix prompts for univariate time series. As a result, Time-LLM often fails to capture interactions between different time series variables, while also incurring extremely high computational costs per sample. We give full experiments results in Appendix.D.
+
+[p04-left-007 | heading | sec=4.3 Model Variants / 5.1 Results | p.4]
+5.1 Is LLM Improving Performance for Time
+
+[p08-figures | other | sec=5.3 Modality Alignment | p.8 | Figures 1–3]
+Figure 1: Residual ACF and forecasting plots of OFA on ETTh1 dataset. The Durbin-Watson Statistic for LLM, Linear and NoLLM
+are 0.3210, 0.3383, 0.3325
+Figure 2: Residual ACF and forecasting plots of OFA on Illness dataset. The Average Durbin-Watson Statistic for LLM, Linear
+and NoLLM are 0.127, 0.170, 0.167
+Figure 3: OFA on ETTh1 Dataset: (Column 1): Feature Map before Backbone. (Column 2): Feature Map after Backbone, GPT2
+Backbone displays a "pseudo-alignment" behaviour. (Column 3): UMAP Plot of Random and LLM Backbone, "Pseudo-alignment"
+simply transfer the centroid of TS token without interactions between language and TS.
+
+[p03-datasets | text | sec=4.2 Dataset and Reproduction | p.3]
+For a fair comparison, we evaluate the above LLM4TS models on multiple benchmark datasets, which are used in the experiments of One-Fits-All[44] and Time Series Library Benchmark[32]. (1) Long-term forecasting: ETT (m1, m2, h1, h2), ECL, Weather, Illness, Traffic. (2) Imputation: ETT (m1, m2, h1, h2), ECL and Weather. (3) Anomaly Detection: SMD, SWaT, PSM, SMAP and MSL. (4) Classification: 10 UEA datasets used in One-Fits-All experiments.
+
+[t05 | table | sec=5.2 Temporal Dependency / 5.3 Modality Alignment | p.7 | Table 5]
+Method LLM Random LN Att Trans NoLLM
+OFA 71.82 72.21 71.06 72.25 71.77 72.18
+Time-LLM 37.68 37.38 37.32 35.24 36.63 40.83
+CALF 69.78 69.46 70.19 70.43 70.29 69.17
+S2IP 68.96 68.73 67.65 69.00 67.71 69.15
+Table 5: Multivariate Classification Task: We calculate the
+Accuracy (%) by averaging the results from 10 classification
+dataset. We highlight the best results by Red. Appendix D
+shows full experiment results.
+
+[p04-left-006 | heading | sec=4.3 Model Variants / 5.1 Results | p.4]
+5 Results and Discussion
+
+[p04-left-004 | text | sec=4.3 Model Variants / 5.1 Results | p.4]
+Att and Trans are two variants that replace the LLM backbone with a layer of multi-head Attention and Transformer Encoder. These variants aim to examine if simple attention and transformer encoder layer can achieve similar results as complicated LLM.
+
+Verify the claim and return JSON.

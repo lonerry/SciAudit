@@ -1,0 +1,46 @@
+{
+  "run_id": "20261210T1700Z_codex_cli",
+  "created_utc": "2026-12-10T16:57:23.403011+00:00",
+  "base_commit": "f0e8826041d7fa6d2ebb6df0469b27f9c478f25a",
+  "config": {
+    "model": "gpt-6.2-sol",
+    "provider": "codex-cli/openai",
+    "top_k": 24,
+    "self_check": true,
+    "temperature": null,
+    "reasoning_effort": "CLI default (probe: none)",
+    "context_budget": null,
+    "max_output_tokens": null,
+    "max_technical_attempts": 1,
+    "corpus_sha256": "9ff9a1a11e2c2f0bc6c450fce146a63ffa1a27c5154e1760567efd22e2d018a8",
+    "inputs_sha256": "e808f083e93dd2c2d393c579b3155f560cf00e58bfa5253142730fb091424e4b",
+    "code_sha256": {
+      "run.py": "f66966f3a02fe330a5c2adde35e8cc82fbd25e32f4dd204cbce274861a286b35",
+      "src/__init__.py": "9e05e4297ae34fa4037cf389342284e08cd8d390a3f3c55d319b8ac333af52b5",
+      "src/agent.py": "5140247b864ab16166bc758f06b78c3785a8e9124148ec18ee41e4945262f767",
+      "src/baseline.py": "fda5eea8dee235d7dd1171da594a77899704097bd398cfa0d499427fee83eff5",
+      "src/codex_client.py": "9e62c00e612429d1e19f8855f4eaac4fe58fa13949ae077928a51a1f7f5b45fa",
+      "src/llm_client.py": "c90d101def2cda6054366cee75b8b11bc436ab92567cc9aa618d055e2bc96faf",
+      "src/paper_loader.py": "7f16a2c09b6bb408d666627e55cd7d6f78146f48a8b1e9c90b2260206e8832d9",
+      "src/retrieval.py": "d7cece330781294b4f2d28c0f5ece610895c4ec2ff7cbdebb559202f57d43460",
+      "src/validation.py": "bcfc6bf72729792c3fbec02c74c192bb9aa22a1f5d7c4487eeb235c6cf4d42de",
+      "scripts/run_agent3.py": "faf93d8d2536d6b71b82d152721cd0aad4ddeff71b368351a073afffc23700ec",
+      "requirements.txt": "693183b91e7538736939089227e76e32a7f0d6ef156c529ef3bdb5a38cb452d8"
+    }
+  },
+  "status": "failed",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "human_review": "pending",
+  "independence": "Only current claim, frozen article blocks and current-stage outputs are passed to inference.",
+  "error": "CLI inference failed or used tools; inspect C:\\Homework\\!Innopolis\\F26 технологии LLM\\agent3\\SciAudit\\logs\\agent3\\TS_ALIGNMENT_2025\\20261210T1700Z_codex_cli\\calls\\001_ts_alignment_01",
+  "program_elapsed_sec": 28.625,
+  "llm_stats": {
+    "total_calls": 0,
+    "prompt_tokens": 0,
+    "candidate_tokens": 0,
+    "total_tokens": 0,
+    "avg_latency_sec": 0.0
+  },
+  "cost": null
+}

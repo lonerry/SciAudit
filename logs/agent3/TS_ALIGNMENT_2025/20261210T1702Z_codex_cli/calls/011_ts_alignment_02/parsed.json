@@ -1,0 +1,20 @@
+{
+  "audit_passed": false,
+  "needs_more_evidence": false,
+  "followup_queries": [],
+  "changed_verdict": false,
+  "change_reason": "Table 2 closes the forecasting evidence gap and adds direct counterexamples. The overclaimed verdict stands.",
+  "verdict": "overclaimed",
+  "confidence": 0.99,
+  "predicted_eids": [
+    "t01",
+    "t02",
+    "t03",
+    "t04",
+    "t05"
+  ],
+  "issue_tags": [
+    "unsupported_generalization"
+  ],
+  "rationale_short": "Time-LLM NoLLM uses 92.04M parameters versus 6657.86M for its LLM (t01) and lowers ETTh2 imputation MSE from 0.032 to 0.003 (t03), but raises Traffic forecasting MSE from 0.424 to 0.434 (t02). The LLM also beats NoLLM on OFA MSL anomaly F1 (82.43% vs 82.00%, t04) and CALF mean classification accuracy (69.78% vs 69.17%, t05). Every Random variant matches its corresponding LLM's parameter count (t01)."
+}

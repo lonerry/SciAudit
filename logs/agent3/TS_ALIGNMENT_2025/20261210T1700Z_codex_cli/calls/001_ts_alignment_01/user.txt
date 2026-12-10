@@ -1,0 +1,4 @@
+CLAIM:
+In this study, we perform extensive experiments to assess the effectiveness of applying LLMs to key time series tasks, including forecasting, classification, imputation, and anomaly detection. We compare the performance of LLMs against simpler baseline models, such as single-layer linear models and randomly initialized LLMs.
+
+Extract facets and search queries as JSON.

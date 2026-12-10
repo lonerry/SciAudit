@@ -1,0 +1,12 @@
+{
+  "verdict": "insufficient",
+  "confidence": 0.96,
+  "predicted_eids": [
+    "p04-forecasting",
+    "p07-right-001"
+  ],
+  "issue_tags": [
+    "evidence_missing_or_incomplete"
+  ],
+  "rationale_short": "p04-forecasting reports small gains and some losses against simpler baselines, but its supporting Table 2 is absent. p07-right-001 reports that CALF has lower ETTh1 MSE and MAE than Linear and NoLLM without giving those errors. Retrieve Table 2 to verify the size and direction of the forecasting error differences."
+}

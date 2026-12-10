@@ -1,0 +1,12 @@
+{
+  "methods": ["simpler models (unspecified)", "large language models (LLMs, unspecified)"],
+  "datasets": [],
+  "metrics": ["model performance (metric unspecified)", "parameter count"],
+  "numbers": [],
+  "scope_or_caveats": "Simpler models are claimed to outperform LLMs consistently while using far fewer parameters. The claim gives no evaluation scope, performance metric, parameter reduction threshold, or statistical significance criterion.",
+  "search_queries": [
+    "simpler models LLM baselines benchmark performance results table",
+    "model size number of parameters simpler models LLM comparison",
+    "performance comparison across datasets tasks LLM exceptions limitations"
+  ]
+}

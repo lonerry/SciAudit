@@ -1,0 +1,4 @@
+CLAIM:
+In short, the employment of LLMs does not show a strong performance discrepancy, and even degrade the performance over simple baseline in time series forecasting task.
+
+Extract facets and search queries as JSON.

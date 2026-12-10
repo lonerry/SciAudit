@@ -1,0 +1,16 @@
+{
+  "methods": [
+    "LLMs (large language models)",
+    "simple baseline (unspecified)"
+  ],
+  "datasets": [],
+  "metrics": [],
+  "numbers": [],
+  "scope_or_caveats": "In time series forecasting, the claim reports little performance difference and worse performance than a simple baseline in some cases. It names no dataset or metric, defines no threshold for a strong difference, and makes no explicit claim of statistical significance or universal degradation.",
+  "search_queries": [
+    "time series forecasting LLM simple baseline performance comparison results table",
+    "LLM forecasting underperforms simple baseline forecast error",
+    "LLM forecasting marginal performance differences across datasets and forecast horizons",
+    "LLM time series forecasting baseline comparison limitations conditions"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "status": "timeout",
+  "timeout_sec": 300,
+  "final_response_received": false,
+  "partial_stdout_persisted": false,
+  "limitation": "subprocess.run raised TimeoutExpired before capture persistence; no final answer available",
+  "retry_policy": "one technical resume; retain all previous files; restart incomplete instance with fresh contexts"
+}

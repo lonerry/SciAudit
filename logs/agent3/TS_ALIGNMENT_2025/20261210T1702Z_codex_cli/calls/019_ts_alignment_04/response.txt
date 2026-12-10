@@ -1,0 +1,12 @@
+{
+  "audit_passed": false,
+  "needs_more_evidence": false,
+  "followup_queries": [],
+  "changed_verdict": true,
+  "change_reason": "Table 2 resolves the evidence gap and shows that Linear falls short of a majority even when ties count and the Original columns are excluded.",
+  "verdict": "overclaimed",
+  "confidence": 0.99,
+  "predicted_eids": ["t02", "t01", "p04-left-003"],
+  "issue_tags": ["unsupported_generalization"],
+  "rationale_short": "p04-left-003 defines Linear, and t01 identifies it as the third variant, labeled LN in t02. Comparing the lowest reported horizon-averaged scores across all t02 columns, Linear leads only on ECL (MSE 0.155, MAE 0.250), giving it 1 of 8 wins per metric against the 5 needed for a majority. Excluding Original and counting ties, Linear leads on 3 of 8 datasets for MSE and 2 of 8 for MAE."
+}

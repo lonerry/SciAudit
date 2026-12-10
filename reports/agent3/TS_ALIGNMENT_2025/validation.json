@@ -1,0 +1,23 @@
+{
+  "prediction_schema": {
+    "returncode": 0,
+    "stdout": "[OK] C:\\Homework\\!Innopolis\\F26 технологии LLM\\agent3\\SciAudit\\data\\drafts\\TS_ALIGNMENT_2025\\agent_raw.jsonl passed 'prediction' validation.\n",
+    "stderr": ""
+  },
+  "existing_submission": {
+    "returncode": 0,
+    "stdout": "[OK] Submission directory C:\\Homework\\!Innopolis\\F26 технологии LLM\\agent3\\SciAudit\\data\\submission is complete and valid: 12 claims across 2 papers (['P17', 'P50']).\n",
+    "stderr": ""
+  },
+  "tests": {
+    "returncode": 0,
+    "stdout": ".........                                                                [100%]\n9 passed in 0.22s\n",
+    "stderr": ""
+  },
+  "integrity": "pass",
+  "six_ordered_unique_ids": "pass",
+  "all_186_blocks_indexed": "pass",
+  "stages_and_clean_context": "pass",
+  "secret_scan": "pass",
+  "frozen_code_hashes": "pass"
+}

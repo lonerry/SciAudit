@@ -8,5 +8,7 @@ prompts/llm2/TS_ALIGNMENT_2025/** -text -whitespace
 reports/llm2/TS_ALIGNMENT_2025/** -text -whitespace
 sources/TS_ALIGNMENT_2025/** -text -whitespace
 sources/*.pdf binary
+logs/agent3/TS_ALIGNMENT_2025/** -text -whitespace
+reports/agent3/TS_ALIGNMENT_2025/** -text -whitespace
 sources/TS_ALIGNMENT_2025/*.pdf binary
 reports/contributions.md -text whitespace=cr-at-eol
