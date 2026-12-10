@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-12-09T19:49:07.492294+00:00",
+  "method": "baseline",
+  "enable_self_check": true,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "top_k": 10,
+  "input_path": "data/submission/inputs.jsonl",
+  "output_path": "data/submission/llm_raw.jsonl",
+  "num_instances": 24,
+  "llm_stats": {
+    "total_calls": 24,
+    "prompt_tokens": 561849,
+    "candidate_tokens": 3229,
+    "total_tokens": 565078,
+    "avg_latency_sec": 6.236
+  }
+}
