@@ -68,6 +68,21 @@ def _format_blocks(blocks: List[PaperBlock]) -> str:
     return "\n\n".join(b.format_for_prompt() for b in blocks)
 
 
+SCIENTIFIC_CHECKS = """
+General scientific audit rules: read table headers and metric direction, compute relevant
+comparisons from cell values rather than trusting a Wins row. Distinguish majority (>half)
+from largest win count; account for ties and rounding, comparison within a model family
+versus across all models, and wins versus statistical significance. Observed losses do not
+establish a causal mechanism. Finite experiment coverage does not establish a universal
+claim. Missing evidence of priority does not prove priority false. Abstract/conclusion
+repetitions alone do not establish empirical results. Do not invent unreadable figures,
+formulas or unavailable appendix results. If key evidence is missing, request targeted
+retrieval and explicitly retain residual limitations. Give concise checkable calculations.
+"""
+STAGE2_VERIFY_SYSTEM += SCIENTIFIC_CHECKS
+STAGE3_SELFCHECK_SYSTEM += SCIENTIFIC_CHECKS
+
+
 def _deterministic_check(
     claim_text: str, pred: Dict[str, Any], paper: PaperDocument
 ) -> Dict[str, Any]:
@@ -127,9 +142,14 @@ def run_agent_instance(
         "stage1_analysis": analysis,
         "stage1_queries": queries,
         "stage1_retrieved": [h.to_log_dict() for h in hits],
+        "stage1_context": _format_blocks(candidate_blocks),
+        "retrieval_scope": {"total_blocks": len(paper.blocks), "indexed_blocks": retriever.n_docs,
+                            "limitation": "Lexical ranking can miss semantic matches; figures limited to extracted text."},
         "stage2_raw": stage2_raw,
         "stage2_sanitized": prelim_pred,
         "stage2_sanitize_notes": prelim_notes,
+        "stage2_transformations": {k: {"before": stage2_raw.get(k), "after": v}
+                                   for k, v in prelim_pred.items() if stage2_raw.get(k) != v},
     }
 
     if not enable_self_check:
@@ -175,6 +195,9 @@ def run_agent_instance(
     log_entry["stage3_reretrieved"] = re_retrieved_log
     log_entry["stage3_final_raw"] = final_raw
     log_entry["stage3_sanitize_notes"] = final_notes
+    log_entry["stage3_transformations"] = {k: {"before": final_raw.get(k), "after": v}
+                                          for k, v in final_pred.items() if final_raw.get(k) != v}
+    log_entry["stage3_removed_metadata"] = sorted(set(final_raw) - set(final_pred))
     log_entry["verdict_changed_by_selfcheck"] = prelim_pred["verdict"] != final_pred["verdict"]
     log_entry["eids_changed_by_selfcheck"] = set(prelim_pred["predicted_eids"]) != set(
         final_pred["predicted_eids"]

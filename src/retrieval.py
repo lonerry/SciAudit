@@ -72,7 +72,7 @@ class PaperRetriever:
         self.paper = paper
         self.k1 = k1
         self.b = b
-        self.docs: List[PaperBlock] = [blk for blk in paper.blocks if blk.kind != "heading"]
+        self.docs: List[PaperBlock] = list(paper.blocks)
         self.tokenized_docs: List[List[str]] = [
             tokenize(f"{blk.section} {blk.label} {blk.text}") for blk in self.docs
         ]

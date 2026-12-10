@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-09T19:49:07.492294+00:00",
+  "timestamp_utc": "2026-12-10T17:28:05.535422+00:00",
   "method": "baseline",
   "enable_self_check": true,
   "model": "gemini-3.5-flash-lite",
@@ -7,13 +7,12 @@
   "top_k": 10,
   "input_path": "data/submission/inputs.jsonl",
   "output_path": "data/submission/llm_raw.jsonl",
-  "num_instances": 12,
+  "num_instances": 18,
   "llm_stats": {
-    "total_calls": 12,
-    "prompt_tokens": 561849,
-    "candidate_tokens": 3229,
-    "total_tokens": 565078,
-    "avg_latency_sec": 6.236
-  },
-  "note": "Current submission scope: P17 and P50 (12 claims); P28 to be merged separately."
+    "total_calls": 6,
+    "prompt_tokens": 160008,
+    "candidate_tokens": 762,
+    "total_tokens": 160770,
+    "avg_latency_sec": 3.183
+  }
 }

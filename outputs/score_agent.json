@@ -1,36 +1,36 @@
 {
   "overall": {
-    "n": 12,
+    "n": 18,
     "verdict_accuracy": {
-      "correct": 10,
-      "total": 12,
-      "rate": 0.8333
+      "correct": 12,
+      "total": 18,
+      "rate": 0.6667
     },
-    "verdict_macro_f1": 0.4762,
+    "verdict_macro_f1": 0.2759,
     "per_class_verdict": {
       "warranted": {
-        "support": 11,
-        "tp": 10,
-        "fp": 0,
+        "support": 13,
+        "tp": 12,
+        "fp": 4,
         "fn": 1,
-        "precision": 1.0,
-        "recall": 0.9091,
-        "f1": 0.9524
+        "precision": 0.75,
+        "recall": 0.9231,
+        "f1": 0.8276
       },
       "overclaimed": {
-        "support": 0,
+        "support": 2,
         "tp": 0,
         "fp": 1,
-        "fn": 0,
+        "fn": 2,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0
       },
       "contradicted": {
-        "support": 1,
+        "support": 3,
         "tp": 0,
         "fp": 1,
-        "fn": 1,
+        "fn": 3,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0
@@ -46,27 +46,27 @@
       }
     },
     "evidence_micro": {
-      "tp": 15,
-      "pred_total": 20,
-      "gold_total": 26,
-      "precision": 0.75,
-      "recall": 0.5769,
-      "f1": 0.6522
+      "tp": 18,
+      "pred_total": 31,
+      "gold_total": 47,
+      "precision": 0.5806,
+      "recall": 0.383,
+      "f1": 0.4615
     },
     "evidence_macro": {
-      "precision": 0.8194,
-      "recall": 0.6389,
-      "f1": 0.6806
+      "precision": 0.6574,
+      "recall": 0.4815,
+      "f1": 0.5259
     },
     "evidence_exact_match": {
       "exact": 2,
-      "total": 12,
-      "rate": 0.1667
+      "total": 18,
+      "rate": 0.1111
     },
     "evidence_any_overlap": {
-      "overlap": 12,
-      "total": 12,
-      "rate": 1.0
+      "overlap": 14,
+      "total": 18,
+      "rate": 0.7778
     },
     "mismatches": [
       {
@@ -200,41 +200,127 @@
         "pred_eids": [
           "b072"
         ]
+      },
+      {
+        "instance_id": "ts_alignment_01",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "p03-datasets",
+          "p03-reproduction",
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05"
+        ],
+        "pred_eids": [
+          "p01-abstract",
+          "p02-left-002",
+          "p04-left-008"
+        ]
+      },
+      {
+        "instance_id": "ts_alignment_02",
+        "gold_verdict": "contradicted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "p04-imputation",
+          "t01",
+          "t03"
+        ],
+        "pred_eids": [
+          "p01-abstract",
+          "p02-left-002",
+          "p04-forecasting"
+        ]
+      },
+      {
+        "instance_id": "ts_alignment_03",
+        "gold_verdict": "overclaimed",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "p02-right-008",
+          "p03-datasets",
+          "p03-reproduction"
+        ],
+        "pred_eids": [
+          "p02-right-008"
+        ]
+      },
+      {
+        "instance_id": "ts_alignment_04",
+        "gold_verdict": "contradicted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "p04-left-003",
+          "t02"
+        ],
+        "pred_eids": [
+          "p04-forecasting"
+        ]
+      },
+      {
+        "instance_id": "ts_alignment_05",
+        "gold_verdict": "overclaimed",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "p04-forecasting",
+          "p04-left-003",
+          "t02"
+        ],
+        "pred_eids": [
+          "p04-forecasting",
+          "p04-left-003"
+        ]
+      },
+      {
+        "instance_id": "ts_alignment_06",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "p03-reproduction",
+          "t01",
+          "t02"
+        ],
+        "pred_eids": [
+          "p04-forecasting"
+        ]
       }
     ]
   },
   "dev_without_P50": {
-    "n": 6,
+    "n": 12,
     "verdict_accuracy": {
-      "correct": 6,
-      "total": 6,
-      "rate": 1.0
+      "correct": 8,
+      "total": 12,
+      "rate": 0.6667
     },
-    "verdict_macro_f1": 1.0,
+    "verdict_macro_f1": 0.2667,
     "per_class_verdict": {
       "warranted": {
-        "support": 6,
-        "tp": 6,
-        "fp": 0,
+        "support": 8,
+        "tp": 8,
+        "fp": 4,
         "fn": 0,
-        "precision": 1.0,
+        "precision": 0.6667,
         "recall": 1.0,
-        "f1": 1.0
+        "f1": 0.8
       },
       "overclaimed": {
-        "support": 0,
+        "support": 2,
         "tp": 0,
         "fp": 0,
-        "fn": 0,
+        "fn": 2,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0
       },
       "contradicted": {
-        "support": 0,
+        "support": 2,
         "tp": 0,
         "fp": 0,
-        "fn": 0,
+        "fn": 2,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0
@@ -250,27 +336,27 @@
       }
     },
     "evidence_micro": {
-      "tp": 6,
-      "pred_total": 10,
-      "gold_total": 10,
-      "precision": 0.6,
-      "recall": 0.6,
-      "f1": 0.6
+      "tp": 9,
+      "pred_total": 21,
+      "gold_total": 31,
+      "precision": 0.4286,
+      "recall": 0.2903,
+      "f1": 0.3462
     },
     "evidence_macro": {
-      "precision": 0.7222,
-      "recall": 0.6667,
-      "f1": 0.6778
+      "precision": 0.5278,
+      "recall": 0.4167,
+      "f1": 0.4472
     },
     "evidence_exact_match": {
       "exact": 2,
-      "total": 6,
-      "rate": 0.3333
+      "total": 12,
+      "rate": 0.1667
     },
     "evidence_any_overlap": {
-      "overlap": 6,
-      "total": 6,
-      "rate": 1.0
+      "overlap": 8,
+      "total": 12,
+      "rate": 0.6667
     },
     "mismatches": [
       {
@@ -323,6 +409,92 @@
           "b003",
           "b015",
           "b056"
+        ]
+      },
+      {
+        "instance_id": "ts_alignment_01",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "p03-datasets",
+          "p03-reproduction",
+          "t01",
+          "t02",
+          "t03",
+          "t04",
+          "t05"
+        ],
+        "pred_eids": [
+          "p01-abstract",
+          "p02-left-002",
+          "p04-left-008"
+        ]
+      },
+      {
+        "instance_id": "ts_alignment_02",
+        "gold_verdict": "contradicted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "p04-imputation",
+          "t01",
+          "t03"
+        ],
+        "pred_eids": [
+          "p01-abstract",
+          "p02-left-002",
+          "p04-forecasting"
+        ]
+      },
+      {
+        "instance_id": "ts_alignment_03",
+        "gold_verdict": "overclaimed",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "p02-right-008",
+          "p03-datasets",
+          "p03-reproduction"
+        ],
+        "pred_eids": [
+          "p02-right-008"
+        ]
+      },
+      {
+        "instance_id": "ts_alignment_04",
+        "gold_verdict": "contradicted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "p04-left-003",
+          "t02"
+        ],
+        "pred_eids": [
+          "p04-forecasting"
+        ]
+      },
+      {
+        "instance_id": "ts_alignment_05",
+        "gold_verdict": "overclaimed",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "p04-forecasting",
+          "p04-left-003",
+          "t02"
+        ],
+        "pred_eids": [
+          "p04-forecasting",
+          "p04-left-003"
+        ]
+      },
+      {
+        "instance_id": "ts_alignment_06",
+        "gold_verdict": "warranted",
+        "pred_verdict": "warranted",
+        "gold_eids": [
+          "p03-reproduction",
+          "t01",
+          "t02"
+        ],
+        "pred_eids": [
+          "p04-forecasting"
         ]
       }
     ]
