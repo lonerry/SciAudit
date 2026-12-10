@@ -1,0 +1,179 @@
+{
+  "source_archive": "SciAudit_TS_ALIGNMENT_2025_draft.zip",
+  "source_archive_sha256": "db043c65afeeecbeb937a788d77bcc9c5e6da5c412eafcd5aad18a8a8563f0bb",
+  "priority": "manual for shared files; raw responses and frozen contexts preserved",
+  "records": [
+    {
+      "archive_path": "README.md",
+      "repository_path": "logs/merge_ts_alignment_2025/other_agent_shared/README.md",
+      "sha256": "7f8fb2fca45a75bd75281132972fab090b42bfcdf289eb969f6df553e4fd808c",
+      "decision": "manual_version_retained; other_version_archived"
+    },
+    {
+      "archive_path": "data/papers/TS_ALIGNMENT_2025.json",
+      "repository_path": "logs/merge_ts_alignment_2025/other_agent_shared/data/papers/TS_ALIGNMENT_2025.json",
+      "sha256": "23a9a8a398595ba617a2214688d00243fe6676393d78a73906588fa2b09dca3a",
+      "decision": "manual_version_retained; other_version_archived"
+    },
+    {
+      "archive_path": "data/drafts/TS_ALIGNMENT_2025/inputs.jsonl",
+      "repository_path": "logs/merge_ts_alignment_2025/other_agent_shared/data/drafts/TS_ALIGNMENT_2025/inputs.jsonl",
+      "sha256": "c940b6351c7a14eec82268b8602c7e11d9948b0bfe13f330199e67fc11c0a3cf",
+      "decision": "manual_version_retained; other_version_archived"
+    },
+    {
+      "archive_path": "data/drafts/TS_ALIGNMENT_2025/llm_corrected.jsonl",
+      "repository_path": "data/drafts/TS_ALIGNMENT_2025/llm_corrected.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decision": "imported_byte_for_byte"
+    },
+    {
+      "archive_path": "data/drafts/TS_ALIGNMENT_2025/llm_raw.jsonl",
+      "repository_path": "logs/merge_ts_alignment_2025/before_renumber/data/drafts/TS_ALIGNMENT_2025/llm_raw.jsonl",
+      "sha256": "ebd8674b22aa61589ba11e2aba24fbd17a7af38cb02eb2cf2f0759b9417c0cca",
+      "decision": "imported_byte_for_byte; original archived before instance_id normalization"
+    },
+    {
+      "archive_path": "data/drafts/TS_ALIGNMENT_2025/paper_sources.jsonl",
+      "repository_path": "logs/merge_ts_alignment_2025/other_agent_shared/data/drafts/TS_ALIGNMENT_2025/paper_sources.jsonl",
+      "sha256": "b283e0b9a7588a89369fb1eadece35fcfc7351782f1ca7eb9d7c71b27a865455",
+      "decision": "manual_version_retained; other_version_archived"
+    },
+    {
+      "archive_path": "logs/llm2/TS_ALIGNMENT_2025/baseline_runs.jsonl",
+      "repository_path": "logs/llm2/TS_ALIGNMENT_2025/baseline_runs.jsonl",
+      "sha256": "dd43d3d9bf5026a35b0c75c8616e790889a20ea214f8d57d4e9b29fa74ab02e3",
+      "decision": "imported_byte_for_byte"
+    },
+    {
+      "archive_path": "logs/llm2/TS_ALIGNMENT_2025/frozen_inputs.json",
+      "repository_path": "logs/llm2/TS_ALIGNMENT_2025/frozen_inputs.json",
+      "sha256": "b8946617a841df2f8ae3cea82f68528bcf4cfc6c61e0d612e14660c3d8292598",
+      "decision": "imported_byte_for_byte"
+    },
+    {
+      "archive_path": "logs/llm2/TS_ALIGNMENT_2025/frozen_raw.json",
+      "repository_path": "logs/llm2/TS_ALIGNMENT_2025/frozen_raw.json",
+      "sha256": "6c491471554609f63cae2ca50f4405c67cd0486eb7ddb83d2b59e46bf9c2b005",
+      "decision": "imported_byte_for_byte"
+    },
+    {
+      "archive_path": "logs/llm2/TS_ALIGNMENT_2025/contexts/inputs.jsonl",
+      "repository_path": "logs/llm2/TS_ALIGNMENT_2025/contexts/inputs.jsonl",
+      "sha256": "c940b6351c7a14eec82268b8602c7e11d9948b0bfe13f330199e67fc11c0a3cf",
+      "decision": "imported_byte_for_byte"
+    },
+    {
+      "archive_path": "logs/llm2/TS_ALIGNMENT_2025/contexts/paper.json",
+      "repository_path": "logs/llm2/TS_ALIGNMENT_2025/contexts/paper.json",
+      "sha256": "23a9a8a398595ba617a2214688d00243fe6676393d78a73906588fa2b09dca3a",
+      "decision": "imported_byte_for_byte"
+    },
+    {
+      "archive_path": "logs/llm2/TS_ALIGNMENT_2025/contexts/prompt.txt",
+      "repository_path": "logs/llm2/TS_ALIGNMENT_2025/contexts/prompt.txt",
+      "sha256": "3b9c21a2b14001f744aeebb26c5476060af9f053326b348c214623bdd180b2f0",
+      "decision": "imported_byte_for_byte"
+    },
+    {
+      "archive_path": "logs/llm2/TS_ALIGNMENT_2025/original_responses/batch.json",
+      "repository_path": "logs/llm2/TS_ALIGNMENT_2025/original_responses/batch.json",
+      "sha256": "e23bd977024273dd1c3ff03a9434a4135fe50ea714288095bd223a2eb6340c55",
+      "decision": "imported_byte_for_byte"
+    },
+    {
+      "archive_path": "outputs/llm2/TS_ALIGNMENT_2025/llm_review_draft.jsonl",
+      "repository_path": "logs/merge_ts_alignment_2025/before_renumber/outputs/llm2/TS_ALIGNMENT_2025/llm_review_draft.jsonl",
+      "sha256": "3d1d9ff555e18dead682bf855440c5d5d20d5f083d2a540103029a31a5749c5e",
+      "decision": "imported_byte_for_byte; original archived before instance_id normalization"
+    },
+    {
+      "archive_path": "prompts/llm2/TS_ALIGNMENT_2025/baseline.txt",
+      "repository_path": "prompts/llm2/TS_ALIGNMENT_2025/baseline.txt",
+      "sha256": "3b9c21a2b14001f744aeebb26c5476060af9f053326b348c214623bdd180b2f0",
+      "decision": "imported_byte_for_byte"
+    },
+    {
+      "archive_path": "reports/llm2/TS_ALIGNMENT_2025/baseline_format_errors.json",
+      "repository_path": "logs/merge_ts_alignment_2025/before_renumber/reports/llm2/TS_ALIGNMENT_2025/baseline_format_errors.json",
+      "sha256": "a7f7ba45b3bef8470da010a2160074f65f0a6508c5cd1a2fb8577f00272618d6",
+      "decision": "imported_byte_for_byte; original archived before instance_id normalization"
+    },
+    {
+      "archive_path": "reports/llm2/TS_ALIGNMENT_2025/extraction_quality.md",
+      "repository_path": "reports/llm2/TS_ALIGNMENT_2025/extraction_quality.md",
+      "sha256": "a331da40c2af163b2e64b1126bad96626b3a4ec5e8ff07e91ce3924071ce34bd",
+      "decision": "imported_byte_for_byte"
+    },
+    {
+      "archive_path": "reports/llm2/TS_ALIGNMENT_2025/human_review_form.jsonl",
+      "repository_path": "logs/merge_ts_alignment_2025/before_renumber/reports/llm2/TS_ALIGNMENT_2025/human_review_form.jsonl",
+      "sha256": "2aedca4b52a5a03255187cb0fb351fbedd6a29bbc09a4ac63f161368c250985b",
+      "decision": "imported_byte_for_byte; original archived before instance_id normalization"
+    },
+    {
+      "archive_path": "reports/llm2/TS_ALIGNMENT_2025/import_manifest.json",
+      "repository_path": "logs/merge_ts_alignment_2025/before_renumber/reports/llm2/TS_ALIGNMENT_2025/import_manifest.json",
+      "sha256": "16f73308a2143b325dc98b53adf4d3ca5c43d1ae08bb138943ac25a2ed612609",
+      "decision": "imported_byte_for_byte"
+    },
+    {
+      "archive_path": "reports/llm2/TS_ALIGNMENT_2025/pending_human_review.jsonl",
+      "repository_path": "logs/merge_ts_alignment_2025/before_renumber/reports/llm2/TS_ALIGNMENT_2025/pending_human_review.jsonl",
+      "sha256": "3574c8566a3433a50e81c7fb3296162c779ba42d5e3d6b9ecade26495ce09004",
+      "decision": "imported_byte_for_byte; original archived before instance_id normalization"
+    },
+    {
+      "archive_path": "reports/llm2/TS_ALIGNMENT_2025/README.md",
+      "repository_path": "logs/merge_ts_alignment_2025/before_renumber/reports/llm2/TS_ALIGNMENT_2025/README.md",
+      "sha256": "ebe06ee16a93043721fc1b1b3eedfb4f3e01d75182cb01689416e83efc257180",
+      "decision": "imported_byte_for_byte; original archived before instance_id normalization"
+    },
+    {
+      "archive_path": "reports/llm2/TS_ALIGNMENT_2025/review_packet.md",
+      "repository_path": "logs/merge_ts_alignment_2025/before_renumber/reports/llm2/TS_ALIGNMENT_2025/review_packet.md",
+      "sha256": "fa85d08719e7dec4b0231ddf911ce408980028ce2d4714f38f908e3ae236f8e8",
+      "decision": "imported_byte_for_byte; original archived before instance_id normalization"
+    },
+    {
+      "archive_path": "reports/llm2/TS_ALIGNMENT_2025/validation_report.json",
+      "repository_path": "logs/merge_ts_alignment_2025/before_renumber/reports/llm2/TS_ALIGNMENT_2025/validation_report.json",
+      "sha256": "e9a30c0324841c67d874a508457e08d33d2e602c4960b02278ced6432ab2cce3",
+      "decision": "imported_byte_for_byte; original archived before instance_id normalization"
+    },
+    {
+      "archive_path": "sources/TS_ALIGNMENT_2025/hdl_148367.pdf",
+      "repository_path": "sources/TS_ALIGNMENT_2025/hdl_148367.pdf",
+      "sha256": "abbb9daeb32a3b918980085794db673f248eb3ed0bd95861e0798ca03e6d87c1",
+      "decision": "imported_byte_for_byte"
+    },
+    {
+      "archive_path": "sources/TS_ALIGNMENT_2025/prompt_gpt61_high_llm2.txt",
+      "repository_path": "sources/TS_ALIGNMENT_2025/prompt_gpt61_high_llm2.txt",
+      "sha256": "efb9c7d5582cf8b6503c57b6975cffeeea3087a9357015e86a8781acd64c6b08",
+      "decision": "imported_byte_for_byte"
+    },
+    {
+      "archive_path": ".gitattributes",
+      "repository_path": "logs/merge_ts_alignment_2025/other_agent_shared/.gitattributes",
+      "sha256": "cd9ebe9de17033817ab06435a656710b904d2c900a6f7d54bcceddcf257bcfa2",
+      "decision": "manual-compatible byte-preservation rules merged; original archived"
+    }
+  ],
+  "manual_priority_hashes": {
+    "data/papers/TS_ALIGNMENT_2025.json": "9ff9a1a11e2c2f0bc6c450fce146a63ffa1a27c5154e1760567efd22e2d018a8",
+    "data/drafts/TS_ALIGNMENT_2025/paper_sources.jsonl": "e52b60415fa2e87ff5b179541eb282913df11c286950d8320d4b292db5f0491d",
+    "reports/contributions.md": "1f7f993bed6d80c62865b3cc2f3bf6ad0aa2c56e26206dc8e756d342bf289bea",
+    "logs/merge_ts_alignment_2025/before_renumber/data/drafts/TS_ALIGNMENT_2025/inputs.jsonl": "9811a7589cc24f7713312bcefa7d799f5daa377d7c4c1d12ef5775de7fb42ae7",
+    "logs/merge_ts_alignment_2025/before_renumber/data/drafts/TS_ALIGNMENT_2025/manual.pending.jsonl": "20c4a5ff4134908c2042dc8b8a4b1ea97a10667d18f39ed2fa880dec91cd1474"
+  },
+  "assignment_pdf": {
+    "path": "sources/project.pdf",
+    "sha256": "21cecc78eef895d6df2960a6b2be4a902fd90c61ad146a79d5cb764306704e12",
+    "sections_checked": [
+      "PDF p.3–5",
+      "7.1–7.5, PDF p.9–12"
+    ]
+  },
+  "id_mapping_path": "reports/ts_alignment_2025/id_mapping.json"
+}

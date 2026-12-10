@@ -1,0 +1,1331 @@
+{
+  "paper_id": "TS_ALIGNMENT_2025",
+  "title": "Understanding Why Large Language Models Can Be Ineffective in Time Series Analysis: The Impact of Modality Alignment",
+  "source": {
+    "url": "https://hdl.handle.net/2440/148367",
+    "doi": "10.1145/3711896.3737169",
+    "authors": [
+      "Liangwei Nathan Zheng",
+      "Chang Dong",
+      "Wei Emma Zhang",
+      "Lin Yue",
+      "Miao Xu",
+      "Olaf Maennel",
+      "Weitong Chen"
+    ],
+    "year": 2025
+  },
+  "blocks": [
+    {
+      "bid": "p01-front",
+      "kind": "other",
+      "text": "Understanding Why Large Language Models Can Be Ineffective in Time Series Analysis: The Impact of Modality Alignment Liangwei Nathan Zheng Chang Dong Wei Emma Zhang liangwei.zheng@adelaide.edu.au chang.dong@adelaide.edu.au wei.e.zhang@adelaide.edu.au The University of Adelaide The University of Adelaide The University of Adelaide Adelaide, South Australia, Australia Adelaide, South Australia, Australia Adelaide, South Australia, Australia Lin Yue Miao Xu Olaf Maennel lin.yue@adelaide.edu.au miao.xu@uq.edu.au olaf.maennel@adelaide.edu.au The University of Adelaide The University of Queensland The University of Adelaide Adelaide, South Australia, Australia Brisbane, Queensland, Australia Adelaide, South Australia, Australia Weitong Chen∗ weitong.chen@adelaide.edu.au The University of Adelaide Adelaide, South Australia, Australia",
+      "page": 1,
+      "section": "Front matter"
+    },
+    {
+      "bid": "p01-abstract",
+      "kind": "text",
+      "text": "Large Language Models (LLMs) have demonstrated impressive performance in time series analysis and seems to understand the time temporal relationship well than traditional transformer-based approaches. However, since LLMs are not designed for time series tasks, simpler models—like linear regressions can often achieve comparable performance with far less complexity. In this study, we perform extensive experiments to assess the effectiveness of applying LLMs to key time series tasks, including forecasting, classification, imputation, and anomaly detection. We compare the performance of LLMs against simpler baseline models, such as single-layer linear models and randomly initialized LLMs. Our results reveal that LLMs offer minimal advantages for these core time series tasks and may even distort the temporal structure of the data. In contrast, simpler models consistently outperform LLMs while requiring far fewer parameters. Furthermore, we analyze existing reprogramming techniques and show, through data manifold analysis, that these methods fail to effectively align time series data with language and display \"pseudo-alignment\" behavior in embedding space. Our findings suggest that the performance of LLM-based methods in time series tasks arises from the intrinsic characteristics and structure of time series data, rather than any meaningful alignment with the language model architecture. We release the code for experiments here: https://github.com/IcurasLW/Official-Repository_Understanding_LLM_for_Time_Series_Analysis.git",
+      "page": 1,
+      "section": "Abstract"
+    },
+    {
+      "bid": "p01-license",
+      "kind": "other",
+      "text": "CCS Concepts • Computing methodologies → Temporal reasoning; • Applied computing → Forecasting. ∗Corresponding Author This work is licensed under a Creative Commons Attribution 4.0 International License. KDD ’25, Toronto, ON, Canada © 2025 Copyright held by the owner/author(s). ACM ISBN 979-8-4007-1454-2/2025/08 https://doi.org/10.1145/3711896.3737169",
+      "page": 1,
+      "section": "CCS / License"
+    },
+    {
+      "bid": "p01-right-001",
+      "kind": "text",
+      "text": "Keywords Large Language Models, Time Series Analysis",
+      "page": 1,
+      "section": "Front matter / Abstract / 1 Introduction"
+    },
+    {
+      "bid": "p01-right-002",
+      "kind": "text",
+      "text": "ACM Reference Format: Liangwei Nathan Zheng, Chang Dong, Wei Emma Zhang, Lin Yue, Miao Xu, Olaf Maennel, and Weitong Chen. 2025. Understanding Why Large Language Models Can Be Ineffective in Time Series Analysis: The Impact of Modality Alignment. In Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2 (KDD ’25), August 3–7, 2025, Toronto, ON, Canada. ACM, New York, NY, USA, 12 pages. https://doi.org/ 10.1145/3711896.3737169",
+      "page": 1,
+      "section": "Front matter / Abstract / 1 Introduction"
+    },
+    {
+      "bid": "p01-right-003",
+      "kind": "text",
+      "text": "1 Introduction The capability of Large Language Models (LLMs) spans the application to content recommendations of e-commerce, online finance analysis, and multivariate sensory data analysis[17, 33, 40]. In particular, machine learning for multivariate time series data contains many tasks such as ECG data classification[5, 26], ICU monitoring[41, 42] and online traffic flow forecasting [4, 17]. Time series analysis method spans from statistical methods (e.g. ARIMA) to deep learning-based frameworks (e.g. Informer[43]). Due to the great success of LLMs for natural language processing. LLMs is known to have large knowledge of the understanding of multimodal data and strong reasoning capacity [1, 37]. Language is one of the common sequential data structures similar to time series, where the implication of each token temporally depends on the neighbour tokens. This intriguing intuition raises surge explorations on reprogram LLM to time series data.",
+      "page": 1,
+      "section": "Front matter / Abstract / 1 Introduction"
+    },
+    {
+      "bid": "p01-right-004",
+      "kind": "text",
+      "text": "Recent studies[11, 15, 18, 19, 24, 44] explore a potential utilization of the Large Language Model for Time Series (LLM4TS) by reprogramming the LLM to adapt the underlying data manifold of time series. These LLM4TS methods demonstrate that LLMs can achieve and even outperform the time series expert network in general time series tasks such as forecasting, classification, anomaly detection and imputation. Some researchers [19, 24, 44] believe that time series data and language share a similar training scheme behind the scenes: predict the tokens for the next sequence length based on historical measurements. Previous studies [20, 39] claim",
+      "page": 1,
+      "section": "Front matter / Abstract / 1 Introduction"
+    },
+    {
+      "bid": "p02-left-001",
+      "kind": "text",
+      "text": "that the reprogramming techniques, such as fine-tuning LayerNorm and multihead attention alignment to text prototypes, can capture the underlying data manifold of time series from a language perspective. However, we argue that the impressive results come from the sparsity and internal structure of time series instead of language knowledge. In addition, many linear-based evidence such as (DLinear[38], FITS[35] and OLS[30]) can achieve SOTA performance without the complexity of LLMs on time series forecasting task. Moreover, time series data often exhibit sparse, stronger temporal correlation than language. For instance, a word at the end of the sentence may be strongly correlated with the word at the beginning of the sentence while a time reading often correlates to its adjacent readings given the fact of decaying autocorrelation [27]. Furthermore, time series data naturally exhibit stronger temporal relationships, such as seasonal and trend patterns over certain time lags, whereas language data rarely displays such clear patterns in real-world contexts. The temporal dependencies in language are more contextual and less deterministic. Words influence each other based on meaning, syntax, and grammar, rather than strictly on past values, making the attention mechanism fit more on text data than time series [38]. Although an existing work [28] has discussed the impacts of LLM for time series data, the paper is limited to forecasting tasks with incomplete studies for other important tasks and lacks of in-depth understanding of the reprogramming mechanism of LLMs. It still remains unclear if LLMs capture the time dependency effectively as a simple model and why LLMs can perform time series tasks with reprogramming techniques.",
+      "page": 2,
+      "section": "1 Introduction / 2 Related Works"
+    },
+    {
+      "bid": "p02-left-002",
+      "kind": "text",
+      "text": "To validate the necessity of LLMs for foundational time series tasks, we conduct extensive experiments with four state-of-the-art LLM4TS methods focused on long-term forecasting, classification, anomaly detection, and imputation. Surprisingly, our empirical results reveal that LLMs underperform compared to simpler ablation models, such as single-layer linear backbones and randomly initialized models. In addition, we systematically deconstruct existing reprogramming techniques: LayerNorm fine-tuning, text-time alignment and LoRA fine-tuning[14] to further understand the impacts of existing reprogramming LLMs approach for time series through the modality alignment perspective. Our analysis reveals: (1) LLMs are less effective for foundational time series tasks and not computationally worthwhile compared to simpler methods. (2) Reprogramming LLM4TS methods display \"pseudo-alignment\" behavior, where is a condition in which the statistical means (e.g., centroids) of different modality distributions appear aligned in a shared latent space, while the full distributions themselves, particularly their variances and higher-order structures, remain misaligned. This statistical fact hinders the reasoning capabilities of LLMs. (3) Existing reprogramming techniques are generally less efficient in capturing temporal dependencies compared to straightforward architectures, such as single-layer linear models. (4) The performance of LLMs for TS came from the internal structure of time series data instead of language knowledge. This paper aims to investigate the effectiveness of LLMs on general time series tasks and the mechanisms behind reprogramming LLMs, providing insights for successful LLM reprogramming strategies. To sum up, the contributions of this paper can be summarized:",
+      "page": 2,
+      "section": "1 Introduction / 2 Related Works"
+    },
+    {
+      "bid": "p02-right-001",
+      "kind": "text",
+      "text": "• We reproduce the results of SOTA LLMs-based methods for",
+      "page": 2,
+      "section": "1 Introduction / 2 Related Works"
+    },
+    {
+      "bid": "p02-right-002",
+      "kind": "text",
+      "text": "time series tasks, including forecasting, imputation, classification, and anomaly detection. Our analysis reveals that",
+      "page": 2,
+      "section": "1 Introduction / 2 Related Works"
+    },
+    {
+      "bid": "p02-right-003",
+      "kind": "text",
+      "text": "LLMs maybe fail due to Pseudo-alignment phenomenon.",
+      "page": 2,
+      "section": "1 Introduction / 2 Related Works"
+    },
+    {
+      "bid": "p02-right-004",
+      "kind": "text",
+      "text": "• Our statistical analysis reveals that while LLMs can partially",
+      "page": 2,
+      "section": "1 Introduction / 2 Related Works"
+    },
+    {
+      "bid": "p02-right-005",
+      "kind": "text",
+      "text": "capture time series dependency, they are not as effective as simpler models trained from scratch.",
+      "page": 2,
+      "section": "1 Introduction / 2 Related Works"
+    },
+    {
+      "bid": "p02-right-006",
+      "kind": "text",
+      "text": "• We demonstrate that the data manifold of time series exhibits",
+      "page": 2,
+      "section": "1 Introduction / 2 Related Works"
+    },
+    {
+      "bid": "p02-right-007",
+      "kind": "text",
+      "text": "significantly more variability than language, which hinders the ability of LLMs to effectively leverage the knowledge of LLM in time series analysis.",
+      "page": 2,
+      "section": "1 Introduction / 2 Related Works"
+    },
+    {
+      "bid": "p02-right-008",
+      "kind": "text",
+      "text": "• To the best of our knowledge, we are the first to comprehensively validate the feasibility of LLMs across all time series tasks from the perspective of modality alignment.",
+      "page": 2,
+      "section": "1 Introduction, contribution list"
+    },
+    {
+      "bid": "p02-right-010",
+      "kind": "text",
+      "text": "2 Related Works Reprogramming LLM for Time Series Task. Recently, LLMs have shown their strong cross-modalities learning capacity across domains and modalities [1, 16, 22, 44]. One-Fits-All believes LLM perform similar mechanism between language and time series data and fine-tune the positional encoding and layernorm layer to perform general time series tasks. Similarly, S2IP[24] decomposes time series before LLM with layernorm fine-tune to reveal clear trend and seasonality features. On the other hand, LLM4TS [3] fine-tuning the whole GPT2 model with LoRa to perform time series task. CALF[19] attempt to align the time series prediction from text prototype and raw time series by consistency loss. In addition, LLMTime [12] and Time-LLM[16] transfer LLM in zero-shot setting for forecasting task. Specifically, LLMTime converts each numerical reading to a series string of numbers. Time-LLM incorporates in-context learning and aligns the time series token with text prototypes by one layer cross-attention. The optimized object of reprogramming LLM for time series is to align time series data with language distribution so as that activate the powerful reasoning ability of LLM for time series tasks.",
+      "page": 2,
+      "section": "1 Introduction / 2 Related Works"
+    },
+    {
+      "bid": "p02-right-011",
+      "kind": "text",
+      "text": "Light-weight Model for Time Series Data. Apart from the heavy architecture of LLM, there are light-weight methods modelling the time series data from the perspective of linearity. DLinear[3 challenges Transformer-based methods with attention is difficult to capture the strictly temporal relationship between time steps and defeats many Transformer-based architectures by one layer simple linear MLP. TSMixer[8], follows this idea to further improve performance by mixing inter and intra time series relationship with multiple MLPs. Similarly, FITS[35] models time series with selected frequency components by MLP, achieving SOTA performance with the least parameters. OSL[30] even abandons the deep learning framework, but statically fits an explicit solution of the linear regression function, proving that a simple Linear function can achieve SOTA performance as a complex deep learning framework. These are solid evidence that inspires us to further investigate whether an LLM is computational-worthy for time series tasks due to the high cost of resources.",
+      "page": 2,
+      "section": "1 Introduction / 2 Related Works"
+    },
+    {
+      "bid": "p02-right-012",
+      "kind": "text",
+      "text": "Time Series Foundation Model Apart from LLM, there are some researchers have started developing time series foundation models specifically trained on time series domain. TimeGPT1[9]",
+      "page": 2,
+      "section": "1 Introduction / 2 Related Works"
+    },
+    {
+      "bid": "p03-left-001",
+      "kind": "text",
+      "text": "proposed the first foundation time series model in GPT-like achitecture, trained on 100 billion data samples from various domains such as finance, economics, healthcare, weather, IoT sensor data and so on. TimeGPT1 patches the time serise in a fixed windows size. Chronos[2] develop a T5-like architecture as time foundation model by learning the time series reading in string format and train the model in a forecasting manner. Similarly, Lag-Llama [25] employ a decoder only LLaMa-like architecture and trained on univariate time series data with lagged tokenization. MOMENT[10] utilize Transformer-encoder only architecture and trained on not just forecasting dataset but also anomaly and classification dataset. MOMENT was trained by imputing the masked time step reading, aiming to understand the time series dependency.",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-left-002",
+      "kind": "text",
+      "text": "3 Preliminaries Time series modelling. Given a time series data X = {𝑋1, . . . , 𝑋 𝑡 } 𝑡 𝐿 = where 𝐿 is the sequence length of time series. For any time step 𝑋𝑡 , it contains V variates X𝑡 = {𝑋 1, . . . , 𝑋𝑖 }𝑉 . The goal is to learn a",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-left-003",
+      "kind": "text",
+      "text": "𝑡 𝑡 𝑖=1 strong temporal embedding E ∈ R𝑆×𝐷 for downstream tasks, where 𝑆 and 𝑃 is embedding sequence length and embedding dimension. Specifically, the forecasting task predicts the value readings in next 𝑁 arbitrary time step based on the historical temporal embedding E. Imputation task aims to reconstruct the input X with missing value in any arbitrary time step 𝑚𝑡 of the input time series. The",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-left-004",
+      "kind": "text",
+      "text": "𝑖 classification task aims to classify the X into 𝐶 classes. Anomaly detection task aims to find the anomaly point at 𝑚𝑡 given a distin-",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-left-005",
+      "kind": "text",
+      "text": "𝑖 guishable threshold determined from the dataset. A good anomaly detection model is expected to reconstruct the input time series via E in the temporal component. Anomalies are detected when the reconstruction error exceeds a predefined threshold.",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-left-006",
+      "kind": "text",
+      "text": "Model Reprogramming is a transfer learning technique that repurposes a pre-trained model without or with the least training computational efforts. Given a source model M𝑆 that we wish to transfer, and source embedding distribution 𝐸 𝑆 ∈ R𝑆 . The target is to utilize the reasoning power of M𝑆 to predict over target distribution 𝐸 𝑇 ∈ R𝑇 . Unlike fine-tuning and zero-shot learning, model reprogramming aims to transfer the input data in 𝐸 into",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-left-007",
+      "kind": "text",
+      "text": "𝑇 𝐸 𝑆 . Adversarial reprogramming fools M𝑆 by adversarial noise to make predictions for the input target data without finetuning. For example, Voice2Series [36] add adversarial noise, generated from an audio classification model, over IoT sensor time series data for time series classification task without finetuning M𝑆 . It adopts a label mapping function that assigns time series labels over audio labels. On the other hand, FPT [20] only fine-tuned the LayerNorm layer of pre-trained transformer models (e.g. GPT2, ViT, BERT) to transfer the knowledge for cross-domain tasks such as image classification, bit memory prediction, and remote homology detection. FPT believes finetuning LayerNorm can adopt the knowledge of M𝑆 to 𝐸 𝑇 . However, finetuning LayerNorm potentially works well when 𝐸 and 𝐸 present similar data structures or are well-aligned",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-left-008",
+      "kind": "text",
+      "text": "𝑇 𝑆 since there is no theoretical guarantee to align 𝐸 and 𝐸 . To fully",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-left-009",
+      "kind": "text",
+      "text": "𝑇 𝑆 utilize knowledge of M𝑆 , the objective is to align the target distribution 𝐸 to source distribution 𝐸 . Specifically, we show the",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-left-010",
+      "kind": "text",
+      "text": "𝑇 𝑆 reprogramming object is to minimize the Wasserstein-1 distance between the target data distribution (Proof in Appendix A).",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-right-001",
+      "kind": "text",
+      "text": "Theorem 3.1. For a pre-trained LLM H (·) = 𝑓 𝐾 (·), where 𝑓 𝐾 (·) is the K-Lipschitz neural network. Given target time series data 𝑡 𝑖 and source language data 𝑠 𝑖 , the empirical goal of reprogramming is defined as the minimization of Wasserstein-1 distance of 𝑠 𝑖 and 𝑡 𝑖 ∗, where 𝑡 𝑖 ∗ is the data representation aligned to 𝑠 𝑖 :",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-right-002",
+      "kind": "text",
+      "text": "(cid:12) (cid:12) 𝐸 [𝑓 𝐾 (𝑠 𝑖 )] − 𝐸 (cid:2)𝑓 𝐾 (𝑡 𝑖 ∗) (cid:3)(cid:12) (cid:12) ≤ 𝐾W1 (cid:0)𝑠 𝑖 , 𝑡 𝑖 ∗(cid:1) (1)",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-right-003",
+      "kind": "heading",
+      "text": "4 Experiment",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-right-004",
+      "kind": "heading",
+      "text": "4.1 LLM for TS Models",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-right-005",
+      "kind": "text",
+      "text": "One-Fits-All[44] construct time series tokens by patching them with a user-defined window size and directly fed the time series token into a 6-layers GPT2 after instance norm in a patch. They finetuned only the LayerNorm layers of GPT2, aiming to adapt time series distribution into language.",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-right-006",
+      "kind": "text",
+      "text": "Time-LLM[16] adopt the same patching technique as OFA and align the time series to text prototypes by one layer of multihead cross-attention. The aligned tokens are then concatenated to the embedding of dataset description and time series statistics prompt. The concatenated embedding is passed to a frozen 32-layer pretrained LLaMa for forecasting task.",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-right-007",
+      "kind": "text",
+      "text": "CALF[19] projects the text vocabulary to principle component space and fuse the principle text component with time series tokens by multihead attention. The fused features are passed to a frozen LLM for making predictions from the text-domain. The embedded time series tokens are passed to a LoRA-finetuned LLM for making predictions from temporal prediction. The predictions from both domains are expected to align in the same feature space by consistency loss.",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-right-008",
+      "kind": "text",
+      "text": "S2IP[24] learns the temporal feature from decomposed components (seasonal, trend and residual) and patches time series in three decomposed components. The decomposed components are attended to select the top-K similar semantic text prototype. These prototypes are prefixed to TS embedding, representing the description of the components. Instead of making a prediction directly, S2IP predicts decomposed components and reverses the additive decomposition back to the original series.",
+      "page": 3,
+      "section": "2 Related Works / 3 Preliminaries / 4 Experiment"
+    },
+    {
+      "bid": "p03-right-009",
+      "kind": "heading",
+      "text": "4.2 Dataset and Reproduction",
+      "page": 3,
+      "section": "4.2 Dataset and Reproduction"
+    },
+    {
+      "bid": "p03-datasets",
+      "kind": "text",
+      "text": "For a fair comparison, we evaluate the above LLM4TS models on multiple benchmark datasets, which are used in the experiments of One-Fits-All[44] and Time Series Library Benchmark[32]. (1) Long-term forecasting: ETT (m1, m2, h1, h2), ECL, Weather, Illness, Traffic. (2) Imputation: ETT (m1, m2, h1, h2), ECL and Weather. (3) Anomaly Detection: SMD, SWaT, PSM, SMAP and MSL. (4) Classification: 10 UEA datasets used in One-Fits-All experiments.",
+      "page": 3,
+      "section": "4.2 Dataset and Reproduction"
+    },
+    {
+      "bid": "p03-reproduction",
+      "kind": "text",
+      "text": "As Time-LLM, CALF, and S2IP only implement time series forecasting task in the original implementation. We adopt the dataset setting from OFA and the best parameter they used in forecasting task to finetune the best learning rate for convergence. All experiments are reproduced on 4 × RTX4090 24GB, 1 × A6000 48GB, and 4 × A100-SXM4-40GB. For S2IP and TimeLLM, we accelerate their data processing procedure by data parallel processing. In the original implementation, S2IP and Time-LLM generate data in the model forward function, which uses only one CPU processor to process the batch data and significantly slow down the training speed without fully utilising GPU capacity. We implement the data processing procedure of S2IP and Time-LLM in the Torch DataLoader class for parallel data processing. We give detailed reproduction notes in Appendix C.",
+      "page": 3,
+      "section": "4.2 Dataset and Reproduction"
+    },
+    {
+      "bid": "t01",
+      "kind": "table",
+      "text": "#Params of Variants\nMethod M. Align Finetune Backbone\nLLM Random Linear Att Trans NoLLM\nOFA ✗ ✓ 6-layers GPT2 82.33 M 82.33 M 1.71 M 4.75 M 7.22 M 1.12 M\nTime-LLM ✓ ✗ 32-layers LLama 6657.86 M 6657.86 M 92.63 M 94.99 M 98.14 M 92.04 M\nCALF ✓ ✓ 6-layers GPT2 180.10 M 180.10 M 17.46 M 22.18 M 28.49 M 16.28 M\nS2IP ✓ ✓ 6-layers GPT2 172.47 M 172.47 M 91.15M 93.52 M 96.66 M 90.56 M\nTable 1: Model Statistics",
+      "page": 4,
+      "section": "4.3 Model Variants / 5.1 Results",
+      "label": "Table 1"
+    },
+    {
+      "bid": "p04-left-002",
+      "kind": "text",
+      "text": "4.3 Model Variants Random is a model variant where the LLM parameters are reinitialized, and only the LayerNorm layer is fine-tuned. In this setup, the attention and feedforward layers encapsulate the LLM’s language knowledge. This approach allows for an investigation into whether the pre-existing language knowledge is truly beneficial for time series tasks.",
+      "page": 4,
+      "section": "4.3 Model Variants / 5.1 Results"
+    },
+    {
+      "bid": "p04-left-003",
+      "kind": "text",
+      "text": "Linear is a model variant where the LLM backbone is replaced by a simple linear and LayerNorm layer. This is motivated by previous lightweight works such as DLinear[38] and FITS[35]. We hypothesize that the inherent sparsity of time series data makes it more conducive to learning through linear functions, offering a more efficient approach compared to complex LLM architectures.",
+      "page": 4,
+      "section": "4.3 Model Variants / 5.1 Results"
+    },
+    {
+      "bid": "p04-left-004",
+      "kind": "text",
+      "text": "Att and Trans are two variants that replace the LLM backbone with a layer of multi-head Attention and Transformer Encoder. These variants aim to examine if simple attention and transformer encoder layer can achieve similar results as complicated LLM.",
+      "page": 4,
+      "section": "4.3 Model Variants / 5.1 Results"
+    },
+    {
+      "bid": "p04-left-005",
+      "kind": "text",
+      "text": "NoLLM is the variant that removes LLM backbone and passes the input embedding directly to output projection, which examines LLM architecture contributes to time series modeling. This variant aims to investigate if LLM structure is necessary for time series modelling.",
+      "page": 4,
+      "section": "4.3 Model Variants / 5.1 Results"
+    },
+    {
+      "bid": "p04-left-006",
+      "kind": "heading",
+      "text": "5 Results and Discussion",
+      "page": 4,
+      "section": "4.3 Model Variants / 5.1 Results"
+    },
+    {
+      "bid": "p04-left-007",
+      "kind": "heading",
+      "text": "5.1 Is LLM Improving Performance for Time",
+      "page": 4,
+      "section": "4.3 Model Variants / 5.1 Results"
+    },
+    {
+      "bid": "p04-left-008",
+      "kind": "text",
+      "text": "Series Modeling? To validate the effectiveness of Language knowledge, we implement intensive ablation study in four significant tasks. As Time-LLM, CALF, S2IP are specific forecasting models without implementation for other tasks. We use the benchmark implementation from Time Series Library [32] to preprocess data and change only the projection head for the downstream task. To be a fair comparison, we keep the original implementation and parameters given by the authors and we search for the best learning rate for model convergence for other tasks.",
+      "page": 4,
+      "section": "4.3 Model Variants / 5.1 Results"
+    },
+    {
+      "bid": "p04-forecasting",
+      "kind": "text",
+      "text": "Forecasting: Table. 2 shows the average forecasting results. Impressively, the Random variant achieves similar performance to, and even outperforms, the original LLM on Time-LLM and S2IP across different scales of forecasting datasets. Among all models and variants, the single-layer linear variant consistently achieves the best results across the majority of forecasting tasks. This finding aligns with the nature of time series data, where it’s sparsity and low information density often lead to overfitting by employing large models [35, 38]. Notably, the reproduced results of Time-LLM are significantly lower than the original reported performance, showing no wins when compared to simpler baselines. Although Time-LLM utilizes cross-attention and in-context learning to align time series data with the language tokens, the Random variant outperforms LLMs across all datasets. This suggests that the language knowledge embedded in the 32-layer LLaMa model used by Time-LLM may not be fully activated. Interestingly, we observed that the use of LLMs does not consistently outperform performance and even degrade it for datasets such as ETTh1, ETTh2, ETTm1, ETTm2, and Illness compared to the original LLM implementation. This also implies that LLMs may be prone to overfitting in time series forecasting tasks. For larger datasets, such as Weather, Traffic, and ECL, LLM models still fail to perform well. Although LLM models like OFA, CALF, and S2IP achieve some victories across various datasets, the improvements are not substantial when compared to other baseline models. In short, the employment of LLMs does not show a strong performance discrepancy, and even degrade the performance over simple baseline in time series forecasting task.",
+      "page": 4,
+      "section": "5.1 Forecasting"
+    },
+    {
+      "bid": "p04-imputation",
+      "kind": "text",
+      "text": "Imputation: Table 3 presents the imputation performance across various models. Notably, OFA outperforms others, winning in 6 out of 12 cases across all datasets, though its improvement over the Random variant is not substantial. Interestingly, the LLM variants of TimeLLM, CALF, and S2IP did not achieve any wins in terms of MSE or MAE metrics. However, the Random variant of TimeLLM and the LayerNorm variant of CALF show significant improvements of 58% and 24%, respectively, over their LLM counterparts. Among the LLM-based models, CALF demonstrates the poorest performance in computational tasks, falling well behind other reprogramming methods. This suggests challenges in aligning time series predictions with language-based learning. In contrast, TimeLLM performs impressively within the LLM4TS approaches, showing substantial improvements, particularly on smaller datasets such as ETTh1 and ETTh2. OFA, despite being the simplest reprogramming approach, fine-tuning only the LayerNorm layer, achieves the highest number of wins compared to other LLM4TS methods. Overall, this analysis indicates that LLM backbones may not be well-suited for imputation tasks, as several simpler baseline methods outperform them in many cases.",
+      "page": 4,
+      "section": "5.1 Imputation"
+    },
+    {
+      "bid": "p04-anomaly-start",
+      "kind": "text",
+      "text": "Anomaly Detection: In Table. 4, we observe the same conclusion as forecasting, that LLM is not the key component for anomaly detection. Anomaly Detection task has imbalanced distribution label, we reported the F1 score in Table 4 and compare four LLM4TS methods with their simple variants. We also include the additional",
+      "page": 4,
+      "section": "5.1 Anomaly Detection"
+    },
+    {
+      "bid": "t02",
+      "kind": "table",
+      "text": "Table 2: Long-Term Forecasting Task: All the results are averaged from 4 different prediction length, 24, 36, 48, 60 for Illness\nand 96, 192, 336, 720 for the others. We highlight the best result in MSE by Red and MAE by Blue. Appendix D shows full\nexperiment results\nColumns LN are printed as LN (section 4.3 calls the replacement Linear); no values renamed. Wins rows are the printed counts for MSE/MAE, not error values. Original is the original reported implementation, separate from reproduced LLM.\nMethod=One-Fits-ALL; dataset=ETTh1; LLM: MSE=0.433, MAE=0.435; Random: MSE=0.508, MAE=0.479; LN: MSE=0.432, MAE=0.436; Att: MSE=0.486, MAE=0.452; Trans: MSE=0.504, MAE=0.473; NoLLM: MSE=0.431, MAE=0.437; Original: MSE=0.427, MAE=0.426\nMethod=One-Fits-ALL; dataset=ETTh2; LLM: MSE=0.362, MAE=0.399; Random: MSE=0.433, MAE=0.448; LN: MSE=0.361, MAE=0.397; Att: MSE=0.363, MAE=0.401; Trans: MSE=0.404, MAE=0.433; NoLLM: MSE=0.356, MAE=0.398; Original: MSE=0.346, MAE=0.394\nMethod=One-Fits-ALL; dataset=ETTm1; LLM: MSE=0.360, MAE=0.394; Random: MSE=0.367, MAE=0.392; LN: MSE=0.372, MAE=0.386; Att: MSE=0.367, MAE=0.388; Trans: MSE=0.388, MAE=0.406; NoLLM: MSE=0.364, MAE=0.383; Original: MSE=0.352, MAE=0.383\nMethod=One-Fits-ALL; dataset=ETTm2; LLM: MSE=0.272, MAE=0.332; Random: MSE=0.292, MAE=0.346; LN: MSE=0.270, MAE=0.326; Att: MSE=0.261, MAE=0.322; Trans: MSE=0.279, MAE=0.332; NoLLM: MSE=0.259, MAE=0.317; Original: MSE=0.266, MAE=0.326\nMethod=One-Fits-ALL; dataset=Illness; LLM: MSE=2.209, MAE=0.981; Random: MSE=1.961, MAE=0.920; LN: MSE=1.901, MAE=0.891; Att: MSE=2.209, MAE=0.960; Trans: MSE=2.004, MAE=0.928; NoLLM: MSE=2.134, MAE=0.981; Original: MSE=1.925, MAE=0.903\nMethod=One-Fits-ALL; dataset=Weather; LLM: MSE=0.219, MAE=0.265; Random: MSE=0.243, MAE=0.283; LN: MSE=0.221, MAE=0.266; Att: MSE=0.221, MAE=0.266; Trans: MSE=0.225, MAE=0.270; NoLLM: MSE=0.249, MAE=0.281; Original: MSE=0.237, MAE=0.270\nMethod=One-Fits-ALL; dataset=Traffic; LLM: MSE=0.428, MAE=0.296; Random: MSE=0.407, MAE=0.281; LN: MSE=0.420, MAE=0.292; Att: MSE=1.061, MAE=0.629; Trans: MSE=0.401, MAE=0.278; NoLLM: MSE=0.422, MAE=0.287; Original: MSE=0.414, MAE=0.294\nMethod=One-Fits-ALL; dataset=ECL; LLM: MSE=0.167, MAE=0.266; Random: MSE=0.163, MAE=0.255; LN: MSE=0.164, MAE=0.258; Att: MSE=0.165, MAE=0.260; Trans: MSE=0.164, MAE=0.261; NoLLM: MSE=0.164, MAE=0.257; Original: MSE=0.167, MAE=0.263\nMethod=One-Fits-ALL; dataset=Wins; LLM: MSE=2, MAE=2; Random: MSE=1, MAE=1; LN: MSE=1, MAE=2; Att: MSE=0, MAE=0; Trans: MSE=1, MAE=1; NoLLM: MSE=3, MAE=2; Original: MSE=-, MAE=-\nMethod=Time-LLM; dataset=ETTh1; LLM: MSE=0.426, MAE=0.439; Random: MSE=0.417, MAE=0.437; LN: MSE=0.426, MAE=0.441; Att: MSE=0.424, MAE=0.440; Trans: MSE=0.438, MAE=0.449; NoLLM: MSE=0.411, MAE=0.431; Original: MSE=0.408, MAE=0.423\nMethod=Time-LLM; dataset=ETTh2; LLM: MSE=0.355, MAE=0.403; Random: MSE=0.361, MAE=0.406; LN: MSE=0.362, MAE=0.403; Att: MSE=0.354, MAE=0.386; Trans: MSE=0.359, MAE=0.393; NoLLM: MSE=0.358, MAE=0.395; Original: MSE=0.334, MAE=0.383\nMethod=Time-LLM; dataset=ETTm1; LLM: MSE=0.361, MAE=0.389; Random: MSE=0.352, MAE=0.384; LN: MSE=0.364, MAE=0.395; Att: MSE=0.367, MAE=0.395; Trans: MSE=0.360, MAE=0.390; NoLLM: MSE=0.354, MAE=0.389; Original: MSE=0.329, MAE=0.372\nMethod=Time-LLM; dataset=ETTm2; LLM: MSE=0.267, MAE=0.328; Random: MSE=0.266, MAE=0.325; LN: MSE=0.267, MAE=0.329; Att: MSE=0.274, MAE=0.340; Trans: MSE=0.274, MAE=0.335; NoLLM: MSE=0.271, MAE=0.333; Original: MSE=0.251, MAE=0.313\nMethod=Time-LLM; dataset=Illness; LLM: MSE=1.857, MAE=0.907; Random: MSE=1.854, MAE=0.920; LN: MSE=1.788, MAE=0.861; Att: MSE=1.719, MAE=0.822; Trans: MSE=1.775, MAE=0.866; NoLLM: MSE=1.870, MAE=0.947; Original: MSE=-, MAE=-\nMethod=Time-LLM; dataset=Weather; LLM: MSE=0.251, MAE=0.266; Random: MSE=0.236, MAE=0.261; LN: MSE=0.226, MAE=0.263; Att: MSE=0.236, MAE=0.268; Trans: MSE=0.240, MAE=0.276; NoLLM: MSE=0.250, MAE=0.273; Original: MSE=0.225, MAE=0.257\nMethod=Time-LLM; dataset=Traffic; LLM: MSE=0.424, MAE=0.283; Random: MSE=0.425, MAE=0.285; LN: MSE=0.413, MAE=0.281; Att: MSE=0.420, MAE=0.285; Trans: MSE=0.421, MAE=0.282; NoLLM: MSE=0.434, MAE=0.301; Original: MSE=0.388, MAE=0.264\nMethod=Time-LLM; dataset=ECL; LLM: MSE=0.165, MAE=0.260; Random: MSE=0.169, MAE=0.265; LN: MSE=0.178, MAE=0.273; Att: MSE=0.168, MAE=0.262; Trans: MSE=0.161, MAE=0.254; NoLLM: MSE=0.175, MAE=0.270; Original: MSE=0.158, MAE=0.252\nMethod=Time-LLM; dataset=Wins; LLM: MSE=0, MAE=0; Random: MSE=2, MAE=3; LN: MSE=2, MAE=1; Att: MSE=2, MAE=2; Trans: MSE=1, MAE=1; NoLLM: MSE=1, MAE=1; Original: MSE=-, MAE=-\nMethod=CALF; dataset=ETTh1; LLM: MSE=0.439, MAE=0.434; Random: MSE=0.446, MAE=0.436; LN: MSE=0.438, MAE=0.429; Att: MSE=0.440, MAE=0.434; Trans: MSE=0.439, MAE=0.430; NoLLM: MSE=0.440, MAE=0.432; Original: MSE=0.432, MAE=0.428\nMethod=CALF; dataset=ETTh2; LLM: MSE=0.376, MAE=0.398; Random: MSE=0.375, MAE=0.397; LN: MSE=0.373, MAE=0.395; Att: MSE=0.372, MAE=0.395; Trans: MSE=0.374, MAE=0.395; NoLLM: MSE=0.375, MAE=0.397; Original: MSE=0.349, MAE=0.382\nMethod=CALF; dataset=ETTm1; LLM: MSE=0.393, MAE=0.390; Random: MSE=0.396, MAE=0.391; LN: MSE=0.383, MAE=0.383; Att: MSE=0.384, MAE=0.384; Trans: MSE=0.383, MAE=0.382; NoLLM: MSE=0.386, MAE=0.386; Original: MSE=0.395, MAE=0.390\nMethod=CALF; dataset=ETTm2; LLM: MSE=0.282, MAE=0.322; Random: MSE=0.281, MAE=0.320; LN: MSE=0.278, MAE=0.318; Att: MSE=0.280, MAE=0.320; Trans: MSE=0.278, MAE=0.318; NoLLM: MSE=0.280, MAE=0.320; Original: MSE=0.281, MAE=0.321\nMethod=CALF; dataset=Illness; LLM: MSE=2.361, MAE=1.035; Random: MSE=2.079, MAE=0.960; LN: MSE=2.001, MAE=0.930; Att: MSE=2.196, MAE=0.991; Trans: MSE=2.079, MAE=0.952; NoLLM: MSE=2.154, MAE=0.982; Original: MSE=-, MAE=-\nMethod=CALF; dataset=Weather; LLM: MSE=0.246, MAE=0.271; Random: MSE=0.255, MAE=0.277; LN: MSE=0.261, MAE=0.280; Att: MSE=0.258, MAE=0.278; Trans: MSE=0.257, MAE=0.277; NoLLM: MSE=0.258, MAE=0.277; Original: MSE=0.250, MAE=0.274\nMethod=CALF; dataset=Traffic; LLM: MSE=0.459, MAE=0.303; Random: MSE=0.459, MAE=0.306; LN: MSE=0.456, MAE=0.299; Att: MSE=0.466, MAE=0.304; Trans: MSE=0.455, MAE=0.298; NoLLM: MSE=0.463, MAE=0.306; Original: MSE=0.439, MAE=0.281\nMethod=CALF; dataset=ECL; LLM: MSE=0.193, MAE=0.278; Random: MSE=0.189, MAE=0.275; LN: MSE=0.186, MAE=0.271; Att: MSE=0.188, MAE=0.275; Trans: MSE=0.186, MAE=0.271; NoLLM: MSE=0.195, MAE=0.280; Original: MSE=0.175, MAE=0.265\nMethod=CALF; dataset=Wins; LLM: MSE=1, MAE=1; Random: MSE=0, MAE=0; LN: MSE=3, MAE=2; Att: MSE=1, MAE=0; Trans: MSE=3, MAE=7; NoLLM: MSE=0, MAE=0; Original: MSE=-, MAE=-\nMethod=S2IP; dataset=ETTh1; LLM: MSE=0.422, MAE=0.442; Random: MSE=0.470, MAE=0.464; LN: MSE=0.410, MAE=0.435; Att: MSE=0.412, MAE=0.4355; Trans: MSE=0.424, MAE=0.442; NoLLM: MSE=0.458, MAE=0.458; Original: MSE=0.406, MAE=0.427\nMethod=S2IP; dataset=ETTh2; LLM: MSE=0.366, MAE=0.403; Random: MSE=0.376, MAE=0.412; LN: MSE=0.362, MAE=0.402; Att: MSE=0.363, MAE=0.402; Trans: MSE=0.363, MAE=0.404; NoLLM: MSE=0.383, MAE=0.415; Original: MSE=0.347, MAE=0.391\nMethod=S2IP; dataset=ETTm1; LLM: MSE=0.351, MAE=0.389; Random: MSE=0.347, MAE=0.386; LN: MSE=0.347, MAE=0.383; Att: MSE=0.355, MAE=0.393; Trans: MSE=0.355, MAE=0.394; NoLLM: MSE=0.350, MAE=0.387; Original: MSE=0.343, MAE=0.379\nMethod=S2IP; dataset=ETTm2; LLM: MSE=0.273, MAE=0.331; Random: MSE=0.271, MAE=0.329; LN: MSE=0.270, MAE=0.330; Att: MSE=0.272, MAE=0.329; Trans: MSE=0.267, MAE=0.327; NoLLM: MSE=0.273, MAE=0.331; Original: MSE=0.257, MAE=0.319\nMethod=S2IP; dataset=Illness; LLM: MSE=2.3874, MAE=1.052; Random: MSE=2.263, MAE=1.006; LN: MSE=2.234, MAE=0.989; Att: MSE=2.015, MAE=0.927; Trans: MSE=2.150, MAE=0.992; NoLLM: MSE=2.056, MAE=0.958; Original: MSE=-, MAE=-\nMethod=S2IP; dataset=Weather; LLM: MSE=0.232, MAE=0.270; Random: MSE=0.230, MAE=0.269; LN: MSE=0.230, MAE=0.270; Att: MSE=0.232, MAE=0.273; Trans: MSE=0.231, MAE=0.269; NoLLM: MSE=0.238, MAE=0.274; Original: MSE=0.222, MAE=0.259\nMethod=S2IP; dataset=Traffic; LLM: MSE=0.400, MAE=0.280; Random: MSE=0.402, MAE=0.280; LN: MSE=0.489, MAE=0.351; Att: MSE=0.460, MAE=0.326; Trans: MSE=0.502, MAE=0.351; NoLLM: MSE=0.490, MAE=0.346; Original: MSE=0.405, MAE=0.286\nMethod=S2IP; dataset=ECL; LLM: MSE=0.163, MAE=0.257; Random: MSE=0.167, MAE=0.261; LN: MSE=0.155, MAE=0.250; Att: MSE=0.165, MAE=0.259; Trans: MSE=0.168, MAE=0.262; NoLLM: MSE=0.177, MAE=0.270; Original: MSE=0.161, MAE=0.257\nMethod=S2IP; dataset=Wins; LLM: MSE=1, MAE=0; Random: MSE=1, MAE=3; LN: MSE=4, MAE=2; Att: MSE=1, MAE=2; Trans: MSE=1, MAE=1; NoLLM: MSE=0, MAE=0; Original: MSE=-, MAE=-",
+      "page": 5,
+      "section": "5.1 Results",
+      "label": "Table 2"
+    },
+    {
+      "bid": "p05-left-001",
+      "kind": "text",
+      "text": "results in Appendix D for details comparison. OFA with LLM wins only MSL dataset and the performance does not significantly outperform other simple variants. Time-LLM and S2IP perform much worse than OFA and has zero wins compared to other ablation model. CALF wins two dataset and the performance is similar to NoLLM, making LLM is not computational worthy for this minor improvement. In short, the best backbone across all dataset and",
+      "page": 5,
+      "section": "5.1 Results"
+    },
+    {
+      "bid": "p05-right-001",
+      "kind": "text",
+      "text": "method is Linear and Random with 5/20 wins and the LLM wins only 3/20.",
+      "page": 5,
+      "section": "5.1 Results"
+    },
+    {
+      "bid": "p05-right-002",
+      "kind": "text",
+      "text": "Classification: In Table. 5, we follow the same experimental setup as in OFA, selecting 10 multivariate datasets from the UEA time series archive. The average results from these datasets are presented in Table 19. Notably, although the LLM model does not outperform all of the simple baseline models, it shows significant",
+      "page": 5,
+      "section": "5.1 Results"
+    },
+    {
+      "bid": "t03",
+      "kind": "table",
+      "text": "Table 3: Imputation Task: All results are averaged from experiments with missing data proportion { 12.5%, 25%, 37.5%, 50% }. We\nhighlight the best performer in MSE index by Red and MAE by Blue. Appendix D shows full experiments results\nColumns LN are printed as LN (section 4.3 calls the replacement Linear); no values renamed. Wins rows are the printed counts for MSE/MAE, not error values. Original is the original reported implementation, separate from reproduced LLM.\nMethod=One-Fits-ALL; dataset=ECL; LLM: MSE=0.085, MAE=0.204; Random: MSE=0.087, MAE=0.204; LN: MSE=0.091, MAE=0.213; Att: MSE=0.088, MAE=0.209; Trans: MSE=0.086, MAE=0.206; NoLLM: MSE=0.098, MAE=0.222; Original: MSE=0.090, MAE=0.207\nMethod=One-Fits-ALL; dataset=ETTh1; LLM: MSE=0.068, MAE=0.174; Random: MSE=0.067, MAE=0.172; LN: MSE=0.132, MAE=0.236; Att: MSE=0.091, MAE=0.200; Trans: MSE=0.115, MAE=0.221; NoLLM: MSE=0.134, MAE=0.237; Original: MSE=0.069, MAE=0.173\nMethod=One-Fits-ALL; dataset=ETTh2; LLM: MSE=0.051, MAE=0.144; Random: MSE=0.050, MAE=0.143; LN: MSE=0.065, MAE=0.169; Att: MSE=0.056, MAE=0.160; Trans: MSE=0.059, MAE=0.161; NoLLM: MSE=0.064, MAE=0.168; Original: MSE=0.048, MAE=0.141\nMethod=One-Fits-ALL; dataset=ETTm1; LLM: MSE=0.027, MAE=0.108; Random: MSE=0.042, MAE=0.130; LN: MSE=0.082, MAE=0.181; Att: MSE=0.064, MAE=0.164; Trans: MSE=0.069, MAE=0.168; NoLLM: MSE=0.083, MAE=0.182; Original: MSE=0.028, MAE=0.105\nMethod=One-Fits-ALL; dataset=ETTm2; LLM: MSE=0.022, MAE=0.086; Random: MSE=0.026, MAE=0.098; LN: MSE=0.035, MAE=0.118; Att: MSE=0.031, MAE=0.113; Trans: MSE=0.031, MAE=0.113; NoLLM: MSE=0.034, MAE=0.116; Original: MSE=0.021, MAE=0.084\nMethod=One-Fits-ALL; dataset=Weather; LLM: MSE=0.032, MAE=0.058; Random: MSE=0.031, MAE=0.057; LN: MSE=0.035, MAE=0.067; Att: MSE=0.034, MAE=0.066; Trans: MSE=0.033, MAE=0.064; NoLLM: MSE=0.036, MAE=0.069; Original: MSE=0.031, MAE=0.056\nMethod=One-Fits-ALL; dataset=Wins; LLM: MSE=3, MAE=3; Random: MSE=3, MAE=3; LN: MSE=0, MAE=0; Att: MSE=0, MAE=0; Trans: MSE=0, MAE=0; NoLLM: MSE=0, MAE=0; Original: MSE=-, MAE=-\nMethod=Time-LLM; dataset=ECL; LLM: MSE=0.009, MAE=0.082; Random: MSE=0.008, MAE=0.080; LN: MSE=0.022, MAE=0.123; Att: MSE=0.020, MAE=0.116; Trans: MSE=0.032, MAE=0.133; NoLLM: MSE=0.021, MAE=0.119; Original: MSE=-, MAE=-\nMethod=Time-LLM; dataset=ETTh1; LLM: MSE=0.019, MAE=0.093; Random: MSE=0.010, MAE=0.067; LN: MSE=0.063, MAE=0.168; Att: MSE=0.054, MAE=0.151; Trans: MSE=0.011, MAE=0.070; NoLLM: MSE=0.010, MAE=0.067; Original: MSE=-, MAE=-\nMethod=Time-LLM; dataset=ETTh2; LLM: MSE=0.032, MAE=0.141; Random: MSE=0.006, MAE=0.051; LN: MSE=0.036, MAE=0.127; Att: MSE=0.077, MAE=0.182; Trans: MSE=0.058, MAE=0.160; NoLLM: MSE=0.003, MAE=0.038; Original: MSE=-, MAE=-\nMethod=Time-LLM; dataset=ETTm1; LLM: MSE=0.011, MAE=0.067; Random: MSE=0.006, MAE=0.053; LN: MSE=0.023, MAE=0.097; Att: MSE=0.109, MAE=0.212; Trans: MSE=0.056, MAE=0.155; NoLLM: MSE=0.011, MAE=0.069; Original: MSE=-, MAE=-\nMethod=Time-LLM; dataset=ETTm2; LLM: MSE=0.012, MAE=0.071; Random: MSE=0.001, MAE=0.027; LN: MSE=0.015, MAE=0.078; Att: MSE=0.018, MAE=0.081; Trans: MSE=0.006, MAE=0.049; NoLLM: MSE=0.002, MAE=0.029; Original: MSE=-, MAE=-\nMethod=Time-LLM; dataset=Weather; LLM: MSE=0.056, MAE=0.129; Random: MSE=0.014, MAE=0.034; LN: MSE=0.013, MAE=0.037; Att: MSE=0.020, MAE=0.051; Trans: MSE=0.013, MAE=0.036; NoLLM: MSE=0.008, MAE=0.030; Original: MSE=-, MAE=-\nMethod=Time-LLM; dataset=Wins; LLM: MSE=0, MAE=0; Random: MSE=4, MAE=4; LN: MSE=0, MAE=0; Att: MSE=0, MAE=0; Trans: MSE=0, MAE=0; NoLLM: MSE=3, MAE=3; Original: MSE=-, MAE=-\nMethod=CALF; dataset=ECL; LLM: MSE=0.138, MAE=0.255; Random: MSE=0.199, MAE=0.309; LN: MSE=0.104, MAE=0.225; Att: MSE=0.155, MAE=0.271; Trans: MSE=0.121, MAE=0.242; NoLLM: MSE=0.161, MAE=0.271; Original: MSE=-, MAE=-\nMethod=CALF; dataset=ETTh1; LLM: MSE=0.299, MAE=0.306; Random: MSE=0.363, MAE=0.363; LN: MSE=0.267, MAE=0.304; Att: MSE=0.373, MAE=0.389; Trans: MSE=0.288, MAE=0.320; NoLLM: MSE=0.421, MAE=0.388; Original: MSE=-, MAE=-\nMethod=CALF; dataset=ETTh2; LLM: MSE=0.288, MAE=0.389; Random: MSE=0.234, MAE=0.344; LN: MSE=0.202, MAE=0.318; Att: MSE=0.205, MAE=0.320; Trans: MSE=0.388, MAE=0.402; NoLLM: MSE=0.231, MAE=0.342; Original: MSE=-, MAE=-\nMethod=CALF; dataset=ETTm1; LLM: MSE=0.233, MAE=0.305; Random: MSE=0.246, MAE=0.314; LN: MSE=0.160, MAE=0.235; Att: MSE=0.261, MAE=0.306; Trans: MSE=0.167, MAE=0.239; NoLLM: MSE=0.186, MAE=0.215; Original: MSE=-, MAE=-\nMethod=CALF; dataset=ETTm2; LLM: MSE=0.171, MAE=0.291; Random: MSE=0.169, MAE=0.308; LN: MSE=0.105, MAE=0.225; Att: MSE=0.133, MAE=0.257; Trans: MSE=0.102, MAE=0.223; NoLLM: MSE=0.132, MAE=0.256; Original: MSE=-, MAE=-\nMethod=CALF; dataset=Weather; LLM: MSE=0.094, MAE=0.137; Random: MSE=0.091, MAE=0.135; LN: MSE=0.085, MAE=0.134; Att: MSE=0.087, MAE=0.137; Trans: MSE=0.087, MAE=0.152; NoLLM: MSE=0.086, MAE=0.149; Original: MSE=-, MAE=-\nMethod=CALF; dataset=Wins; LLM: MSE=0, MAE=0; Random: MSE=0, MAE=0; LN: MSE=5, MAE=4; Att: MSE=0, MAE=0; Trans: MSE=1, MAE=1; NoLLM: MSE=0, MAE=1; Original: MSE=-, MAE=-\nMethod=S2IP; dataset=ECL; LLM: MSE=0.083, MAE=0.204; Random: MSE=0.081, MAE=0.202; LN: MSE=0.078, MAE=0.205; Att: MSE=0.071, MAE=0.191; Trans: MSE=0.071, MAE=0.193; NoLLM: MSE=0.067, MAE=0.182; Original: MSE=-, MAE=-\nMethod=S2IP; dataset=ETTh1; LLM: MSE=0.049, MAE=0.143; Random: MSE=0.045, MAE=0.138; LN: MSE=0.050, MAE=0.144; Att: MSE=0.269, MAE=0.306; Trans: MSE=0.019, MAE=0.088; NoLLM: MSE=0.125, MAE=0.233; Original: MSE=-, MAE=-\nMethod=S2IP; dataset=ETTh2; LLM: MSE=0.028, MAE=0.110; Random: MSE=0.126, MAE=0.233; LN: MSE=0.015, MAE=0.083; Att: MSE=0.890, MAE=0.554; Trans: MSE=0.085, MAE=0.194; NoLLM: MSE=0.066, MAE=0.168; Original: MSE=-, MAE=-\nMethod=S2IP; dataset=ETTm1; LLM: MSE=0.025, MAE=0.104; Random: MSE=0.012, MAE=0.073; LN: MSE=0.022, MAE=0.099; Att: MSE=0.071, MAE=0.163; Trans: MSE=0.072, MAE=0.172; NoLLM: MSE=0.147, MAE=0.260; Original: MSE=-, MAE=-\nMethod=S2IP; dataset=ETTm2; LLM: MSE=0.005, MAE=0.048; Random: MSE=0.004, MAE=0.042; LN: MSE=0.008, MAE=0.058; Att: MSE=0.047, MAE=0.141; Trans: MSE=0.044, MAE=0.136; NoLLM: MSE=0.049, MAE=0.157; Original: MSE=-, MAE=-\nMethod=S2IP; dataset=Weather; LLM: MSE=0.012, MAE=0.051; Random: MSE=0.018, MAE=0.080; LN: MSE=0.010, MAE=0.058; Att: MSE=0.052, MAE=0.105; Trans: MSE=0.040, MAE=0.080; NoLLM: MSE=0.111, MAE=0.169; Original: MSE=-, MAE=-\nMethod=S2IP; dataset=Wins; LLM: MSE=0, MAE=0; Random: MSE=2, MAE=2; LN: MSE=2, MAE=2; Att: MSE=0, MAE=0; Trans: MSE=1, MAE=1; NoLLM: MSE=1, MAE=1; Original: MSE=-, MAE=-",
+      "page": 6,
+      "section": "5.1 Results / 5.2 Temporal Dependency",
+      "label": "Table 3"
+    },
+    {
+      "bid": "p06-left-001",
+      "kind": "text",
+      "text": "improvement despite being among the lower-performing models overall. Moreover, we observed that Time-LLM is not well-suited for multivariate classification tasks without substantial modifications to the original implementation, as it is primarily designed to generate prefix prompts for univariate time series. As a result, Time-LLM often fails to capture interactions between different time series variables, while also incurring extremely high computational costs per sample. We give full experiments results in Appendix.D.",
+      "page": 6,
+      "section": "5.1 Results / 5.2 Temporal Dependency"
+    },
+    {
+      "bid": "p06-left-002",
+      "kind": "text",
+      "text": "Overall, our extensive experiments show the existing reprogramming approach usually fails on time series modelling while the employment of LLM significantly increase the computational efforts. The performance of reprogramming LLM is less effective than simple linear and the impressive results from Random ablation further demonstrated the performance of LLM4TS does not rely on the language knowledge but time series data itself.",
+      "page": 6,
+      "section": "5.1 Results / 5.2 Temporal Dependency"
+    },
+    {
+      "bid": "p06-right-001",
+      "kind": "heading",
+      "text": "5.2 Can LLM Effectively Capture Temporal",
+      "page": 6,
+      "section": "5.1 Results / 5.2 Temporal Dependency"
+    },
+    {
+      "bid": "p06-right-002",
+      "kind": "text",
+      "text": "Dependency? Unlike language data, time series data inherently exhibits a stronger temporal relationship due to its characteristic of decaying autocorrelation over time[13, 23]. Given that language models are typically not trained on time series data, it raises questions about their ability to recognise and learn the temporal dependencies inherent in time series. This difference suggests that the temporal dynamics in time series may not be fully captured by language models trained exclusively on linguistic patterns. In time series analysis, one common assumption is that a forecasting procedure is successful and sufficient if the prediction residual is independent [13, 27]. Then, it is intuitive that the correlation of residual indicates the dependency of model prediction to label. A model can be claimed as \"Capturing Temporal Relationship\" if the residual of each time",
+      "page": 6,
+      "section": "5.1 Results / 5.2 Temporal Dependency"
+    },
+    {
+      "bid": "t04",
+      "kind": "table",
+      "text": "Table 4: Anomaly Detection Task: We calculate the F1 score\n(%) for each experiment and highlight the best performance\ncompared in 6 different models by Red. Appendix D shows\nfull experiment results for Precision and Recall\nMethod=OFA; variant=LLM; F1 (%): SMD=84.23, MSL=82.43, SMAP=68.88, SWaT=92.58, PSM=97.08; printed Win=1\nMethod=OFA; variant=Random; F1 (%): SMD=84.34, MSL=81.17, SMAP=69.22, SWaT=92.51, PSM=97.08; printed Win=1\nMethod=OFA; variant=Linear; F1 (%): SMD=86.78, MSL=77.50, SMAP=66.06, SWaT=92.45, PSM=97.20; printed Win=2\nMethod=OFA; variant=Att; F1 (%): SMD=86.32, MSL=77.52, SMAP=68.91, SWaT=92.84, PSM=94.97; printed Win=1\nMethod=OFA; variant=Trans; F1 (%): SMD=85.93, MSL=77.90, SMAP=67.08, SWaT=88.75, PSM=96.80; printed Win=0\nMethod=OFA; variant=NoLLM; F1 (%): SMD=83.89, MSL=82.00, SMAP=66.12, SWaT=91.63, PSM=94.72; printed Win=0\nMethod=OFA; variant=Original; F1 (%): SMD=86.89, MSL=82.45, SMAP=68.88, SWaT=94.23, PSM=97.13; printed Win=-\nMethod=Time-LLM; variant=LLM; F1 (%): SMD=82.13, MSL=66.74, SMAP=66.55, SWaT=86.26, PSM=88.01; printed Win=0\nMethod=Time-LLM; variant=Random; F1 (%): SMD=82.22, MSL=66.29, SMAP=66.88, SWaT=87.11, PSM=85.68; printed Win=2\nMethod=Time-LLM; variant=Linear; F1 (%): SMD=82.65, MSL=66.40, SMAP=65.62, SWaT=84.54, PSM=88.28; printed Win=1\nMethod=Time-LLM; variant=Att; F1 (%): SMD=80.50, MSL=56.70, SMAP=65.62, SWaT=82.57, PSM=84.96; printed Win=0\nMethod=Time-LLM; variant=Trans; F1 (%): SMD=81.18, MSL=65.40, SMAP=65.60, SWaT=84.56, PSM=88.56; printed Win=2\nMethod=Time-LLM; variant=NoLLM; F1 (%): SMD=82.05, MSL=63.33, SMAP=65.92, SWaT=82.82, PSM=86.03; printed Win=0\nMethod=Time-LLM; variant=Original; F1 (%): SMD=-, MSL=-, SMAP=-, SWaT=-, PSM=-; printed Win=-\nMethod=CALF; variant=LLM; F1 (%): SMD=83.14, MSL=83.04, SMAP=67.44, SWaT=94.13, PSM=94.75; printed Win=2\nMethod=CALF; variant=Random; F1 (%): SMD=83.50, MSL=83.02, SMAP=67.40, SWaT=94.13, PSM=96.63; printed Win=1\nMethod=CALF; variant=Linear; F1 (%): SMD=84.31, MSL=74.56, SMAP=66.19, SWaT=91.02, PSM=94.58; printed Win=0\nMethod=CALF; variant=Att; F1 (%): SMD=83.68, MSL=83.04, SMAP=68.87, SWaT=87.02, PSM=96.76; printed Win=2\nMethod=CALF; variant=Trans; F1 (%): SMD=84.41, MSL=72.64, SMAP=66.27, SWaT=87.24, PSM=95.07; printed Win=1\nMethod=CALF; variant=NoLLM; F1 (%): SMD=82.82, MSL=83.04, SMAP=67.32, SWaT=94.13, PSM=96.70; printed Win=2\nMethod=CALF; variant=Original; F1 (%): SMD=-, MSL=-, SMAP=-, SWaT=-, PSM=-; printed Win=-\nMethod=S2IP; variant=LLM; F1 (%): SMD=81.17, MSL=77.93, SMAP=68.94, SWaT=81.45, PSM=95.17; printed Win=0\nMethod=S2IP; variant=Random; F1 (%): SMD=81.44, MSL=77.98, SMAP=68.10, SWaT=81.46, PSM=95.44; printed Win=1\nMethod=S2IP; variant=Linear; F1 (%): SMD=82.99, MSL=78.11, SMAP=70.78, SWaT=79.23, PSM=96.45; printed Win=2\nMethod=S2IP; variant=Att; F1 (%): SMD=80.35, MSL=68.52, SMAP=67.80, SWaT=80.08, PSM=96.85; printed Win=1\nMethod=S2IP; variant=Trans; F1 (%): SMD=80.66, MSL=69.04, SMAP=66.31, SWaT=80.94, PSM=96.29; printed Win=0\nMethod=S2IP; variant=NoLLM; F1 (%): SMD=81.28, MSL=79.45, SMAP=68.83, SWaT=79.24, PSM=96.14; printed Win=1\nMethod=S2IP; variant=Original; F1 (%): SMD=-, MSL=-, SMAP=-, SWaT=-, PSM=-; printed Win=-",
+      "page": 7,
+      "section": "5.2 Temporal Dependency / 5.3 Modality Alignment",
+      "label": "Table 4"
+    },
+    {
+      "bid": "t05",
+      "kind": "table",
+      "text": "Table 5: Multivariate Classification Task: We calculate the\nAccuracy (%) by averaging the results from 10 classification\ndataset. We highlight the best results by Red. Appendix D\nshows full experiment results.\nMethod=OFA; Accuracy (%), mean over 10 classification datasets: LLM=71.82, Random=72.21, LN=71.06, Att=72.25, Trans=71.77, NoLLM=72.18\nMethod=Time-LLM; Accuracy (%), mean over 10 classification datasets: LLM=37.68, Random=37.38, LN=37.32, Att=35.24, Trans=36.63, NoLLM=40.83\nMethod=CALF; Accuracy (%), mean over 10 classification datasets: LLM=69.78, Random=69.46, LN=70.19, Att=70.43, Trans=70.29, NoLLM=69.17\nMethod=S2IP; Accuracy (%), mean over 10 classification datasets: LLM=68.96, Random=68.73, LN=67.65, Att=69.00, Trans=67.71, NoLLM=69.15",
+      "page": 7,
+      "section": "5.2 Temporal Dependency / 5.3 Modality Alignment",
+      "label": "Table 5"
+    },
+    {
+      "bid": "p07-left-001",
+      "kind": "text",
+      "text": "step is independent to each other. Therefore, we take the long-term forecasting task to empirically analyze residual independence to interpret whether LLM can capture the temporal relationship. We introduce Durbin–Watson Test [6] to quantitatively interpret the residual independence as shown in Equation. 2 and residual ACF plots to visualize the ability to capture temporal features. Given the residual between prediction and true label 𝑒 𝑡 = 𝑒1, . . . , 𝑒 𝑡𝑡 𝐿 =1 , where 𝐿 is the sequence length of time series data. Durbin–Watson statistic is approximately equal to 2 when the residual correlation is independent (see Proof in Appendix B), D > 2 is negatively correlated and D < 2 is positively correlated.",
+      "page": 7,
+      "section": "5.2 Temporal Dependency / 5.3 Modality Alignment"
+    },
+    {
+      "bid": "p07-left-002",
+      "kind": "text",
+      "text": "D = (cid:205) 𝑡 𝐿 =2 (𝑒 𝑡 − 𝑒 𝑡 −1)2) (2)",
+      "page": 7,
+      "section": "5.2 Temporal Dependency / 5.3 Modality Alignment"
+    },
+    {
+      "bid": "p07-left-003",
+      "kind": "text",
+      "text": "(cid:205)𝐿 𝑒2",
+      "page": 7,
+      "section": "5.2 Temporal Dependency / 5.3 Modality Alignment"
+    },
+    {
+      "bid": "p07-left-004",
+      "kind": "text",
+      "text": "𝑡=1 𝑡",
+      "page": 7,
+      "section": "5.2 Temporal Dependency / 5.3 Modality Alignment"
+    },
+    {
+      "bid": "p07-right-001",
+      "kind": "text",
+      "text": "Figure 1 and Figure 2 display the ACF and forecasting plots for the OFA model. Notably, the GPT-2 performs statistically worse than both the Linear and NoLLM models, demonstrating a reduced ability to capture temporal features, as reflected by diverged Durbin- Watson statistics away from 2. Moreover, the residual ACF plots for the LLM across both datasets exhibit clear sinusoidal patterns, typically indicative of strong seasonality and correlation patterns in the residuals, which violates the assumption of residual independence in time series modelling. In the ETTh1 dataset, this sinusoidal trend is particularly significant than Linear and NoLLM, extending beyond the confidence intervals. Conversely, for both the Linear and NoLLM models, most of the correlation scores fall within the confidence interval, suggesting no significant autocorrelation at different lags underneath the confidence region. This indicates that these models have effectively captured temporal feature of the time series in the Illness dataset, leaving little insignificant variance. Although the LLM’s results for the Illness dataset appear to meet the residual independence assumption, the autocorrelation still displays a more pronounced sinusoidal pattern compared to the Linear and NoLLM models. LLMs even sometimes displays better MSE performance, but the Durbin-Watson statistic is lower than the simple baseline. For example, CALF shows lower MSE and MAE in ETTh1 than Linear and NoLLM variants, but their corresponding Durbin-Statistics are 0.3450, 0.3588, 0.3641 for LLMs, Linear and NoLLM respectively. The additional results, presented in the Appendix E, further support these findings.",
+      "page": 7,
+      "section": "5.2 Temporal Dependency / 5.3 Modality Alignment"
+    },
+    {
+      "bid": "p07-right-002",
+      "kind": "heading",
+      "text": "5.3 Is Reprogramming Actually Aligning Time",
+      "page": 7,
+      "section": "5.2 Temporal Dependency / 5.3 Modality Alignment"
+    },
+    {
+      "bid": "p07-right-003",
+      "kind": "text",
+      "text": "Series to Language? For a successful reprogramming stated in Theorem 3.1, the distribution of time series data 𝑡 and language data 𝑠 should be aligned",
+      "page": 7,
+      "section": "5.2 Temporal Dependency / 5.3 Modality Alignment"
+    },
+    {
+      "bid": "p07-right-004",
+      "kind": "text",
+      "text": "𝑖 𝑖 together to leverage the language knowledge of LLM. Our experiments indicate LLM and Random initialization have little gaps in performance, motivating us to investigate whether the time and language modality are actually aligned in a common space.",
+      "page": 7,
+      "section": "5.2 Temporal Dependency / 5.3 Modality Alignment"
+    },
+    {
+      "bid": "p07-right-005",
+      "kind": "text",
+      "text": "Instead of using the probabilistic dimension reduction approach such as T-SNE and PCA, we employ UMAP[21] manifold projection to plot 2D data representation with 10 neighbours, which seeks to preserve both local and global manifold structure by constructing a high-dimensional graph of the data and optimizing a low-dimensional projection that preserves the graph structure. An ideal alignment of two modalities should display coherent representation, and the time series should display a similar internal structure as language before and after LLM backbone. Moreover, the embedding structure of the time series from LLM should display distinct discrepancy from the Random initialization model, if language knowledge is actually interact with time series, since Random initialization preserves only noise to input time series.",
+      "page": 7,
+      "section": "5.2 Temporal Dependency / 5.3 Modality Alignment"
+    },
+    {
+      "bid": "p07-right-006",
+      "kind": "text",
+      "text": "As shown in Figure. 3, we find that fine-tuning LayerNorm layer with pre-trained LLM only maps the centroid of time series data to N (0, 1) instead of actual alignment in token level, where time series modality displays higher variance before and after LLM. This leads to high similarity in mean feature maps after passing through the LLM (row 1). The identical observation is also found in S2IP and TimeLLM (See Figures in Appendix E). This is because the pre-trained multi-head attention performs a role to re-distribute",
+      "page": 7,
+      "section": "5.2 Temporal Dependency / 5.3 Modality Alignment"
+    },
+    {
+      "bid": "p08-figures",
+      "kind": "caption",
+      "text": "Figure 1: Residual ACF and forecasting plots of OFA on ETTh1 dataset. The Durbin-Watson Statistic for LLM, Linear and NoLLM\nare 0.3210, 0.3383, 0.3325\nFigure 2: Residual ACF and forecasting plots of OFA on Illness dataset. The Average Durbin-Watson Statistic for LLM, Linear\nand NoLLM are 0.127, 0.170, 0.167\nFigure 3: OFA on ETTh1 Dataset: (Column 1): Feature Map before Backbone. (Column 2): Feature Map after Backbone, GPT2\nBackbone displays a \"pseudo-alignment\" behaviour. (Column 3): UMAP Plot of Random and LLM Backbone, \"Pseudo-alignment\"\nsimply transfer the centroid of TS token without interactions between language and TS.",
+      "page": 8,
+      "section": "5.3 Modality Alignment",
+      "label": "Figures 1–3"
+    },
+    {
+      "bid": "p08-left-001",
+      "kind": "text",
+      "text": "the feature into a format tailored for language data [31]. Multihead attention mechanisms, when trained on language data, emphasizes specific key features relevant to language, indicating the highlight feature value in language token. However, applying the same weights directly to time series data might not be optimal. It can potentially accentuate less significant features, which may contribute minimally to downstream tasks in time series applications. Thus, while LLM attempts to mimic the feature distribution of language, it may inadvertently disrupt the semantic integrity of the time series data, given that the multi-head attention mechanism is optimized for language, not time series. Moreover, it is intuitive to understand that the language tokes were trained by unsupervised manner from one-hot embedding. The normalization of embedding layer is well-initialized in Gaussian 𝑁 (0, 1) while the actual reading of time series data does not strictly follow 𝑁 (0, 1), leading to large variance feature distribution. LayerNorm layer can",
+      "page": 8,
+      "section": "5.3 Modality Alignment"
+    },
+    {
+      "bid": "p08-right-001",
+      "kind": "text",
+      "text": "transform each feature to 𝑁 (0, 1), maintaining the internal structure of the original data rather than aligning time series directly to language. In contrast, random variants—where the multi-head attention and feed-forward layers are randomly initialized and only train the LayerNorm layer—show a more varied feature distribution than LLM due to randomly initialized attention layer. It is also easy to understand that the UMAP plot of Random initialization shows distinct discrepancy with language tokens since the language knowledge is removed. Considering the performance of Random and LLM are similar across 4 time series task, we observe that the internal structure of time series exhibit similar in LLM and Random (See Figure 18 in Appendix E), which further prove our stands that multihead attention trained on language knowledge can potentially raise those irrelevant feature in time series.",
+      "page": 8,
+      "section": "5.3 Modality Alignment"
+    },
+    {
+      "bid": "p08-right-002",
+      "kind": "text",
+      "text": "Therefore, we conclude from our empirical evidence that finetuning LayerNorm in OFA and S2IP, and Cross-Attention in TimeLLM",
+      "page": 8,
+      "section": "5.3 Modality Alignment"
+    },
+    {
+      "bid": "t06",
+      "kind": "table",
+      "text": "Table 6: Preliminary Performance Comparison on Mixer LLM: \"w/ M\" indicate the model with Mixer module\nCALF header transcribed from PDF (seed extraction CAFL); Average is the printed average, not recomputed.\nDataset=ETTh1; prediction length=96; OFA: MSE=0.392, MAE=0.404; TimeLLM: MSE=0.400, MAE=0.400; CALF: MSE=0.377, MAE=0.394; S2IP: MSE=0.380, MAE=0.407; OFA w/ M: MSE=0.380, MAE=0.404; TimeLLM w/ M: MSE=0.380, MAE=0.399; CALF w/ M: MSE=0.386, MAE=0.397; S2IP w/ M: MSE=0.384, MAE=0.413\nDataset=ETTh1; prediction length=192; OFA: MSE=0.432, MAE=0.430; TimeLLM: MSE=0.424, MAE=0.434; CALF: MSE=0.428, MAE=0.425; S2IP: MSE=0.407, MAE=0.425; OFA w/ M: MSE=0.420, MAE=0.427; TimeLLM w/ M: MSE=0.416, MAE=0.436; CALF w/ M: MSE=0.427, MAE=0.422; S2IP w/ M: MSE=0.408, MAE=0.428\nDataset=ETTh1; prediction length=336; OFA: MSE=0.441, MAE=0.435; TimeLLM: MSE=0.435, MAE=0.448; CALF: MSE=0.477, MAE=0.450; S2IP: MSE=0.433, MAE=0.450; OFA w/ M: MSE=0.433, MAE=0.436; TimeLLM w/ M: MSE=0.428, MAE=0.443; CALF w/ M: MSE=0.473, MAE=0.449; S2IP w/ M: MSE=0.422, MAE=0.442\nDataset=ETTh1; prediction length=720; OFA: MSE=0.468, MAE=0.471; TimeLLM: MSE=0.447, MAE=0.474; CALF: MSE=0.473, MAE=0.466; S2IP: MSE=0.467, MAE=0.483; OFA w/ M: MSE=0.437, MAE=0.457; TimeLLM w/ M: MSE=0.439, MAE=0.464; CALF w/ M: MSE=0.468, MAE=0.465; S2IP w/ M: MSE=0.457, MAE=0.474\nDataset=ETTh1; prediction length=Average; OFA: MSE=0.433, MAE=0.435; TimeLLM: MSE=0.426, MAE=0.439; CALF: MSE=0.439, MAE=0.434; S2IP: MSE=0.422, MAE=0.442; OFA w/ M: MSE=0.418, MAE=0.431; TimeLLM w/ M: MSE=0.416, MAE=0.435; CALF w/ M: MSE=0.439, MAE=0.433; S2IP w/ M: MSE=0.418, MAE=0.439\nDataset=Illness; prediction length=24; OFA: MSE=2.205, MAE=0.982; TimeLLM: MSE=1.938, MAE=0.898; CALF: MSE=2.271, MAE=1.008; S2IP: MSE=2.622, MAE=1.113; OFA w/ M: MSE=2.060, MAE=0.945; TimeLLM w/ M: MSE=1.991, MAE=0.871; CALF w/ M: MSE=2.226, MAE=0.961; S2IP w/ M: MSE=2.136, MAE=0.979\nDataset=Illness; prediction length=36; OFA: MSE=2.166, MAE=0.969; TimeLLM: MSE=1.812, MAE=0.887; CALF: MSE=2.365, MAE=1.029; S2IP: MSE=2.515, MAE=1.098; OFA w/ M: MSE=1.946, MAE=0.934; TimeLLM w/ M: MSE=1.953, MAE=0.879; CALF w/ M: MSE=1.831, MAE=0.848; S2IP w/ M: MSE=2.183, MAE=0.990\nDataset=Illness; prediction length=48; OFA: MSE=2.220, MAE=0.963; TimeLLM: MSE=1.734, MAE=0.887; CALF: MSE=2.395, MAE=1.046; S2IP: MSE=2.530, MAE=1.066; OFA w/ M: MSE=2.135, MAE=0.999; TimeLLM w/ M: MSE=1.851, MAE=0.875; CALF w/ M: MSE=1.815, MAE=0.860; S2IP w/ M: MSE=2.158, MAE=0.976\nDataset=Illness; prediction length=60; OFA: MSE=2.246, MAE=1.010; TimeLLM: MSE=1.945, MAE=0.957; CALF: MSE=2.415, MAE=1.056; S2IP: MSE=2.329, MAE=1.065; OFA w/ M: MSE=2.062, MAE=1.015; TimeLLM w/ M: MSE=1.906, MAE=0.914; CALF w/ M: MSE=1.892, MAE=0.879; S2IP w/ M: MSE=2.085, MAE=1.009\nDataset=Illness; prediction length=Average; OFA: MSE=2.209, MAE=0.981; TimeLLM: MSE=1.857, MAE=0.907; CALF: MSE=2.361, MAE=1.035; S2IP: MSE=2.387, MAE=1.052; OFA w/ M: MSE=2.051, MAE=0.973; TimeLLM w/ M: MSE=1.925, MAE=0.885; CALF w/ M: MSE=1.941, MAE=0.887; S2IP w/ M: MSE=2.141, MAE=0.989",
+      "page": 9,
+      "section": "6 Preliminary Solution / 7 Conclusion / 8 Acknowledge",
+      "label": "Table 6"
+    },
+    {
+      "bid": "p09-figure4",
+      "kind": "caption",
+      "text": "Figure 4: UMAP plot of OFA w/ Mixer ETTh1",
+      "page": 9,
+      "section": "6 Preliminary Solution / 7 Conclusion / 8 Acknowledge",
+      "label": "Figure 4"
+    },
+    {
+      "bid": "p09-left-001",
+      "kind": "text",
+      "text": "is hard on actually aligning the time series modality to leverage the reasoning ability of LLM and the \"pseudo-alignment\" can potentially downgrade the performance in downstream task. Furthermore, we plot the UMAP plots to show whether the internal structure remains the same in random and LLM backbone in Figure 18 of Appendix E. We observed that none of methods changes the internal structure of time series data in random initialization and LLM resulting in identical distribution of time series in random intializatio and pretrained LLM. CALF, on the other hand, finetunes the whole model using LoRA still keep the global structure of time series similar with Random but the distribution is shifted. This solid evidence further supports that the performance of LLM4TS method came from the internal structure of time series data itself instead of language knowledge. The existing reprogramming approaches are difficult to leverage the language knowledge on time series data.",
+      "page": 9,
+      "section": "6 Preliminary Solution / 7 Conclusion / 8 Acknowledge"
+    },
+    {
+      "bid": "p09-left-002",
+      "kind": "text",
+      "text": "6 A Preliminary Solution to Pseudo-Alignment With respect to the internal structure of time series data, complete alignment may be harmful to downstream performance as language can be difficult to describe temporal relationship of time series. We propose a demo solution to show the feasibility of addressing \"Pseudo-Alignment\" by utilizing the . We would like to leave the complete solution to future work. This demo solution gains inspiration from MLP-mixer as modality alignment and implicitly fusion module as stated in [29, 34]. Specifically, the idea is to mix-up the semantic embedding from word corpus and time series token by two mixing MLP to form a meta text tokens containing proportion of time series feature so that LLM can understand what pattern is useful. We select TopK semantic text token 𝑇 𝑘 , 𝑘 ∈ [0, 1, . . . , 𝐾]",
+      "page": 9,
+      "section": "6 Preliminary Solution / 7 Conclusion / 8 Acknowledge"
+    },
+    {
+      "bid": "p09-right-001",
+      "kind": "text",
+      "text": "extracting from the corpus by a linear mapping and attention mech-\nanism, similar to the text prototype as Time-LLM [15]. 𝑇 will be\n𝑘\nconcatenated with time series token X𝑡 by patch embedding. A\ntwo-layers mixing MLP 𝑀1 ∈ R𝑚×𝑘 applied on token-dimension to\nshrink the long-sequence of the concatenated sequence and another\ntwo-layers mixing MLP 𝑀2 is applied on text-dimension to fuse the\nfeature from the combination of text and time. This compression\nserves as an inexplicit alignment by the linear combination of time\nand text token across feature and sequence dimension. We find this\napproach is particularly useful as it consider the feature processing\nas multi-modal learning setting and align them implicitly without alignment loss function involved. We can see the UMAP plot shown in Figure 4. The time series data token is mapping on the general outline of Language tokens instead of moving the centroid over language distribution. In Table 6, we compare the performance of baseline models with Mixer module inserted before LLMs without changing any parameter indicated in the original implementation. It is clear that the performance improvement is notably significant. The mixer we employed in this paper is a preliminary solution to address \"Pseudo-Alignment\" problem and we consider a comprehensive solution as a future work.",
+      "page": 9,
+      "section": "6 Preliminary Solution / 7 Conclusion / 8 Acknowledge"
+    },
+    {
+      "bid": "p09-right-002",
+      "kind": "text",
+      "text": "7 Conclusion This work questions the effectiveness of applying Large Language Models to general time series modeling tasks such as forecasting, imputation, anomaly detection, and classification. Our findings demonstrate that language knowledge is not essential for time series analysis, but depress the performance in many time series dataset and significantly increase the computational resource. Furthermore, reprogramming approaches, which aim to adapt LLMs to time series tasks, fail to capture temporal features as effective as a simple models. One of the primary reasons for this shortfall is the \"pseudo-alignment\" between the inherent structure of time series and the language, which limits the ability of language knowledge to contribute meaningfully to time series tasks.",
+      "page": 9,
+      "section": "6 Preliminary Solution / 7 Conclusion / 8 Acknowledge"
+    },
+    {
+      "bid": "p09-right-003",
+      "kind": "text",
+      "text": "8 Acknowledge This work was supported by Australian Research Council ARC Early Career Industry Fellowship (Grant No.IE240100275), Australian Research Council Discovery Projects (Grant No.DP240103070), Australian Research Council Linkage(Grant No.LP230200821), University ofAdelaide, Global Partnership Engagement Fund, 2025.",
+      "page": 9,
+      "section": "6 Preliminary Solution / 7 Conclusion / 8 Acknowledge"
+    },
+    {
+      "bid": "p10-left-001",
+      "kind": "text",
+      "text": "References [1] Jean-Baptiste Alayrac, Jeff Donahue, Pauline Luc, Antoine Miech, Iain Barr, Yana",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-002",
+      "kind": "text",
+      "text": "Hasson, Karel Lenc, Arthur Mensch, Katie Millican, Malcolm Reynolds, Roman Ring, Eliza Rutherford, Serkan Cabi, Tengda Han, Zhitao Gong, Sina Samangooei, Marianne Monteiro, Jacob Menick, Sebastian Borgeaud, Andrew Brock, Aida Nematzadeh, Sahand Sharifzadeh, Mikolaj Binkowski, Ricardo Barreira, Oriol Vinyals, Andrew Zisserman, and Karen Simonyan. 2022. Flamingo: a Visual Language Model for Few-Shot Learning. arXiv:2204.14198 [cs.CV] https://arxiv. org/abs/2204.14198 [2] Abdul Fatir Ansari, Lorenzo Stella, Caner Turkmen, Xiyuan Zhang, Pedro",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-003",
+      "kind": "text",
+      "text": "Mercado, Huibin Shen, Oleksandr Shchur, Syama Sundar Rangapuram, Sebastian Pineda Arango, Shubham Kapoor, et al. 2024. Chronos: Learning the language of time series. arXiv preprint arXiv:2403.07815 (2024). [3] Ching Chang, Wei-Yao Wang, Wen-Chih Peng, and Tien-Fu Chen. 2024.",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-004",
+      "kind": "text",
+      "text": "LLM4TS: Aligning Pre-Trained LLMs as Data-Efficient Time-Series Forecasters. arXiv:2308.08469 [cs.LG] https://arxiv.org/abs/2308.08469 [4] Weitong Chen, Sen Wang, Xiang Zhang, Lina Yao, Lin Yue, Buyue Qian, and",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-005",
+      "kind": "text",
+      "text": "Xue Li. 2018. EEG-based motion intention recognition via multi-task RNNs. In Proceedings of the 2018 SIAM International Conference on Data Mining. SIAM, 279–287. [5] Chang George Dong, Liangwei Nathan Zheng, Weitong Chen, Wei Emma Zhang,",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-006",
+      "kind": "text",
+      "text": "and Lin Yue. 2023. SWAP: Exploiting Second-Ranked Logits for Adversarial Attacks on Time Series. In 2023 IEEE International Conference on Knowledge Graph (ICKG). IEEE, 117–125. [6] James Durbin and Geoffrey S Watson. 1971. Testing for serial correlation in least",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-007",
+      "kind": "text",
+      "text": "squares regression. III. Biometrika 58, 1 (1971), 1–19. [7] David A Edwards. 2011. On the kantorovich–rubinstein theorem. Expositiones",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-008",
+      "kind": "text",
+      "text": "Mathematicae 29, 4 (2011), 387–398. [8] Vijay Ekambaram, Arindam Jati, Nam Nguyen, Phanwadee Sinthong, and Jayant",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-009",
+      "kind": "text",
+      "text": "Kalagnanam. 2023. Tsmixer: Lightweight mlp-mixer model for multivariate time series forecasting. In Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining. 459–469. [9] Azul Garza, Cristian Challu, and Max Mergenthaler-Canseco. 2024. TimeGPT-1.",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-010",
+      "kind": "text",
+      "text": "arXiv:2310.03589 [cs.LG] https://arxiv.org/abs/2310.03589 [10] Mononito Goswami, Konrad Szafer, Arjun Choudhry, Yifu Cai, Shuo Li, and Artur",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-011",
+      "kind": "text",
+      "text": "Dubrawski. 2024. Moment: A family of open time-series foundation models. arXiv preprint arXiv:2402.03885 (2024). [11] Nate Gruver, Marc Finzi, Shikai Qiu, and Andrew G Wilson. 2024. Large language",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-012",
+      "kind": "text",
+      "text": "models are zero-shot time series forecasters. Advances in Neural Information Processing Systems 36 (2024). [12] Nate Gruver, Marc Finzi, Shikai Qiu, and Andrew Gordon Wilson. 2024. Large Lan-",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-013",
+      "kind": "text",
+      "text": "guage Models Are Zero-Shot Time Series Forecasters. arXiv:2310.07820 [cs.LG] https://arxiv.org/abs/2310.07820 [13] James D Hamilton. 2020. Time series analysis. Princeton university press. [14] Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-014",
+      "kind": "text",
+      "text": "Wang, Lu Wang, and Weizhu Chen. 2021. LoRA: Low-Rank Adaptation of Large Language Models. arXiv:2106.09685 [cs.CL] https://arxiv.org/abs/2106.09685 [15] Ming Jin, Shiyu Wang, Lintao Ma, Zhixuan Chu, James Y Zhang, Xiaoming Shi,",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-015",
+      "kind": "text",
+      "text": "Pin-Yu Chen, Yuxuan Liang, Yuan-Fang Li, Shirui Pan, et al. 2023. Time-llm: Time series forecasting by reprogramming large language models. arXiv preprint arXiv:2310.01728 (2023). [16] Ming Jin, Shiyu Wang, Lintao Ma, Zhixuan Chu, James Y. Zhang, Xiaoming Shi,",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-016",
+      "kind": "text",
+      "text": "Pin-Yu Chen, Yuxuan Liang, Yuan-Fang Li, Shirui Pan, and Qingsong Wen. 2024. Time-LLM: Time Series Forecasting by Reprogramming Large Language Models. arXiv:2310.01728 [cs.LG] https://arxiv.org/abs/2310.01728 [17] Bryan Lim and Stefan Zohren. 2021. Time-series forecasting with deep learning:",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-017",
+      "kind": "text",
+      "text": "a survey. Philosophical Transactions of the Royal Society A 379, 2194 (2021), 20200209. [18] Chenxi Liu, Qianxiong Xu, Hao Miao, Sun Yang, Lingzheng Zhang, Cheng Long,",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-018",
+      "kind": "text",
+      "text": "Ziyue Li, and Rui Zhao. 2024. TimeCMA: Towards LLM-Empowered Time Series Forecasting via Cross-Modality Alignment. arXiv preprint arXiv:2406.01638 (2024). [19] Peiyuan Liu, Hang Guo, Tao Dai, Naiqi Li, Jigang Bao, Xudong Ren, Yong Jiang,",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-019",
+      "kind": "text",
+      "text": "and Shu-Tao Xia. 2024. CALF: Aligning LLMs for Time Series Forecasting via Cross-modal Fine-Tuning. arXiv:2403.07300 [cs.LG] https://arxiv.org/abs/2403. 07300 [20] Kevin Lu, Aditya Grover, Pieter Abbeel, and Igor Mordatch. 2022. Frozen pre-",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-020",
+      "kind": "text",
+      "text": "trained transformers as universal computation engines. In Proceedings of the AAAI conference on artificial intelligence, Vol. 36. 7628–7636. [21] Leland McInnes, John Healy, and James Melville. 2018. Umap: Uniform man-",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-021",
+      "kind": "text",
+      "text": "ifold approximation and projection for dimension reduction. arXiv preprint arXiv:1802.03426 (2018). [22] Igor Melnyk, Vijil Chenthamarakshan, Pin-Yu Chen, Payel Das, Amit Dhurandhar,",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-left-022",
+      "kind": "text",
+      "text": "Inkit Padhi, and Devleena Das. 2023. Reprogramming pretrained language models",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-001",
+      "kind": "text",
+      "text": "for antibody sequence infilling. In International Conference on Machine Learning. PMLR, 24398–24419. [23] Yuqi Nie, Nam H. Nguyen, Phanwadee Sinthong, and Jayant Kalagnanam. 2023.",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-002",
+      "kind": "text",
+      "text": "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers. arXiv:2211.14730 [cs.LG] https://arxiv.org/abs/2211.14730 [24] Zijie Pan, Yushan Jiang, Sahil Garg, Anderson Schneider, Yuriy Nevmyvaka, and",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-003",
+      "kind": "text",
+      "text": "Dongjin Song. 2024. S2IP-LLM: Semantic Space Informed Prompt Learning with LLM for Time Series Forecasting. arXiv:2403.05798 [cs.LG] https://arxiv.org/abs/ 2403.05798 [25] Kashif Rasul, Arjun Ashok, Andrew Robert Williams, Arian Khorasani, George",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-004",
+      "kind": "text",
+      "text": "Adamopoulos, Rishika Bhagwatkar, Marin Biloš, Hena Ghonia, Nadhir Vincent Hassen, Anderson Schneider, et al. 2023. Lag-llama: Towards foundation models for time series forecasting. arXiv preprint arXiv:2310.08278 (2023). [26] Shaofei Shen, Weitong Chen, and Miao Xu. 2022. What leads to arrhythmia:",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-005",
+      "kind": "text",
+      "text": "active causal representation learning of ecg classification. In Australasian Joint Conference on Artificial Intelligence. Springer, 501–515. [27] Robert H Shumway, David S Stoffer, and David S Stoffer. 2000. Time series analysis",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-006",
+      "kind": "text",
+      "text": "and its applications. Vol. 3. Springer. [28] Mingtian Tan, Mike A. Merrill, Vinayak Gupta, Tim Althoff, and Thomas",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-007",
+      "kind": "text",
+      "text": "Hartvigsen. 2024. Are Language Models Actually Useful for Time Series Forecasting? arXiv:2406.16964 [cs.LG] https://arxiv.org/abs/2406.16964 [29] Ilya O Tolstikhin, Neil Houlsby, Alexander Kolesnikov, Lucas Beyer, Xiaohua",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-008",
+      "kind": "text",
+      "text": "Zhai, Thomas Unterthiner, Jessica Yung, Andreas Steiner, Daniel Keysers, Jakob Uszkoreit, et al. 2021. Mlp-mixer: An all-mlp architecture for vision. Advances in neural information processing systems 34 (2021), 24261–24272. [30] William Toner and Luke Darlow. 2024. An Analysis of Linear Time Series",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-009",
+      "kind": "text",
+      "text": "Forecasting Models. arXiv preprint arXiv:2403.14587 (2024). [31] Elena Voita, David Talbot, Fedor Moiseev, Rico Sennrich, and Ivan Titov. 2019.",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-010",
+      "kind": "text",
+      "text": "Analyzing multi-head self-attention: Specialized heads do the heavy lifting, the rest can be pruned. arXiv preprint arXiv:1905.09418 (2019). [32] Yuxuan Wang, Haixu Wu, Jiaxiang Dong, Yong Liu, Mingsheng Long, and Jianmin",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-011",
+      "kind": "text",
+      "text": "Wang. 2024. Deep Time Series Models: A Comprehensive Survey and Benchmark. (2024). [33] Likang Wu, Zhi Zheng, Zhaopeng Qiu, Hao Wang, Hongchao Gu, Tingjia",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-012",
+      "kind": "text",
+      "text": "Shen, Chuan Qin, Chen Zhu, Hengshu Zhu, Qi Liu, Hui Xiong, and Enhong Chen. 2024. A Survey on Large Language Models for Recommendation. arXiv:2305.19860 [cs.IR] https://arxiv.org/abs/2305.19860 [34] Yu Xin, Gorkem Can Ates, Kuang Gong, and Wei Shao. 2025. Med3DVLM: An",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-013",
+      "kind": "text",
+      "text": "Efficient Vision-Language Model for 3D Medical Image Analysis. arXiv preprint arXiv:2503.20047 (2025). [35] Zhijian Xu, Ailing Zeng, and Qiang Xu. 2023. FITS: Modeling time series with",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-014",
+      "kind": "text",
+      "text": "10𝑘 parameters. arXiv preprint arXiv:2307.03756 (2023). [36] Chao-Han Huck Yang, Yun-Yun Tsai, and Pin-Yu Chen. 2021. Voice2series: Re-",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-015",
+      "kind": "text",
+      "text": "programming acoustic models for time series classification. In International conference on machine learning. PMLR, 11808–11819. [37] Shukang Yin, Chaoyou Fu, Sirui Zhao, Ke Li, Xing Sun, Tong Xu, and",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-016",
+      "kind": "text",
+      "text": "Enhong Chen. 2024. A Survey on Multimodal Large Language Models. arXiv:2306.13549 [cs.CV] https://arxiv.org/abs/2306.13549 [38] Ailing Zeng, Muxi Chen, Lei Zhang, and Qiang Xu. 2023. Are transformers",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-017",
+      "kind": "text",
+      "text": "effective for time series forecasting?. In Proceedings of the AAAI conference on artificial intelligence, Vol. 37. 11121–11128. [39] Bingchen Zhao, Haoqin Tu, Chen Wei, Jieru Mei, and Cihang Xie. 2023. Tuning",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-018",
+      "kind": "text",
+      "text": "LayerNorm in Attention: Towards efficient multi-modal llm finetuning. arXiv preprint arXiv:2312.11420 (2023). [40] Huaqin Zhao, Zhengliang Liu, Zihao Wu, Yiwei Li, Tianze Yang, Peng Shu,",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-019",
+      "kind": "text",
+      "text": "Shaochen Xu, Haixing Dai, Lin Zhao, Gengchen Mai, et al. 2024. Revolutionizing finance with llms: An overview of applications and insights. arXiv preprint arXiv:2401.11641 (2024). [41] Liangwei Nathan Zheng, Zhengyang Li, Chang George Dong, Wei Emma Zhang,",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-020",
+      "kind": "text",
+      "text": "Lin Yue, Miao Xu, Olaf Maennel, and Weitong Chen. 2024. Irregularity-Informed Time Series Analysis: Adaptive Modelling of Spatial and Temporal Dynamics. In Proceedings of the 33rd ACM International Conference on Information and Knowledge Management. 3405–3414. [42] Liangwewi Nathan Zheng, Wei Emma Zhang, Lin Yue, Miao Xu, Olaf Maennel,",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-021",
+      "kind": "text",
+      "text": "and Weitong Chen. 2025. Free-Knots Kolmogorov-Arnold Network: On the Analysis of Spline Knots and Advancing Stability. arXiv preprint arXiv:2501.09283 (2025). [43] Haoyi Zhou, Shanghang Zhang, Jieqi Peng, Shuai Zhang, Jianxin Li, Hui Xiong,",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-022",
+      "kind": "text",
+      "text": "and Wancai Zhang. 2021. Informer: Beyond efficient transformer for long sequence time-series forecasting. In Proceedings of the AAAI conference on artificial intelligence, Vol. 35. 11106–11115. [44] Tian Zhou, Peisong Niu, Liang Sun, Rong Jin, et al. 2023. One fits all: Power",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p10-right-023",
+      "kind": "text",
+      "text": "general time series analysis by pretrained lm. Advances in neural information processing systems 36 (2023), 43322–43355.",
+      "page": 10,
+      "section": "References"
+    },
+    {
+      "bid": "p11-left-001",
+      "kind": "heading",
+      "text": "A Proof of Theorem 3.1 Denote 𝑡 and 𝑠 as arbitrary time series and language samples.",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-002",
+      "kind": "text",
+      "text": "𝑖 𝑖 In model reprogramming setting, we hypothesis that the expectation of time series 𝐸 can be represented by language 𝐸 . BY",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-003",
+      "kind": "text",
+      "text": "𝑇 𝑆 the expectation definition, 𝐸 𝑇 = 𝐸 [𝑝 (𝑠 𝑖 )] = ∫ 𝑠 𝑖 𝑑𝑝 (𝑠 𝑖 ) and 𝐸 𝑆 = 𝐸 [𝑞(𝑅𝑒𝑝 (𝑡 𝑖 ))] = ∫ 𝑅𝑒𝑝 (𝑡 𝑖 )𝑑𝑞(𝑅𝑒𝑝 (𝑡 𝑖 )), where 𝑅𝑒𝑝 (·) is the reprogramming operation, we denote 𝑅𝑒𝑝 (𝑡 𝑖 ) as 𝑡 𝑖 ∗ for simplicity. In practice, We map the time series and language data into the same feature space and we have an arbitrary function 𝛾 ∈ Γ(𝑡 𝑖 , 𝑠 𝑖 ). Therefore, the key success of model reprogramming is minimize the distance between 𝐸 and 𝐸 in order to fully utilize the knowledge",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-004",
+      "kind": "text",
+      "text": "𝑇 𝑆 of LLM.",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-005",
+      "kind": "text",
+      "text": "∫ ∫ |𝐸 𝑆 − 𝐸 𝑇 | = | 𝑠 𝑖 𝑑𝑝 (𝑠 𝑖 ) − 𝑡 𝑖 ∗𝑑𝑞(𝑡 𝑖 ∗)| (3)",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-006",
+      "kind": "text",
+      "text": "∫ ∫ = | 𝑠 𝑖 𝑑𝑝 (𝑠 𝑖 ) − 𝑡 𝑖 ∗𝑑𝑞(𝑡 𝑖 ∗))| (4)",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-007",
+      "kind": "text",
+      "text": "∫ = | 𝑠 𝑖 − 𝑡 𝑖 ∗𝑑𝛾 (𝑠 𝑖 , 𝑡 𝑖 ∗)| (5)",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-008",
+      "kind": "text",
+      "text": "∫ = inf |𝑠 𝑖 − 𝑡 𝑖 ∗|𝑑𝛾 (𝑠 𝑖 , 𝑡 𝑖 ∗) (6)",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-009",
+      "kind": "text",
+      "text": "𝛾 ∈Γ 𝑠𝑖,𝑡𝑖 ∗ = 𝐾W1(𝑠 𝑖 , 𝑡 𝑖 ∗) (7) The Kantorovich-Rubinstein Theorem [7] states that",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-010",
+      "kind": "text",
+      "text": "W1(𝜇, 𝜈) = sup 𝐸 𝑥∼𝜇 [𝑓 (𝑥)] − 𝐸 𝑦∼𝜈 [𝑓 (𝑦)] (8)",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-011",
+      "kind": "text",
+      "text": "𝑓 ∈𝐿𝑖𝑝1 where 𝑓 (·) belongs to a set of 1-Lipschitz functions. However, neural network is not a typically 1-Lipschitz function if the training is not intended to constraint the 1-Lipschit. Generally, W1(𝜇, 𝜈) can be represented as:",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-012",
+      "kind": "heading",
+      "text": "1 W1(𝜇, 𝜈) =",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-013",
+      "kind": "text",
+      "text": "𝐾",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-014",
+      "kind": "text",
+      "text": "sup 𝐸 𝑥∼𝜇 [𝑓 (𝑥)] − 𝐸 𝑦∼𝜈 [𝑓 (𝑦)] (9) 𝑓 ∈𝐿𝑖𝑝𝐾 where 𝑓 ∈ 𝐿𝑖𝑝 𝐾 is a K-Lipschitz function.",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-015",
+      "kind": "heading",
+      "text": "B Proof of Durbin-Watson Statistic Given the residual between prediction and true label 𝑒 𝑡 = 𝑒1, . . . , 𝑒 𝑡𝑡 𝐿",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-016",
+      "kind": "text",
+      "text": "= where 𝐿 is the sequence length of time series data. We now show that the Durbin-Watson statistic is closed to 2 when the residual correlation is independent. We give Durbin-Watson Statistic here for reference.",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-017",
+      "kind": "text",
+      "text": "D𝑤 = (cid:205) 𝑡 𝐿 =2",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-018",
+      "kind": "text",
+      "text": "(cid:205) (𝑒 𝑡",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-019",
+      "kind": "text",
+      "text": "𝐿",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-020",
+      "kind": "text",
+      "text": "−",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-021",
+      "kind": "text",
+      "text": "𝑒 𝑒 𝑡",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-022",
+      "kind": "text",
+      "text": "2",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-023",
+      "kind": "text",
+      "text": "−1)2) (10) 𝑡=1 𝑡 We start with expanding the numerator (cid:205) 𝑡 𝐿 =2 (𝑒 𝑡 − 𝑒 𝑡 −1)2 = (cid:205) 𝑡 𝐿 =2 𝑒 𝑡 2 − (cid:205) 𝑡 𝐿 =2 2𝑒 𝑡 𝑒 𝑡 −1 + (cid:205) 𝑡 𝐿 =2 𝑒 𝑡 2 −1 . Since (cid:205) 𝑡 𝐿 =2 𝑒 𝑡 2 −1 is just a shift of (cid:205)𝐿 𝑒2 by one step, we can approximately consider (cid:205)𝐿 𝑒2 ≃",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-left-024",
+      "kind": "text",
+      "text": "𝑡=2 𝑡 𝑡=2 𝑡 −1",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-001",
+      "kind": "text",
+      "text": "(cid:205)𝐿 𝑒2. When there is no autocorrelation, the residual 𝑒 are un-",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-002",
+      "kind": "text",
+      "text": "𝑡=2 𝑡 𝑡 correlated with 𝑒 𝑡 −1 , meaning the expectation of their product is zero 𝐸 [𝑒 𝑡 𝑒 𝑡 −1] = 0. Therefore, we obtain",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-003",
+      "kind": "text",
+      "text": "D𝑤 = 2 (cid:205) 𝑡 𝐿 =2 𝑒 𝑡 2",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-004",
+      "kind": "text",
+      "text": "(cid:205)",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-005",
+      "kind": "text",
+      "text": "−",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-006",
+      "kind": "text",
+      "text": "𝐿",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-007",
+      "kind": "text",
+      "text": "2 (cid:205)",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-008",
+      "kind": "text",
+      "text": "𝑒",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-009",
+      "kind": "text",
+      "text": "𝑡 2 𝐿 =2 𝑒 𝑡 𝑒 𝑡 −1 = 2",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-010",
+      "kind": "text",
+      "text": "(cid:205) (cid:205)",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-011",
+      "kind": "text",
+      "text": "𝐿 𝑡 𝐿 =2",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-012",
+      "kind": "text",
+      "text": "𝑒 𝑒",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-013",
+      "kind": "text",
+      "text": "2 𝑡 2 = 2 (11)",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-014",
+      "kind": "text",
+      "text": "Similarly, 𝐸 [𝑒 𝑡 𝑒 𝑡 −1] > 0",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-015",
+      "kind": "text",
+      "text": "𝑡=le 1",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-016",
+      "kind": "text",
+      "text": "ad",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-017",
+      "kind": "text",
+      "text": "𝑡 s to positively co",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-018",
+      "kind": "text",
+      "text": "𝑡=rr 1",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-019",
+      "kind": "text",
+      "text": "ela",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-020",
+      "kind": "text",
+      "text": "𝑡",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-021",
+      "kind": "text",
+      "text": "tion such that D𝑤 < 2 and 𝐸 [𝑒 𝑡 𝑒 𝑡 −1] < 0 leads to negatively correlation such that D𝑤 > 2.",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-022",
+      "kind": "heading",
+      "text": "C Results Reproduction Note",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-023",
+      "kind": "text",
+      "text": "C.1 Model and Parameter We reproduce the results of OFA, TimeLLM, CALF and S2IP using a public time series benchmark adopt by the authors: Time Series Library[32]. We keep the same data preprocessing methods as the original papers. Since OFA implement four time series task, we do not change any model and dataset parameter of OFA. All LLM4TS methods have implement the time series forecasting task, we keep the original parameters as it is except for batch size in Time-LLM to fit our device. Specifically, we list all the changes we made for all models and tasks:",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-024",
+      "kind": "text",
+      "text": "• Forecasting: Time-LLM was originally trained on 8 × A100",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-025",
+      "kind": "text",
+      "text": "80G with 24 batch size. We reduce the batch size to 6 to avoid OOM problem.",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-026",
+      "kind": "text",
+      "text": "• Imputation and Anomaly Detection: We keep the OFA",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-027",
+      "kind": "text",
+      "text": "parameter as it is. We change only the output projection head of CALF and S2IP from prediction length to sequence length, which is consistent as the implementation of Time Series Library. We fetch the dataset description from the original dataset paper for the prompts of TimeLLM, which will be offered in our GitHub repository.",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-028",
+      "kind": "text",
+      "text": "• Classification: We keep the original implementation for",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-029",
+      "kind": "text",
+      "text": "OFA. For CALF, S2IP and TimeLLM, we change only the output projection head to number of classes and patch the time series with number of channel same as OFA. We fetch the dataset description from the original dataset paper for TimeLLM, which will be offered in our GitHub repository.",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-030",
+      "kind": "text",
+      "text": "C.2 Accelerate Data Prepossessing In the original implementation, S2IP and TimeLLM generate data in model forward function, which uses only one CPU core to process the batch data and significantly slow down the training speed without fully utilizing GPU capacity of batch operation. Therefore, we implement the data processing procedure of S2IP and Time-LLM in Torch DataLoader class for parallel data processing and only retain GPU parallel computing operation in model forward function. We attach original implementation alongside our optimal code for results reproduction.",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-031",
+      "kind": "heading",
+      "text": "D Full Experiments Results",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p11-right-032",
+      "kind": "heading",
+      "text": "E Additional Visualization",
+      "page": 11,
+      "section": "Appendices A–E"
+    },
+    {
+      "bid": "p12-figures",
+      "kind": "caption",
+      "text": "Figure 5: S2IP on ETTh1 Dataset: (Column 1): Feature Map before Backbone. (Column 2): Feature Map after Backbone. (Column\n3): UMAP Plot of Random and LLM Backbone.\nFigure 6: S2IP on Illness Dataset: (Column 1): Feature Map before Backbone. (Column 2): Feature Map after Backbone. (Column\n3): UMAP Plot of Random and LLM Backbone.\n(a) OFA and Random UMAP Representation (b) TimeLLM and Random UMAP Representation\n(c) CALF and Random UMAP Representation (d) S2IP and Random UMAP Representation\nFigure 7: Time Series Tokens UMAP Plots Comparison between Random Initialization and Pre-trained LLM",
+      "page": 12,
+      "section": "Appendix E Additional Visualization",
+      "label": "Figures 5–7"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "files": {
+    "data/papers/TS_ALIGNMENT_2025.json": "23a9a8a398595ba617a2214688d00243fe6676393d78a73906588fa2b09dca3a",
+    "data/submission/inputs.jsonl": "c940b6351c7a14eec82268b8602c7e11d9948b0bfe13f330199e67fc11c0a3cf",
+    "sources/hdl_148367.pdf": "abbb9daeb32a3b918980085794db673f248eb3ed0bd95861e0798ca03e6d87c1"
+  },
+  "schema_hashes": {
+    "claim_input.schema.json": "244255988e9b4d30bd6b5324d482292a8a2c08b3cfb6e9f34844f3f44b2f527f",
+    "paper.schema.json": "e656c76659e996e6f505f39b687610354a8c2f61a25322c55deaa318d84a96a1",
+    "prediction.schema.json": "9eee36003502beea2e587dff93c69f92828e406a44630a295f22d853cc2660c6",
+    "student_annotation.schema.json": "abd4518e489f838992489a7525dd0a845346b4af1413fab6c5dbd2fa7cb18d28"
+  },
+  "original_seed_sha256": "9ff9a1a11e2c2f0bc6c450fce146a63ffa1a27c5154e1760567efd22e2d018a8",
+  "metadata_changes": [],
+  "corpus_prebaseline_changes": [
+    "Preserved all 186 existing bid; no renumbering to b001",
+    "Explicit table cell column associations and rotated labels repaired from page images",
+    "Separated Figure 4 caption from section 6 right-column text; moved continuation after left column",
+    "Figure groups marked caption; numerical values and printed counts retained",
+    "Cross-page block p03-reproduction page changed from string 3–4 to integer 3 (start page); text spans PDF pages 3–4"
+  ]
+}

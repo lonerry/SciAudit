@@ -1,0 +1,5 @@
+{
+  "llm_raw_sha256": "ebd8674b22aa61589ba11e2aba24fbd17a7af38cb02eb2cf2f0759b9417c0cca",
+  "original_response_sha256": "e23bd977024273dd1c3ff03a9434a4135fe50ea714288095bd223a2eb6340c55",
+  "transformation": "JSON array to JSONL; field values unchanged"
+}

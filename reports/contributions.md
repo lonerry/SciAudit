@@ -33,7 +33,10 @@
 ---
 
 ### `student_03` — Кистанов Денис
-- **Статья (в доработке, будет добавлена позже):**
-  - Подготовка полного текста и разметки статьи **№28** (*Understanding Why Large Language Models Can Be Ineffective in Time Series Analysis: The Impact of Modality Alignment*, KDD 2025) для последующего объединения с общим набором.
+- **Статья №28 (отдельный черновой пакет):**
+  - Добавлены структурированный текст *Understanding Why Large Language Models Can Be Ineffective in Time Series Analysis: The Impact of Modality Alignment* (KDD 2025) → `data/papers/TS_ALIGNMENT_2025.json` (186 блоков) и шесть утверждений в `data/drafts/TS_ALIGNMENT_2025/inputs.jsonl`.
+  - Сохранены выбранные автором вердикты; подготовлены evidence, обоснования и отчёт о расхождениях таблиц → `reports/ts_alignment_2025/audit.md`.
+  - Ручная разметка остаётся в `manual.pending.jsonl`: автору нужно подтвердить `annotator_id` и внести фактическое время проверки. Новые baseline/agent-запуски, независимое ревью и включение в итоговые метрики пока не выполнены.
+  - Добавлена проверка отдельного пакета → `scripts/check_ts_alignment_draft.py`.
 - **Python-модули и валидация:**
   - `src/validation.py`, `scripts/validate.py`, `scripts/check_submission.py`, `scripts/score.py`, `tests/test_sciaudit.py`.

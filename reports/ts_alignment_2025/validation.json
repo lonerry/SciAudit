@@ -1,0 +1,34 @@
+{
+  "status": "draft_incomplete",
+  "target_base_commit": "a22287dcc6e2a000434f04640995208ee02b12b2",
+  "checks": [
+    {
+      "command": "python scripts/check_ts_alignment_draft.py",
+      "exit_code": 0,
+      "result": "186 unique blocks; 6 unique inputs; all evidence references valid; 12 mandatory human values pending"
+    },
+    {
+      "command": "python scripts/validate.py --kind paper --path data/papers/TS_ALIGNMENT_2025.json",
+      "exit_code": 0,
+      "result": "passed paper schema"
+    },
+    {
+      "command": "python scripts/validate.py --kind input --path data/drafts/TS_ALIGNMENT_2025/inputs.jsonl",
+      "exit_code": 0,
+      "result": "passed input schema and article paths"
+    },
+    {
+      "command": "python scripts/check_submission.py --data-dir data/submission",
+      "exit_code": 0,
+      "result": "existing submission valid: 12 claims across P17 and P50"
+    },
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit_code": 0,
+      "result": "6 passed"
+    }
+  ],
+  "annotation_schema": "Full validation of manual.pending.jsonl is incomplete: annotator_id and human_minutes are absent for each record. No fabricated values were supplied.",
+  "model_runs": "Historical current-session baseline imported unchanged; no baseline or agent run on the canonical manual inputs performed during merge",
+  "independent_student_review": "Not performed for TS_ALIGNMENT_2025"
+}

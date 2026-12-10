@@ -1,0 +1,103 @@
+{
+  "mapping": {
+    "ts_alignment_01": "ts_alignment_01",
+    "ts_alignment_03": "ts_alignment_02",
+    "ts_alignment_12": "ts_alignment_03",
+    "ts_alignment_13_1": "ts_alignment_04",
+    "ts_alignment_13_2": "ts_alignment_05",
+    "ts_alignment_14": "ts_alignment_06"
+  },
+  "scope": "Canonical inputs, annotations, imported raw presentation and review forms use sequential IDs. Historical logs and originals keep source IDs; model content, verdicts and evidence are unchanged.",
+  "normalized_files": [
+    {
+      "path": "data/drafts/TS_ALIGNMENT_2025/inputs.jsonl",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/data/drafts/TS_ALIGNMENT_2025/inputs.jsonl",
+      "original_sha256": "9811a7589cc24f7713312bcefa7d799f5daa377d7c4c1d12ef5775de7fb42ae7",
+      "normalized_sha256": "e808f083e93dd2c2d393c579b3155f560cf00e58bfa5253142730fb091424e4b"
+    },
+    {
+      "path": "data/drafts/TS_ALIGNMENT_2025/llm_raw.jsonl",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/data/drafts/TS_ALIGNMENT_2025/llm_raw.jsonl",
+      "original_sha256": "ebd8674b22aa61589ba11e2aba24fbd17a7af38cb02eb2cf2f0759b9417c0cca",
+      "normalized_sha256": "100b546f9b6772fcc183685f52ae12800c26c9dd41683323d4e5a7b095b17055"
+    },
+    {
+      "path": "data/drafts/TS_ALIGNMENT_2025/manual.pending.jsonl",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/data/drafts/TS_ALIGNMENT_2025/manual.pending.jsonl",
+      "original_sha256": "20c4a5ff4134908c2042dc8b8a4b1ea97a10667d18f39ed2fa880dec91cd1474",
+      "normalized_sha256": "dd43f91d3647f8b1e3537a7aff6b785c7282d5aa015ee7c65ecfb8b3be7c297c"
+    },
+    {
+      "path": "outputs/llm2/TS_ALIGNMENT_2025/llm_review_draft.jsonl",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/outputs/llm2/TS_ALIGNMENT_2025/llm_review_draft.jsonl",
+      "original_sha256": "3d1d9ff555e18dead682bf855440c5d5d20d5f083d2a540103029a31a5749c5e",
+      "normalized_sha256": "80d31069c5dfc6352af4c6da0c671c3204a01b1f8fd1cb8b369381eb941d6b8d"
+    },
+    {
+      "path": "reports/llm2/TS_ALIGNMENT_2025/baseline_format_errors.json",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/reports/llm2/TS_ALIGNMENT_2025/baseline_format_errors.json",
+      "original_sha256": "a7f7ba45b3bef8470da010a2160074f65f0a6508c5cd1a2fb8577f00272618d6",
+      "normalized_sha256": "1b9c18bff91da68bd5b4a5ade8e8da6f6eea858718cc87f9b9e0ebeaca27c33e"
+    },
+    {
+      "path": "reports/llm2/TS_ALIGNMENT_2025/human_review_form.jsonl",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/reports/llm2/TS_ALIGNMENT_2025/human_review_form.jsonl",
+      "original_sha256": "2aedca4b52a5a03255187cb0fb351fbedd6a29bbc09a4ac63f161368c250985b",
+      "normalized_sha256": "dea427270c48421c7447959609dfe182f6bd5fa2de0b15f67071979b19d659ab"
+    },
+    {
+      "path": "reports/llm2/TS_ALIGNMENT_2025/pending_human_review.jsonl",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/reports/llm2/TS_ALIGNMENT_2025/pending_human_review.jsonl",
+      "original_sha256": "3574c8566a3433a50e81c7fb3296162c779ba42d5e3d6b9ecade26495ce09004",
+      "normalized_sha256": "eff8be1f2cc2e8c8cb9da8008069928593091bc579190e6821c6842c1fa40978"
+    },
+    {
+      "path": "reports/llm2/TS_ALIGNMENT_2025/README.md",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/reports/llm2/TS_ALIGNMENT_2025/README.md",
+      "original_sha256": "ebe06ee16a93043721fc1b1b3eedfb4f3e01d75182cb01689416e83efc257180",
+      "normalized_sha256": "5b328417e325c7c07e7b2ff6b6c17a884102cf718685f2352885f51971135479"
+    },
+    {
+      "path": "reports/llm2/TS_ALIGNMENT_2025/review_packet.md",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/reports/llm2/TS_ALIGNMENT_2025/review_packet.md",
+      "original_sha256": "fa85d08719e7dec4b0231ddf911ce408980028ce2d4714f38f908e3ae236f8e8",
+      "normalized_sha256": "8a3053bc70c7ec8debabb32967d70770b45d46b0ad67f8bc46b8e844219257ff"
+    },
+    {
+      "path": "reports/llm2/TS_ALIGNMENT_2025/validation_report.json",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/reports/llm2/TS_ALIGNMENT_2025/validation_report.json",
+      "original_sha256": "e9a30c0324841c67d874a508457e08d33d2e602c4960b02278ced6432ab2cce3",
+      "normalized_sha256": "bb475ff70368c6be4cb282695d2f376b12050174771595c1af591765aaa74cfd"
+    },
+    {
+      "path": "reports/ts_alignment_2025/audit.md",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/reports/ts_alignment_2025/audit.md",
+      "original_sha256": "581fd52d9fc8eb4a2a3f5d451252cfdc907016992928b7f208f4f1369158f0af",
+      "normalized_sha256": "0cc0209d05734de823d5bcf51873d257635bff369775c91eb6fdde2102d59812"
+    },
+    {
+      "path": "reports/ts_alignment_2025/MANUAL_FIELDS.md",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/reports/ts_alignment_2025/MANUAL_FIELDS.md",
+      "original_sha256": "783e45c7aa5ac607f91ba256e1dfed276804cb88d2ce7ad91f99c3e8df7cc341",
+      "normalized_sha256": "3dcb2ef5a47c5f3ce352f7914da0ed1f2fd264600c3c9aad8871b2348a35b305"
+    },
+    {
+      "path": "reports/ts_alignment_2025/MERGE.md",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/reports/ts_alignment_2025/MERGE.md",
+      "original_sha256": "981095cdec5d97d7234b89afdee219227238fd58536c110611176fa22ec589fb",
+      "normalized_sha256": "5a0aba291ac24e29ad5ee09825dde5a55792e7ebf178cd58af499592b6742d11"
+    },
+    {
+      "path": "reports/ts_alignment_2025/merge_validation.json",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/reports/ts_alignment_2025/merge_validation.json",
+      "original_sha256": "35d652cafa89a31e53f13dd3d1160e241a12ff26a31f85ae0d2f7f65e29e985c",
+      "normalized_sha256": "1a233014c6425822f7e71f5a918e3e2f328566e529d300a840cb84c15898e359"
+    },
+    {
+      "path": "reports/llm2/TS_ALIGNMENT_2025/import_manifest.json",
+      "original_path": "logs/merge_ts_alignment_2025/before_renumber/reports/llm2/TS_ALIGNMENT_2025/import_manifest.json",
+      "original_sha256": "16f73308a2143b325dc98b53adf4d3ca5c43d1ae08bb138943ac25a2ed612609",
+      "normalized_sha256": "038dda9bc75ed3038740244eb9e221bb7feb35ffe5240962eb12e62db2f308b2"
+    }
+  ]
+}

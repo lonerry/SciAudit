@@ -1,0 +1,49 @@
+{
+  "merge_checks_passed": true,
+  "submission_complete_for_TS_ALIGNMENT_2025": false,
+  "known_raw_error_preserved": true,
+  "checks": [
+    {
+      "command": "python scripts/check_ts_alignment_merge.py",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "[OK] Article: 186 unique blocks; six inputs and all evidence references valid.\n[PENDING] 12 mandatory human values absent:\nts_alignment_01: annotator_id\nts_alignment_01: human_minutes\nts_alignment_03: annotator_id\nts_alignment_03: human_minutes\nts_alignment_12: annotator_id\nts_alignment_12: human_minutes\nts_alignment_13_1: annotator_id\nts_alignment_13_1: human_minutes\nts_alignment_13_2: annotator_id\nts_alignment_13_2: human_minutes\nts_alignment_14: annotator_id\nts_alignment_14: human_minutes\n[DRAFT] Separate article package only; this does not certify full project submission.\n[OK] 26 imported files verified byte-for-byte; manual common files retained.\n[EXPECTED RAW ERROR] ts_alignment_12: nonexistent p02-right-009; raw preserved.\n[NOT COMPARABLE] 10 corpus blocks differ; historical inputs differ from canonical manual inputs.\n[PENDING] Human review, a baseline on canonical inputs and a real agent run are still required.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python scripts/validate.py --kind paper --path data/papers/TS_ALIGNMENT_2025.json",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "[OK] data\\papers\\TS_ALIGNMENT_2025.json passed 'paper' validation.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python scripts/validate.py --kind input --path data/drafts/TS_ALIGNMENT_2025/inputs.jsonl",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "[OK] data\\drafts\\TS_ALIGNMENT_2025\\inputs.jsonl passed 'input' validation.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python scripts/validate.py --kind prediction --path data/drafts/TS_ALIGNMENT_2025/llm_raw.jsonl --inputs data/drafts/TS_ALIGNMENT_2025/inputs.jsonl",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "",
+      "stderr": "[FAIL] 1 validation error(s) in data\\drafts\\TS_ALIGNMENT_2025\\llm_raw.jsonl:\n  - data\\drafts\\TS_ALIGNMENT_2025\\llm_raw.jsonl line 3 (ts_alignment_12): predicted_eid 'p02-right-009' does not exist in paper\n"
+    },
+    {
+      "command": "python scripts/check_submission.py --data-dir data/submission",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "[OK] Submission directory C:\\Homework\\!Innopolis\\F26 технологии LLM\\repos\\SciAudit\\data\\submission is complete and valid: 12 claims across 2 papers (['P17', 'P50']).\n",
+      "stderr": ""
+    },
+    {
+      "command": "python -m pytest -q -p no:cacheprovider",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "......                                                                   [100%]\n6 passed in 0.17s\n",
+      "stderr": ""
+    }
+  ]
+}

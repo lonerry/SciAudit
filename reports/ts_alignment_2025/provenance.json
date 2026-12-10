@@ -1,0 +1,16 @@
+{
+  "pdf_sha256": "abbb9daeb32a3b918980085794db673f248eb3ed0bd95861e0798ca03e6d87c1",
+  "pages": 12,
+  "missing_human_fields": [
+    "annotator_id",
+    "human_minutes"
+  ],
+  "status": "incomplete",
+  "claim_01_correction": "Source has In this study, we perform; supplied We perform was not verbatim.",
+  "source_template_commit": "314a311f80264c3e879ee80daeb5c84e8f63ba18",
+  "target_repository": "https://github.com/lonerry/SciAudit",
+  "target_base_commit": "a22287d",
+  "source_pdf_url": "https://digital.library.adelaide.edu.au/server/api/core/bitstreams/f3bf8d63-dbba-4b01-96dd-18eb902c493c/content",
+  "pool_number": 28,
+  "human_metadata_note": "contributions.md maps this article to student_03; annotator_id is still pending explicit confirmation by the author, and human_minutes must be supplied for each claim."
+}

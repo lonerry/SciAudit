@@ -1,0 +1,39 @@
+{
+  "status": "pending_human_review",
+  "integration_checks": {
+    "copied_hashes": true,
+    "schema_compatibility": true,
+    "inputs_unchanged": true,
+    "six_claims": true,
+    "six_raw": true,
+    "no_human_records": true,
+    "no_human_confirmations": true,
+    "json_jsonl_parse": true,
+    "existing_submission_check": true
+  },
+  "integration_passed": true,
+  "scientific_raw_evidence_valid": false,
+  "known_raw_errors": [
+    ".\\data\\drafts\\TS_ALIGNMENT_2025\\llm_raw.jsonl line 3 (ts_alignment_03): predicted_eid 'p02-right-009' does not exist in paper"
+  ],
+  "model_draft_errors": [
+    ".\\outputs\\llm2\\TS_ALIGNMENT_2025\\llm_review_draft.jsonl line 3 (ts_alignment_03): supporting_eid 'p02-right-009' does not exist in paper"
+  ],
+  "other_validation_errors": [],
+  "existing_submission": {
+    "exit_code": 0,
+    "stdout": "[OK] Submission directory .\\data\\submission is complete and valid: 12 claims across 2 papers (['P17', 'P50']).",
+    "stderr": ""
+  },
+  "human_review": {
+    "completed": 0,
+    "pending": 6,
+    "human_minutes": null,
+    "corrections": null
+  },
+  "notes": [
+    "This validates import integrity and repository compatibility, not scientific verdicts.",
+    "One historical raw unknown-bid error is deliberately preserved, also present in model draft.",
+    "Empty corrected file is not completed human review."
+  ]
+}

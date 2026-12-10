@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "active_text_files_scanned": [
+    "README.md",
+    "data/drafts/TS_ALIGNMENT_2025/README.md",
+    "data/drafts/TS_ALIGNMENT_2025/inputs.jsonl",
+    "data/drafts/TS_ALIGNMENT_2025/llm_corrected.jsonl",
+    "data/drafts/TS_ALIGNMENT_2025/llm_raw.jsonl",
+    "data/drafts/TS_ALIGNMENT_2025/manual.pending.jsonl",
+    "data/drafts/TS_ALIGNMENT_2025/paper_sources.jsonl",
+    "data/papers/TS_ALIGNMENT_2025.json",
+    "outputs/llm2/TS_ALIGNMENT_2025/llm_review_draft.jsonl",
+    "reports/contributions.md",
+    "reports/llm2/TS_ALIGNMENT_2025/README.md",
+    "reports/llm2/TS_ALIGNMENT_2025/baseline_format_errors.json",
+    "reports/llm2/TS_ALIGNMENT_2025/extraction_quality.md",
+    "reports/llm2/TS_ALIGNMENT_2025/human_review_form.jsonl",
+    "reports/llm2/TS_ALIGNMENT_2025/import_manifest.json",
+    "reports/llm2/TS_ALIGNMENT_2025/pending_human_review.jsonl",
+    "reports/llm2/TS_ALIGNMENT_2025/review_packet.md",
+    "reports/llm2/TS_ALIGNMENT_2025/validation_report.json",
+    "reports/ts_alignment_2025/GITHUB_GUIDE.md",
+    "reports/ts_alignment_2025/MANUAL_FIELDS.md",
+    "reports/ts_alignment_2025/MERGE.md",
+    "reports/ts_alignment_2025/audit.md",
+    "reports/ts_alignment_2025/merge_manifest.json",
+    "reports/ts_alignment_2025/merge_validation.json",
+    "reports/ts_alignment_2025/provenance.json",
+    "reports/ts_alignment_2025/table_checks.json",
+    "reports/ts_alignment_2025/validation.json",
+    "scripts/check_ts_alignment_draft.py",
+    "scripts/check_ts_alignment_merge.py"
+  ],
+  "stale_ids_found": [],
+  "six_record_files_have_ordered_ids_01_to_06": true,
+  "historical_originals_excluded_from_rewriting": [
+    "logs/",
+    "sources/",
+    "prompts/"
+  ],
+  "mapping_file": "reports/ts_alignment_2025/id_mapping.json"
+}

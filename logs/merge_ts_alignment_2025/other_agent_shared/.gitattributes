@@ -1,0 +1,9 @@
+# Preserve bytes of the imported, SHA-256-bound LLM2 corpus and raw records.
+data/papers/TS_ALIGNMENT_2025.json -text
+data/drafts/TS_ALIGNMENT_2025/** -text
+logs/llm2/TS_ALIGNMENT_2025/** -text
+outputs/llm2/TS_ALIGNMENT_2025/** -text
+prompts/llm2/TS_ALIGNMENT_2025/** -text
+reports/llm2/TS_ALIGNMENT_2025/** -text
+sources/TS_ALIGNMENT_2025/** -text
+sources/TS_ALIGNMENT_2025/*.pdf binary

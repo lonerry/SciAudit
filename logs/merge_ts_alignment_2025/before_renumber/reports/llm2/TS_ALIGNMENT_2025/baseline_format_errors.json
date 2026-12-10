@@ -1,0 +1,8 @@
+{
+  "status": "unresolved_original_model_error",
+  "instance_id": "ts_alignment_12",
+  "field": "predicted_eids",
+  "unknown_bid": "p02-right-009",
+  "raw_modified": false,
+  "action": "Preserve the first response; ask the student to select valid evidence during real human review. No replacement evidence or second model verdict generated."
+}

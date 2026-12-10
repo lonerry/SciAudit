@@ -1,0 +1,12 @@
+# Keep SHA-256-bound corpora, source responses and snapshots unchanged on checkout.
+data/papers/TS_ALIGNMENT_2025.json -text whitespace=cr-at-eol
+data/drafts/TS_ALIGNMENT_2025/** -text whitespace=cr-at-eol
+logs/llm2/TS_ALIGNMENT_2025/** -text -whitespace
+logs/merge_ts_alignment_2025/** -text -whitespace
+outputs/llm2/TS_ALIGNMENT_2025/** -text -whitespace
+prompts/llm2/TS_ALIGNMENT_2025/** -text -whitespace
+reports/llm2/TS_ALIGNMENT_2025/** -text -whitespace
+sources/TS_ALIGNMENT_2025/** -text -whitespace
+sources/*.pdf binary
+sources/TS_ALIGNMENT_2025/*.pdf binary
+reports/contributions.md -text whitespace=cr-at-eol
